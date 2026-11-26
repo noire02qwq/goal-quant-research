@@ -26,6 +26,7 @@ goal-quant-research/
 ├── .gitignore
 ├── .github/                      # PR 模板 + doc-lint CI（PR 标题/敏感文件/.DS_Store 守卫）
 ├── docs/                         # 全部研究/设计文档（本仓库主体）
+│   ├── README.md                 # 文档导航层：三类产出索引指路 + 三主题 × 论文/文献/报告/翻译 导航表
 │   ├── mission.md                # 任务说明（需求原文）
 │   ├── brief-plan.md             # 总体设计方案
 │   ├── CONVENTIONS.md            # 仓库与文档规范

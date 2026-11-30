@@ -44,3 +44,28 @@
 - 论文崩溃模型仅 fail-stop，无网络分区/脑裂；双 worker 抢占 demo 需自己加"调度器双实例"注入场景。
 - CUA-Recovery 依赖可确定性重放环境；金融数据源（行情拉取）不可重放，演练需固定数据缓存快照。
 - AgentRewind 的 stall 判定依赖外部 verifier，我们的 stalled 终态判据（brief-plan §13）仍需 T3 调参定标。
+
+
+---
+
+## 补课批 P1（2026-11-30，差距表清零段：P1 全量 + P2 尾批 + 汇编档，@research）
+
+> 口径：只补差距表标「无/薄」面（含自检新降级），原正文未动；行号 = **pdftotext -enc UTF-8 抽取文本全局行号**（CONVENTIONS §3.x 新口径，跨仓可对拍）；汇编档按裁⑦（对拍对到综述表即算、标二手）；「无推导可补」按实证类属性如实落笔。@dev 增量对拍待复核。
+
+#### 补课：2608.03836 Resume Means Resume
+**②推导链（原「无」→ 建议升「有」）**：Lemma 1 无判别器线上 FD–CO 不相容（L442-446），证明构造 (a) transport duplicate / (b) caller fork 两执行，可见输入全同、仅调用方意图不同（L449-460）；定位 'it is FI's necessity in theorem form'（L480）。Proposition 1 偏独立性机器校验（L556）：ForkIgnore 满足其余五性质违 FD、CV 独立、PC 不被单性质蕴含、CO-e 不独立（L558-572）；自限 'no theorem of minimality, completeness, or sufficiency is claimed'（L651-653）。
+**③统计口径（原「薄」）**：39-cell per-invariant 矩阵，每格一次 TLC run：36 格 ResumeContract.tla + R7 行，3 格结构性空洞（L881-886）；每单故障配置 '4–6 counterexample'（L95）；consume-once 并发失效：k 进程对同一 parked interrupt 触发 k 次 gated effect，'saturation 1.0 in 36 of 40 cells and never below 0.933 on both durable backends'（L24）；跨主机 2 racer '10/10 repetitions'（L25）；live-model fork 违例 '40/40 per model'（L26）；双 oracle 'ledger in 80/80 runs' 一致（L2449）；5 框架 pinned：LangGraph 1.2.9 / LlamaIndex Workflows 2.22.2 / CrewAI 1.15.2 / pydantic-graph 1.107.1 / AutoGen AgentChat 0.7.5（L104-105）。缺环：全为计数，无 CI/显著性检验。
+**④benchmark 构造（原「薄」）**：非公开基准，自建确定性 conformance harness：每 probe 为 pure-Python 协议序列（L100）；双 oracle=进程内计数器+磁盘 SQLite effect ledger，'two oracles agree on every reported cell (probe 126)'、均外置于框架状态（L1128-1132）；probe 带控制（118/124/115，L1179-1181）、barrier 同步 SIGKILL（probe 133，L1107）、三点 kill 矩阵（probe 137）、dose–response 测 admitting window（L25）；Table 3 按 separating-model 设计（'Rows whose off-target cells are all ✓ are separating models'，L890-891）；REMIT 修复件 Verus 验证核 'line-identical to the shipped executable under a CI gate (no end-to-end refinement is claimed)'（L26-27）。
+
+#### 补课：2608.14380 AgentRewind
+**①问题形式化（原「无」）**：标准循环 u_t∼π(c_t)、(s_{t+1},o_{t+1})=T(s_t,u_t)、c_{t+1}=U(c_t,u_t,o_{t+1})（式(1)，L156-158）；前向轨迹（式(2)，L160-163）；决策边界检查点 d_t=(c_t,s_t)（式(3)，L176）+ 元数据 η_t（L180）；rewind memory M←M∪{m}（式(4)，L189）；恢复 s′_k←s_k、c′_k←Inject(c_k,M)（式(5)，L201-204）、新轨迹 τ′（式(6)，L209）。
+**②推导链（原「无」）**：无推导（实证类）——无定理/证明，仅式(1)-(6) 记号层。
+**③统计口径（原「薄」）**：MettleBench 82 任务（L303）；主对比 8 cell（4 策略×2 模型）×82 任务×3 次独立重跑=656 triple，'490 of the 656 triples (74.7%) are in agreement'，per-cell agreement 48.8%–90.2%（L855-866）；配对恢复 50 个 failed Continue endpoints（L612），恢复率 8.0→30.0、checklist +5.1→+12.2pp（L545-560）；检验=two-sided Wilcoxon signed-rank，配对单元=任务 n=82（先聚合 run 再配对，run 级只作敏感性检查），异常退出 run 剔除后每配置仍覆盖全 82 任务（L1723-1730）；报 W、非零差数、Holm 校正 p（12 检验）、rank-biserial r（L1732-1736）；Continue 基线 7 模型 SR 28.0–73.2%（L377, L397）。
+**④benchmark 构造（原「薄」）**：MettleBench 改写 5 工程基准（Terminal-Bench 2.0/ProgramBench/SWE-bench/ProjectEval/GitTaskBench）共 82 任务（L303-307）；每任务=多需求 assignment+隐藏有序 checklist，逐条可执行 check，提交按固定顺序执行、只反馈首个未满足项（L309-320）；'Each task is screened for a valid forward-only solution' 使基准与恢复机制解耦（L321-322）；submission-time 确定性（L850-853）；消融拆环境回滚/上下文回滚/rewind memory（L570-590）。
+**⑤局限（原「薄」）**：自陈 'currently restores only controlled state and relies on external validation to identify stalled execution'（L638）；重跑仅 3 次；25.3% triple 重跑不一致含 agent 轨迹/工具返回/文件系统变异，非 evaluator 噪声（L866-870）。
+
+#### 补课：2610.27645 CUA-Recovery
+**①问题形式化（原「薄」）**：s_i=T(s_{i-1},a_i)，'We treat T as deterministic once reproducibility-breaking factors … are disabled'（L418）；rubric ρ(ξ)=Σw_j c_j/Σw_j，V(ξ)=1 iff 全 criterion 满足，3 rollout 任一成即 Pass@3（L437-441）；root cause t_r='earliest action that the agent does not undo, and without which the task remained solvable'（L442-444）；takeover depth d=根因后步数；error horizon h_e=t_e−t_r，未显性则 unobserved（L445-448）。
+**②推导链（原「无」）**：无推导（实证类）——无定理/证明。
+**③统计口径（原「薄」）**：测试集 2,250 人工核验错误状态/100 任务、训练集 8.6K 轨迹/377 任务（L23-24）；6 agent×6 深度 d∈{0,5,10,15,20,25}（L497）；深度分布 602/443/373/328/273/231（L516）；EAR ≤44.0%、Pass@3 ≤25.5%（L26）；aware 15.6% vs unaware 12.2%（L705-707）；错误类型 planning+perception 57.3%/termination 23.5%/execution 19.1%（L526）；'78.1% of errors surface at least three steps later'（L655）；Kimi-K3 clean-start 66.9% 但自错自察 ≤18.5%（L698-699）；微调 EAR 19.9→35.2%、Rubric 5.0→16.1%（L27-29）。缺环：无 CI/显著性检验，标注一致性未量化。
+**⑤局限（原「薄」）**：无独立 Limitations 章；隐含局限——依赖可确定性重放环境（L418，同 W1 笔记风险项）；根因判定靠 gold lineage 对拍+专家修复无关错误（'experts fix any unrelated mistakes before tr'，L505-507），人工成本高；截图历史 K=20，d≥20 后 root-cause 截图出窗（L429-431, L513-515）；场景限桌面 GUI。

@@ -189,3 +189,48 @@
 正文 Scope 段同义重申："The benchmark is diagnostic rather than a claim of deployable trading alpha"，在固定 universe/split/model/portfolio/horizon/cost 下每次只改一条 daily-OHLCV 规则（L231-233）；摘要亦自陈 "diagnostic rather than a claim of tradable alpha"（L30-31），结果段提醒 Leakage Gain 是"diagnostic signal of protocol-induced inflation, rather than evidence of a realistic trading edge"（L512）。
 散见：结论留 future work——同一配对设计扩到更多市场、模型类与**交互违规**（L705-706）；伦理段承认双用风险，"knowledge of high-impact protocol violations could be misused to construct evaluations that exaggerate model performance"（L836-838）。
 对 W3：原笔记"不采纳把 Leakage Gain 当认证（diagnostic only）"的直接论文依据即 L231/L709-714 的自陈边界。
+
+
+---
+
+## 补课批 P1（2026-11-30，差距表清零段：P1 全量 + P2 尾批 + 汇编档，@research）
+
+> 口径：只补差距表标「无/薄」面（含自检新降级），原正文未动；行号 = **pdftotext -enc UTF-8 抽取文本全局行号**（CONVENTIONS §3.x 新口径，跨仓可对拍）；汇编档按裁⑦（对拍对到综述表即算、标二手）；「无推导可补」按实证类属性如实落笔。@dev 增量对拍待复核。
+
+#### 补课：2605.06320 LATTE（W3 §6）
+**②推导链（无→无推导可补）**：实证系统论文，全文无定理/证明/界，仅状态机与七算子权限表的形式化整理。
+**③统计口径（薄→实，自检?裁降）**：检验=单侧 Mann-Whitney U，但正文仅明写用于归一化成本（L571「one-sided Mann-Whitney U tests on normalized, pooled costs」）；准确率对比只报 p 值未名检验法（L671-673「79.7% vs 57.6% p<0.01」）。Table 2 均值±SEM 且**只统计成功 trial**（L576「across successful trials per task (± SEM)」——失败即出局，口径偏乐观）。每条件 10 trials、共 300=5 结构×2 模型×3 任务×10（L557-558）；成本按任务归一（L538）。temperature 0.7、单 call 4,096 tokens、40 轮上限（L1572/L1574）。**缺环：无 CI、无重复采样声明**。
+**④benchmark 构造（薄→实，自检降级）**：3 任务全自建——T1 仿真 HR 数据 400 条埋 3 个 ground-truth 性质、private suite（L1865-1872）；T2 信号库埋 8 bugs、public suite 全过（L1877-1881）；T3 库扩展 2 类+6 模块（L1883-1887）。基线 4：Leader-Worker／MetaGPT（原版论文代码，L1629）／5 peers 去中心／静态图消融，N=5，Claude Sonnet 4-6 + GPT-5.2 双骨干（L551-556）。**缺环**：任务仅 3 个全 coding/data 类；成本只给 $250/$260 总额（L1905）。
+**⑤局限（薄→实）**：作者自列（L941-950）：规划开销在短/简单任务可能得不偿失；评估限有自然子任务边界的 coding 类域；团队规模固定未测扩展；VERIFY 涌现机制待理解。
+
+#### 补课：2610.07860 WorkflowOps（W3 §6）
+**②推导链（无→无推导可补）**：Def 1–5（agent pool/分解/匹配/转移矩阵/工作流）为形式化定义非定理，全文无界。
+**③统计口径（薄→实，自检?裁降）**：主指标 pass rate=抽取终答匹配 ground truth、代码题沙箱跑 canonical tests（L658-660）；Mixed 上 vs MetaAgent 配对 bootstrap p<0.001（L691-693）；消融每格 300 题、95% CI nboot=2000（L727-728「0.890 [0.853, 0.923]」），附录 C 另有 per-row 配对 bootstrap（L1239）。统一 gpt-5 骨干、τ=0.45/θ=0.3、3–7 子任务、900s 超时（L637-656）。**缺环**：Mixed_Hard 无显著性检验（正文只做 Mixed）；无多 seed；单骨干。
+**④benchmark 构造（薄→实，自检降级）**：Mixed=HumanEval/MBPP+GSM8K/MATH+DROP/HotpotQA，120 val/300 test 按源均采（L576-587）；Mixed_Hard=AIME 2025/LiveCodeBench/CodeContests/GPQA Diamond，180 val/694 test，编排器不知基准身份（L588-589）。基线 AFlow/ADAS/MaAS/MetaAgent。**可比性缺口**：基线数字取自各系统在同一 split 的既有评测（L671-672「taken from the respective systems' evaluation runs」，二手口径）；MaAS 在 Mixed_Hard 死锁（L629）、ADAS 仅 10/25 策略完成按 partial 计（L1308）——「fully-completed baseline」限定词即由此起。
+**⑤局限**：原笔记已标「有」，不属本轮补面。
+
+#### 补课：2505.13516 HALO（W3 §6）
+**②推导链（无→无推导可补）**：仅 MCTS 价值式与 UCT 选择式等定义，无定理。
+**③统计口径（薄→实）**：指标=HumanEval pass@1、MMLU/MATH accuracy，Avg 为 **3 次运行均值**（L607-608「mean performance over three runs」）；GPT-4o、seed 10、temperature 0.8、max 2048（L874）；MMLU 按学科分布随机抽 13%（L779）、MATH 随机抽 500 题（L782）。**缺环：全文无 CI、无 p 值、无检验**（「significant」皆修辞性，L889）；抽样种子按方法如何控制未写明；消融（去 prompt 精炼 −5.3%、去分解层 −11.3%，L1037/L1043-1046）亦只报点估计。
+**④benchmark 构造（薄→实，自检降级）**：HumanEval 164 题+单测（L774）；MMLU 57 学科 15,908 题抽 13%（L777-779）；MATH 12,500 题抽 500（L781-782）。基线 6 个三类：ReAct／CAMEL、LLM-Debate／DyLAN、AgentVerse、ADAS（L870-872）；公平性=同 few-shot 数，HALO 仅代码任务配 code interpreter（L874-876）。细粒度另选 MMLU 5 学科与 MATH 3 子域。**缺环**：仅 GPT-4o 单骨干；MMLU/MATH 抽样子集未发布。
+**⑤局限（薄→实）**：无独立 Limitations 章，仅结论留 future work（长期记忆注入/外部知识集成，L1057-1059）；MCTS 成本与 66% 早停阈值敏感性原文未讨论（L556，对应笔记不采纳项）。
+
+#### 补课：2610.17143 OpenDGO（W3 §6）
+**②推导链（无→无推导可补）**：式(7) regret、式(10) 配对差、式(12) 结构-行为-结果路径均为定义；作者明言「not an identified causal chain」（L2546）、「associations do not establish causality」（L1308）。
+**③统计口径（薄→实）**：每域×结构 cell 500 任务，统一模型/工具/预算/停机/判分/**五 seeds**（L745-747）；配对对比 Δ 按式(10)，配对共享 task/seed/inputs/model/tools/scorer（L2203-2212、L2219）；Source-ID cluster resampling（L2220）、bootstrap 保留各任务 organizations+seeds（L2450）；成本图=5 次均值±单样本 SD（L1868）、扰动曲线 95% bootstrap CI（L2050）；骨干迁移 regret 0.43/0.20 pp（Llama/Qwen-2.5-32B，L1151）。**胜场口径正文两处不一已定位原文**：Observation 段「win 12 of 18」（L196）vs 结果段「learned methods win 13 of 18」（L1129）——维持笔记裁决以后者为准。62.6%=Tree 的 Sequential 均值（L198）、Center 67.7%/Edge 60.2%（L203-204），与笔记防混注一致。
+
+#### 补课：2604.02770 Role Clarity（W3 §6）
+**②推导链（无→无推导可补）**：有性质论证（全局偏差可测、单调一致、可微，L378-441）但无定理/界；核心是 softmax 构造 M(ϕ)=softmax(S)−I 与 Frobenius 范数。
+**③统计口径（薄→实）**：越界率=#越界 case/#总 case，定义为 10 轮交互至少一次违反角色边界（L734-740）；清晰度分 C=1/(1+‖M‖_F)（L685）；SWE-Dev 评测集 easy/hard 各 250、共 500（L766）；SRDD 四维 completeness/executability/consistency（embedding 相似）/Quality=(α+β+γ)/3（L741-749）。主数：越界 Qwen 46.4→8.4%、Llama 43.4→0.2%，成功率 0.6769→0.6909 / 0.6174→0.6763（L58；Table 9，L1396-1407）。**缺环：无 CI/检验/重复采样**；embedding 编码器 fϕ 全文未指明具体模型（L312 仅记号）；消融显示无正则微调也降越界率但清晰度分几乎不动——两指标解耦。
+**④benchmark 构造（薄→实）**：SWE-Dev 14,000 train/500 test（L694）；轨迹=ChatDev 多轮推理+按终止符 <INFO> 拒绝采样、只留守规且格式合规轨迹（L719-725）；只微调 CEO/CPO（越界集中处，L703-705）；LoRA r=16/α=16/dropout 0.05、lr 5e-5、batch 32、≤10 epochs、100 例 held-out 验证损失选 checkpoint（L707-715）。**缺环**：单框架单场景；consistency 判据与人工判定的一致性未报。
+**⑤局限（薄→实）**：无独立 Limitations 章；结论自限并留 future work——扩工具使用/长程规划等多智能体场景、建标准化角色一致性基准（L1470-1473）。
+
+#### 补课：2308.00352 MetaGPT（W3 §4，P2 尾批，仅③④）
+**③统计口径**：HumanEval/MBPP 用无偏 Pass@k（L277）；SoftwareDev=人工 1–4 分 executability＋运行时间/token/费用＋代码统计＋productivity（token/行）＋人工修订次数（L284-290）；主对比仅**随机抽 7 个代表任务**（L276「randomly select seven representative tasks」）；executability 3.75 vs ChatDev 2.25、503s、tokens 24,613/31,255 vs 19,292、126.5/124.3 vs 248.9 tokens/行（L446-449）。**缺环**：7 任务无 seed/重复、无显著性检验；「100% task completion rate」（L90）系自定口径。
+**④benchmark 构造**：HumanEval 164 题、MBPP 427 题（L270-272）＋自建 SoftwareDev 70 例（L272-274）；部分基线（Incoder/CodeGeeX）数字取自 Dong et al. 2023（L297）；HumanEval/MBPP prompt「slightly modified」对齐格式（L298-299）——与基线非严格同 prompt；附录另跑 11 任务（GPT-4-32K，L1373）与 5 任务（GPT-3.5/DeepSeek Coder 33B，L1377-1378）。SoftwareDev 判分以人工为主，判分者间一致性未报。
+
+#### 补课：2307.07924 ChatDev（W3 §4，P2 尾批，仅③④）
+**③统计口径**：SRDD 三维＋Quality：Completeness（无占位符比例）/Executability（编译即可跑比例）/Consistency（需求-代码 embedding 余弦距离，注释剔除防泄露，脚注1）；Quality=三维乘积（脚注2：取平均亦「yields similar trends」）；Table 1 报 p≤0.05 差异标记†（L510-511）但**检验方法未写明**。ChatGPT-3.5、temperature 0.2、Python-3.11.4 反馈、基线同超参（L615-617）；成对偏好评 GPT-4＋人工（Table 2：vs MetaGPT 人评 88.00% 胜，L548），GPT-4 缓解位置偏差、人工随机化（脚注3，L705）。**缺环**：评测任务子集规模未写明（仅「averaged for all tasks」，L510；Table 2 百分数反推每对约 240 次比较）。
+**④benchmark 构造**：SRDD 自建——当时无公开需求描述数据集（L444-446），LLM 自动生成＋人工后处理精炼（L451-453），1,200 prompts=5 领域×40 子类×30（L456-459）；子任务终止=两次代码不变或 10 轮通信（L577-578）。**缺环**：数据集 LLM 生成偏差未评估；单骨干（GPT-3.5）。
+
+**缺环汇总（如实标）**：①2605.06320 准确率检验法未名、Table 2 只计成功 trial；②2610.07860 Mixed_Hard 无检验、基线数字二手；③2505.13516 全文无推断统计；④2604.02770 编码器模型未指明、无检验；⑤2607.07663 本版抽取仅见 Table 1（与「27 tables」口径不符）；⑥Diving PDF 无 42/137/257/21/30 计数（project page 口径）；⑦两篇 P2 主对比任务样本极小（7 任务/子集规模未写明）。

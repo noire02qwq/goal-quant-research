@@ -84,3 +84,63 @@
 - **切分与反馈隔离**：任务/样本均匀随机对半分为 evolve 与 held-out，不按类别难度分层，两集不相交且切分后不从分母移除任何任务或 rollout（L1665-1672）；只有 evolve 集分数与轨迹可用于提案、选择、SIM 更新与停机，held-out 分数与轨迹**不回传优化 agent**（L1673-1677）；两集各每题 5 rollout、跨条件匹配（L1678-1681；Table 4 caption L1810-1811 "split uniformly at random into approximately equal halves, with five nominal rollouts per task"）。
 - **聚合**：各基准先折算 0-100 再取**等权均值**（L1864-1866），workspace 三个目标各占 1/3、与题量/判据数无关（L1887-1888）；模型间平均等权（L2056-2058）。
 - **种子与检验**：主跨数据集与 Opus→Gemini 条件各**只跑 1 次完整 RSI**，明示"reported descriptively"（L2015-2016、L2019-2020）；配对编码研究 = Terminus-2 源 RSI 独立重复 10 次，每次由同一 evolved harness 初始化 with/without SIM 两条目标续跑，配对内起始 harness、策略、基准、轮次与候选预算全同（L926-928），**独立源 run 即分析单元**（L929）。结果：10 对中 9 对 SIM 胜（1 对 No SIM 高 0.61 分，L930-932），均值 +2.36，95% CI [1.05, 3.68]，双侧配对 t(9)=4.06、p=0.003；双侧符号秩 p=0.006（并列取平均秩、枚举全部 210 个符号分配，L2021-2023）；配对标准化效应 dz=1.28（L934-935）。
+
+
+---
+
+## 补课批 P1（2026-11-30，差距表清零段：P1 全量 + P2 尾批 + 汇编档，@research）
+
+> 口径：只补差距表标「无/薄」面（含自检新降级），原正文未动；行号 = **pdftotext -enc UTF-8 抽取文本全局行号**（CONVENTIONS §3.x 新口径，跨仓可对拍）；汇编档按裁⑦（对拍对到综述表即算、标二手）；「无推导可补」按实证类属性如实落笔。@dev 增量对拍待复核。
+
+#### 补课：2610.26995 SPEM
+**①问题形式化（原「无」）**：原子技能记忆 M_a={s_i}，s_i=(d_i,e_i,σ_i)，σ_i=使用频次/成功率/执行成本（式(1)-(2)，L157-165）；Skill-DAG 记忆 G_j=(V_j,E_j,e_j,m_j)（式(4)，L288）；模板检索 C_d(q)={G_j∈M_d | sim(e_q,e_j)≥τ}（式(5)，L300）；原子候选 TopK（式(6)，L304-310）；候选图 G_q=(V_q,E_q,R)（式(7)，L324）；Skill-GNN 关系感知消息传递（式(8)，L465-476）、打分 p_i=f_θ(h_i^(L))（式(9)，L491）。
+**②推导链（原「无」）**：无推导（实证类）——式(1)-(9) 为表示/检索定义，无定理、无 GNN 收敛/泛化界。
+**③统计口径（原「无」）**：ALFWorld dev split 140 episodes、最大 30 步、37 个 alfworld-* 技能（L599-601）；SkillsBench 沿 GoS 设置：Docker、每任务至多 2 尝试、2 并发，基础设施失败排除后统一 67 有效任务（L603-613）；双 backbone MiniMax-M2.7 / GPT-5.2-Codex（L597）；指标：ALFWorld Success/Steps/Tokens/Runtime，SkillsBench 官方 verifier reward R/输入 token/agent-only runtime（L571-583）；结果：ALFWorld 超 GoS +2.1/+1.8pp（L624-626）；GPT-5.2-Codex 下 reward 37.50%→38.38%、token −15.7%/runtime −12.3%（L634-636）；对 SkillDAG token −26.3%/runtime −24.3%（L628-630）。缺环：无 CI/多 run 方差。
+**④benchmark 构造（原「无」）**：双基准+4 级基线阶梯（Vanilla Skills 全库/Vector Skills top-k/GoS 静态图/SkillDAG 自进化类型图 SOTA，L583-591）；'all methods use the same benchmark splits, skill libraries, agent interface, execution environment, and verification protocol'（L595-596）；防泄漏：Skill-DAG 仅从成功非评测轨迹构建、Skill-GNN 轨迹前缀监督且训练/评测实例不相交（L601-603）。
+**⑤局限（原「薄」）**：自陈 'current performance still depends on retrieval quality and the agent's ability to execute retrieved guidance'（L1054-1056）；无独立 Limitations 章；MiniMax-M2.7 下 SkillDAG reward 更高（以 token/runtime 换，L627-630）；ALFWorld 仅 140 episodes；SkillsBench 排除基础设施失败可能引入幸存者偏差（L611-613）。
+
+#### 补课：2611.21056 Evaluation-Free RSI（Elite）
+**①问题形式化（原「无」）**：A=(θ,Σ)（θ=LLM 参数，Σ=脚手架：提示/记忆/工具/控制逻辑），A_{t+1}=IMPROVE(A_{0:t};S_t)（L229-233）；固定 LLM 下 A_t=(θ,Σ_t)，Σ_t 为源码仓（L235-237）；evaluate-and-select 范式定义：T={τ1..τN}、R(A,τ_i)，下游结果进 S_t 决定保留/扩展/分配（L249-258）；M 候选×N 任务=M·N rollouts（L260-261）；ELITE 设定=候选任务结果不进 S_t（L268-270）。
+**②推导链（原「无」）**：无推导（实证类）——论据层可补：M·N 成本论证+固定评测分布上的 benchmark-specific adaptation 风险（引 Kapoor et al. 2024，L261-262）。
+**③统计口径（原「薄」）**：SWE-bench Pro 固定 60 任务子集为进化对比集，Verified 50+Polyglot 50 为迁移集（L417-419, L2890-2891）；60.0%→85.6%（DGM 86.7%/HGM 88.3%），零候选任务评估，进化墙钟 −8.8×/−3.2×（L34-37）；迁移 73.3%/69.3%（L437-439）；复制单元=完整进化 run：DeepSeek 三方法各 3 run、Qwen 3 个 ELITE run+每基线 1 run，run 级结果与样本 SD 在附录 A.1.2（L423-426）；诊断对照 10 任务随机定、每候选每任务评 1 次、均衡循环排程儿童间差 ≤1（L2049-2055）。
+**④benchmark 构造（原「薄」）**：进化后 agent 冻结再测 Pro 子集+两迁移集、无进一步适配（L419-421）；DGM/HGM 用 Pro 结果作进化反馈、ELITE 不用，同起点脚手架+同 LLM 自改自测（L422-424）；接受整合只过 deterministic structural and operational checks，'No downstream task evaluation is involved'（L156-157）；limitation-driven same-parent exploration：每代多假设同父独立实现（L281-297）。
+**⑤局限（原「薄」）**：自列（L1039-1045）：只测 coding agent 与选定子集、'limited repetitions for some comparisons'；依赖实现级推理+有效性检查，'downstream performance can fluctuate across accepted updates'；单 lineage、无历史 agent 档案；长程进化待研究。
+
+#### 补课：2611.06328 EvoCodeAgent
+**①问题形式化（原「无」）**：evolving project state P_t=(N_t,R_t^p,R_t^r,A_t,V_t)（L336）——N_t=SSAT 结构节点、R_t^p/R_t^r=预测/实现依赖、A_t=制品快照、V_t=验证反馈（L337-350）；Algorithm 1 架构-代码协同进化：skeleton 循环 ReconcileState→infer R^p→UpdateRelations（L325-345）。
+**②推导链（原「无」）**：无推导（实证类）——无定理；指标定义层可补 ArchConsistency=2|P_n∩P_g|/(|P_n|+|P_g|)（root-to-leaf 路径集 F1，式(4)，L655-664）。
+**③统计口径（原「无」）**：DevBench Python 子集 10 任务（均 2.2 文件/276 LOC）、CodeProjectEval 18 Python 任务（均 12.7 文件/2388.6 LOC）（L615-621）；双 backbone DeepSeek-v3.2 / GPT-5（L623-624）；%Pass=单元测试通过率为主指标（L646-648），辅以 ArchConsistency/#Files/LOC/圈复杂度；结果 DevBench 60.48%（GPT-5；DeepSeek 50.81%，L948）、CodeProjectEval 27.73%、'yielding up to a 53.5% improvement over the strongest baseline'（L35-36）；消融 Table III 在 CodeProjectEval/GPT-5（L1011）。缺环：无 CI/显著性检验。
+**④benchmark 构造（原「薄」）**：双数据集均提供 PRD+UML+架构规格输入（L612-613）；三基线 CodeS/MetaGPT/ProjectGen 均以需求直出整项目（L626-640）；判分为可执行单元测试而非 LLM judge——与文中对 ProjectGen 'reliance on solely LLM-based judgment may lead to unreliable evaluation' 的批评相呼应（L246-248）。
+**⑤局限（原「薄」）**：Threats to Validity 自列（L1371-1382）：数据集覆盖有限（仅 2 基准）、模型特定偏差（仅 2 LLM）、输入质量（不完整/矛盾需求）；语言无关性留作未来工作。
+
+#### 补课：2611.07595 Evolver
+**①问题形式化（原「无」）**：原文未报告数学形式化——框架级定义：Gene 资产（结构化经验对象）+Capsule 记录+event/provenance/review 记录（L62-64, L164, L188），'experience-conditioned execution across existing agent harnesses' 不更新模型参数（L22-23）。
+**②推导链（原「无」）**：无推导（实证类）——无定理无证明。
+**③统计口径（原「无」）**：诊断集 320 paired executions（2 harness×2 模型×4 基准×20 任务=16 配置，L303-308）；成功率 83.13%→87.50%（+4.38pp），Claude Code +2.50/Codex +6.25pp，16 配置中 9 个更高（L72-76）；token 总量 −24.24%；双方皆成功的 265 对中 −17.57%（L77-79）；口径自明：'making the resulting set diagnostic rather than a random sample'（选择还考虑改善与 token，L327-330）；聚合降幅按总量算、非均比值（L332-333）；B–E–G 三段协议、经验池按 batch/benchmark/harness/model 隔离、注入预算 12,000 bytes（L310-323）；Evolver v2.0.33 冻结（L308）。缺环：无 CI；7 个无增益配置未逐格报告。
+**④benchmark 构造（原「薄」）**：4 基准 Terminal-Bench 2.1/SWE-bench Multilingual/SWE-rebench/GAIA（L299-303）；每基准取原序前 20 任务、空响应任务顺延替换、16 配置同任务集（L304-308）；B/G 均用原生 benchmark grader，G 阶段新会话+环境复原（L318-321）；协议自限 'assesses historical experience reuse rather than generalization to unseen tasks or long-term online evolution'（L323-324）。
+**⑤局限（原「薄」）**：无独立 Limitations 章；结论段自限诊断集偏差（③）与只测复用不测泛化/长期进化（L323-324）；未来工作 'more reliable experience selection and validation, transfer to unseen tasks, and longitudinal evolution'（L709-711）。
+
+#### 补课：2611.07624 Beneath the Surface
+**①问题形式化（原「薄」）**：agent A=(M,H)（冻结模型+harness，L222）；Candidate=(M,H′)，Champion 自归档版本选出（L225, L245）；Reliability Avg@k=(1/Nk)ΣΣY_ni(A)、Coverage Pass@k=(1/N)Σ I[max_i Y_ni(A)=1]（式(1)-(2)，L286-300）；Task turnover 相对 Seed 计覆盖增减、Std@k=每轮成功率总体标准差（L301-302）；成本 C_evo=Σ_{q∈L_evo}c(q)、C_dep@k=k·C̄_dep（式(3)，L318-325）；mean improvement 与 best-Parent 集定义在附录（L4743）。
+**②推导链（原「无」）**：无推导（实证类）——论证层：'Evolution Redistributes Success. All sixteen Champions … gain and lose covered tasks'（L546-548），覆盖是流量非存量。
+**③统计口径（原「薄」）**：τ³-Banking 97 任务+Terminal-Bench 2 89 任务，Train/Val 供进化、Test 留给 Seed/Champion（L280-283）；每任务 k=8 passes，报均值±Std@k（表 1：+5.4/+5.2/−1.2/+0.8 等，L390-400）；16 Champion 全部既有增益又有丢失（L546）；个例 'reliability rises by 5.2 points despite losing ten previously covered tasks'（L27-28）；成本面：多数 Champion 每试验更贵，3 个低成本增益来自 source-editable harness（L615）。缺环：±为描述性 Std，无显著性检验。
+**④benchmark 构造（原「薄」）**：双域基准（通用 τ³-Banking+编码 TB2）+三分切分隔离进化证据与评测（L280-283）；8-pass 重复支撑 reliability/coverage/cost 三轴；Pass@k–C_dep@k 关系对 k∈{1,2,4,8}（Fig.3，L356-358）；frozen-pool admission replays 评组件兼容性（L201）；16 进化 agent 跨 harness/域/范式。
+**⑤局限（原「薄」）**：无独立 Limitations 章；Ethics 自陈 'Neither benchmark gains nor expert endorsement establishes safety for deployment'（L2358-2364）；评测限两基准域；成本结论基于 recorded model-call 计费口径。
+
+#### 补课：2507.21046 Self-Evolving Agents Survey（W6，汇编档，裁⑦）
+**④benchmark 构造（无→汇编级；对拍=对到本综述表即算，二手）**：对比表构造=**分类标记而非量化对齐**——Table 1 以 7 个二元维度列（Runtime Context/Evolving Toolset/Dynamic Tasks/Test-time Adaptation/Active Exploration/Structural Change/Self-reflect & Eval）对照 curriculum/lifelong/model editing（L676）；Table 2 四支柱（Model/Context/Tool/Architecture）填点法排代表方法（L790）；Table 6 指标字典（Success-rate-by-iteration/Adaptation Speed/FGT/BWT/Aggregate/OOD/token/时间，L3210）各条定义引自不同原文，**口径不统一**；Table 7 基准映射（L3333）；Table 8 增 Limitations/Coverage Gaps 列（L3712）。**可比性缺陷作者自认**：Table 11「Latency, cost, and safety metrics are not consistently reported, limiting full apples-to-apples comparisons」（L4156-4158）。
+**③统计口径（无→汇编级）**：量化内容=分类计数与转引百分数（taxonomy 对比表尤甚），无自有实验——缺环如实标。
+**⑤局限（薄→实）**：效率「sparse and inconsistent reporting of evolution costs」（L3148）；自定向「the field lacks standardized metrics」（L3198）；Retention 最欠服务（L2980）；自陈是 guiding synthesis 而非成熟范式综述（L156-159）。
+**②**：按裁⑦并入④（推理支撑面=上述表构造），无证明。
+
+#### 补课：2607.07663 RSI Survey（W6，汇编档，裁⑦）
+**④benchmark 构造（无→汇编级，二手）**：本版抽取**正式表格仅见 Table 1**（L104：四技术类+foundations，Papers 计数 393/340/318，% posted 2026 74/69/82，L143-159）——与差距表「27 tables」口径不符，**如实标缺环**（疑为版本/含图计数差）。其余对比维度在正文：两轴分类（改进对象×闭环程度，L80-88）；验证层级四级 formal verifiers＞execution feedback＞learned judges＞intrinsic（L718-723）；evaluator 谱系三锚点（PRM/LLM-as-judge/reward scaling laws，L689-695）。
+**③统计口径（薄→实，全二手转引）**：corpus 74% 于 2026 发布（L85）、季度产出→2026 Q2 约 500 篇（L86-87）；分类 rule-based、逐篇指派公开可审计（L260-263）；转引：~80% judge–human agreement（L694）、Mirror Loop 信息量降 55%＋第 3 轮一次外部验证恢复（L735-739，出处 [140]=2510.21861，按裁③引原文）、SciIntegrity-Bench 34.2% integrity-failure、7 模型缺数据场景全数编造（L955-958）。
+**⑤局限（薄→实）**：「accelerating faster than it is consolidating」（L85）；层级只按给定目标排序、「choice of target is prior to it」（L731-733）；类目占比需解释、给 4 个可检验假设（L1079-1086）；多模态迁移在更低层级重遇验证层级（L1128）。
+**②（薄）**：按裁⑦并入④。
+
+#### 补课：Diving survey（diving-reliable-self-evolving-2026，W6，汇编档·低量化密度，裁⑦）
+**①问题形式化（薄→实）**：两问驱动——自进化改了什么、什么证据支撑改进声明（L25-27）；L0–L4 按「最深保留改写对象」定义，**RSI 结构性起点 L3**（L264-273）。
+**④benchmark 构造（无→汇编级，二手）**：Table 2 跨综述定位用 ✓/△/✗ 定性标记，维度=L0–L4×Reliability×External audit×Agent-level（L641-660）；Table 9 跨层可靠性台账四列（改写对象/受暴露证据/特征审计失败/匹配控制），明言「without ranking reliability across L0–L4」（L3507-3508）、只是「checklist rather than a guarantee」（L3496）；Table 10 区分 direct（测保留改动）与 adjacent 基准（L3747）；各层代表作表自认「representative rather than exhaustive」（L1278/L1912）。**缺环（如实标）**：差距表所记 L0–L4 works 计数 42/137/257/21/30 在本版 PDF 抽取中未见正文陈述——出自 project page 口径；PDF 内 Figure 3 仅列代表清单且「list length implies no ranking」（L980）。
+**③统计口径（无→汇编级，全二手）**：量化密度低，仅零散转引（自反馈使 GPT-4 GSM8K 95.5%→89.0%、HotpotQA 49%→43%，L1224；人工反馈使修复成功率 33.3%→52.6%，L1226），无 corpus 统计——对拍即算。
+**⑤局限（薄→实）**：Table 7 逐系统「Main limitation」列（L2827）；L3 实证系统以任务分/回测替换 Gödel Machine 全证明，可靠性负担移至评测覆盖/资源匹配（L2925-2929）；参数化 caveat（L2382）。

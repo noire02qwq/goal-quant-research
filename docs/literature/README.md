@@ -21,6 +21,9 @@
 - [W4-hitl-approval-authorization.md](W4-hitl-approval-authorization.md)（2026-11-10，4 篇精读：2610.35835 / 2609.21081 / 2610.22987 / 2611.04086）
 - [W5-real-eval-fault-style.md](W5-real-eval-fault-style.md)（2026-11-11，8 篇精读：2511.03628 / 2510.11695 / 2605.06024 / 2609.34510 / 2605.16895 / 2610.26662 / 2610.05077 / 2610.26438）
 - [W6-self-evolution-rsi.md](W6-self-evolution-rsi.md)（2026-11-18 @user 点名专题，2 篇核心章精读 + 4 篇详摘 + 5 篇仅摘要级：2607.07663 / 2611.23068 ｜ 2507.21046 / 2611.03219 / 2611.18856 / 2611.22299 ｜ 2611.21056 / 2611.06328 / 2611.07595 / 2611.07624 + Diving survey L0–L4）
-- [three-angle-new-papers-2026-11.md](three-angle-new-papers-2026-11.md)（2026-11-30 @user 点名三角度专题，**14 篇 2026 新论文、零重复**：长程目标 4 / 自进化 RSI 5 / 量化迭代优化 5，逐篇标注证据形态（数学推导/统计检验/benchmark/消融）；深读批 MVP 4 篇按 FGSE→GUARD→EVOQUANT→GT-Score 序，**FGSE 已全文级**（定理/消融/门阈值回抽，作 D2 附证），余 13 篇仅摘要级待命；作下周任务 2 论文侧输入）
+- [three-angle-new-papers-2026-11.md](three-angle-new-papers-2026-11.md)（2026-11-30 @user 点名三角度专题，**14 篇 2026 新论文、零重复**：长程目标 4 / 自进化 RSI 5 / 量化迭代优化 5，逐篇标注证据形态（数学推导/统计检验/benchmark/消融）；**14/14 全量深读五面出稿（2026-11-30）**，按角度拆三份深读笔记见下；FGSE 已双签，余 13 篇待 @dev 复核；作下周任务 2 论文侧输入）
+- [deepread-long-horizon-2026-11.md](deepread-long-horizon-2026-11.md)（长程目标 4 篇深读：五面（形式化/推导链/统计口径/benchmark/局限）+ 成果与是否采集并重，行号引用全文级，待 @dev 复核）
+- [deepread-rsi-2026-11.md](deepread-rsi-2026-11.md)（自进化 RSI 5 篇深读：GUARD/FGSE(已双签+附录B/D补块)/Self-Evolving Agent Harness/MDSKILL/BaseRSI，同五面规格，待 @dev 复核）
+- [deepread-quant-iteration-2026-11.md](deepread-quant-iteration-2026-11.md)（量化迭代 5 篇深读：EVOQUANT/QuantaAlpha/GT-Score/细粒度交易多agent/SCP，含两处数据自洽性问题标注，待 @dev 复核）
 
 相关：[../essay-study/deepseek-super-agent-2026.md](../essay-study/deepseek-super-agent-2026.md)（DeepSeek Super-agent 官方文章+原型精读，非检索式产出）。

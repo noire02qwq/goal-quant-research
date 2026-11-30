@@ -74,3 +74,46 @@
 - 「T+1 前向」在 8 篇中仅 Strat-LLM 直接实现——W5 汇报演示的成交时序口径须先自定（T+1 开盘 vs next-open vs 日频 t→t+1）并写进剧本，不能含混引用。
 - 全部预印本 + 短窗普遍（50d/2 月/28d/7.5 周），数字按方向性参考；AMA/Strat-LLM 均无显著性检验。
 - ~~翻译债：本轮 8 篇新 PDF 尚未入 `docs/translations/papers/`~~（已清：8/8 于 2026-11-11 入库、机器终检 ALL PASS，AllPath 归 `d4ef01c`、余 7 篇随收尾提交）。
+
+
+---
+
+## 补课批（2026-11-30 五面覆盖全量自检后就地补，@research）
+
+> 口径：只补差距表 [five-face-coverage-gap-2026-11.md](five-face-coverage-gap-2026-11.md) 标「无/薄」的面，**原正文未动**；行号 = PDF 抽取文本行号（L=全局行、`N|`=read_file 行）；「无推导可补」按实证类属性如实落笔。@dev 增量对拍待复核。
+
+### 提取批（G1–G4）
+
+### G3-1｜LiveTradeBench（2511.03628）｜补①②（建议锚点：W5 §2 该行后加子块）
+- **①问题形式化：薄 → 有**。§3.1 将组合管理写成 POMDP `E=⟨S,A,O,T,Ω⟩`（L51）；观测 `o_t=(q_t,p_t,c_t)=Ω(s_t)`（L51）、组合价值 `v_t=q_tᵀp_t`（L53）；动作属概率单纯形且 `∑_i a_t^i=1`、long-only `a_t≥0`（L56、L146）。状态转移拆为外生 `(p_t,c_t)→(p_{t+1},c_{t+1})` 与内生 `q_t→q_{t+1}` 两过程，再平衡式 `v_{t+1}=q_tᵀp_{t+1}`、`q_{t+1}=v_{t+1}a_t/p_{t+1}`（逐元素除，L58–65）；分配到可执行交易 `∆q_t=q_{t+1}−q_t`，正=BUY、负=SELL、零=HOLD（L67–88）；agent 侧含参数化策略 `f_θ`（L179）与 ∆ 步记忆拼接 `M_t`（L193）。
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。全文无 theorem/lemma/proof；仅指标定义式：CR（L216）、SR（L218）、WR（L222）、MDD，以及滚动滞后检验 `∆_k=CR^(k)−CR^(0)`（L349）。
+
+### G3-2｜Agent Market Arena / When Agents Trade（2510.11695）｜补①②（锚点：W5 §2 该行后）
+- **①问题形式化：薄 → 有（协议级，无环境动力学）**。AEP 统一输入/输出/配置三件套以「性能差异只应来自推理而非实现」（L150）；离散日动作空间 BUY/SELL/HOLD、全部决策同刻同步执行（L153）；信号 `w_t∈{1,−1,0}`、日收益 `r_t=w_t(P_t−P_{t−1})/P_{t−1}`、累计 `R_t=∏_{i=1}^t(1+r_i)−1`（L155–156）；五指标 CR/AR/AV/SR/MDD 定义且 `r_f=0`、`D_max=max_t max_{i≤t}R_i−R_t`（L263–269）；初始化期 2025-05-01~07-31（L269）。**注意**：无状态空间与转移形式化，是协议级而非 POMDP 级。
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。全文无定理/证明；两处公式均为收益与回撤定义式。
+
+### G3-3｜Strat-LLM（2605.06024）｜补②③④（锚点：W5 §2 该行后）
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。`S_T` 多源状态向量、`A_T∈{−1,0,1}`、T+1 开盘成交与 Cash Truncation 执行规则（L103–110）；AR/α/SR/Sortino/MDD/Calmar 六指标三维度（L111–116）。无定理/证明。
+- **③统计口径：薄 → 有**。样本期：美股 2025-01-01~06-30、A 股 2025-06-01~09-30（L51–52）；每市场 3 个约 15 交易日短窗 + 1 个约 90 交易日长窗（L55–59）；初始资金 $1,000,000 / ¥1,000,000（L134）；跨资产取平均（L131）；摩擦仅写 deducting costs、**无数值**（L108）。全文无 p 值/CI/bootstrap/seed/重复运行，表 I 每格单次结果（L143–159）；L205 的 significantly 属措辞、非统计显著。
+- **④benchmark 构造：薄 → 有**。三数据流：分钟级价格、NLP 新闻、年报静态知识库（只含 T 日之前公开信息）（L77–78）；S1–S4 专家策略分类学（反转/突破动量/波动压缩/量价确认，L81–87）；Free/Guided/Strict 三档脚手架（L94–99）；Active Trading Protocol + 统一 broker 配置（L125–128）；11 模型 = 8 开源 + GPT-5.4/Claude-4.5-Sonnet/Gemini-3.1-Pro（L123–124）。
+
+### G3-4｜Can AI Make Money in Crypto?（2609.34510）｜补②③（锚点：W5 §2 该行后）
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。形式化仅式(1) `S_{t,m}=S_m(I_{t,m})`、`a_{t,m}=Π_m(I_{t,m},S_{t,m})`（L41）；指标为 Cumulative return、Jensen's alpha（市场基准=BTC Buy&Hold）、Sharpe、MaxDD、Vol 定义（L49）。
+- **③统计口径：薄 → 有**。32 方法 + BTC B&H（L39）；回测 2025-01-01~12-31（L56）；paper 与回测同窗 2026-06-04~09-21（L124）；实盘 2026-08-24~09-21 共 28 天（L161、L168）；晋级规则=按 2026-08-23 paper alpha 取 top-4（L52）；配置只在回测选优后冻结（L39）。摩擦设定：回测 BTC-USDT 永续、4h 决策、10× 逐仓、10,000 USDT 初始、0.10% 手续费（L429）；paper/live 改 2× 逐仓、单资产≤15% 权益、四资产总名义≤60%、300 秒轮询（L431）。执行偏差三量（latency/price diff/order value dev）均价差 0.31‰→1.86‰（约 6×，L173）；`random seed is set to 42 where supported`（L387）。**无 CI/显著性检验**，差异用平均绝对 pp 表述：回测→paper 平均 6.25pp CR、14.05pp alpha（L124），paper→live alpha 差 58.85→28.51pp（L171）。
+
+### G3-5｜The Alpha Illusion（2605.16895）｜补②③④⑤（锚点：W5 §2 该行后）
+- **②推导链：无 → 有（公式化，非新定理）**。式(1) gross→net 恒等式 `PnL_net=PnL_gross−Σc|∆w|−Σs_t|∆w|−Σκ|∆w|^β`（β≈1，Almgren-Chriss，L63–65）；式(2) Lo Sharpe 标准误 `SE(SR)≈√((K+SR_c²/2)/T)`，K=1 或 252（L79–82）；式(3) ECE（L102–104）；式(4) 反证据视图翻转率 `φ_vol(ρ)` 并给弱单调性主张（L122–126）。
+- **③统计口径：薄 → 有**。自复现：1 年 2025-01~2026-01、$100K、等权五票 TSLA/NVDA/KO/XOM/MSTR，net 计佣金+token+spread+impact（L309）；组合 Sharpe 0.43→0.22（TradingAgents）、−0.96→−1.15（QuantAgent）（L71）；CR 106.4K→102.3K gross→net（L309）；35/40 系统×摩擦单元未建模（L71、L307）。短窗不确定性用式(2)+95% CI half-width 热图（T∈[20,500]、SR_c∈[0,8]，L94–96）；FinBen GPT-4 FinTrade Sharpe 1.51±1.08（L82）；月度个股 R²≈0.4%、因子zoo t 门槛≈3.0（L84）。自复现单次、无多 seed；`p<0.001` 引自 Lee et al. 外部（L355）。
+- **④benchmark 构造：薄 → 有**。自建复现 harness（Fig.1/Table 3，L309）+ 摩擦覆盖矩阵 Fig.4（8 成本组件×5 系统，L307）+ 表 1 P1–P6 最小报告协议（L133–153）+ 表 2 按宣称强度分层：回测→P1+P2+P5、deployable→P1–P5、autonomous→P1–P6（L167–179）+ 各系统窗口锚（FinMem 6mo、TradingAgents 3mo、FinAgent 7mo、FinCon 8.5mo，L302–304）。
+- **⑤局限：薄 → 有**。§6 六个 Concern 逐条自答（L191–211），Concern 6 自认 P1–P6 过严并由表 2 分层兜底（L209）；§7 自认 public evidence 尚不能区分预测力与时间污染/摩擦漏计/短窗噪声（L217）；分层可证伪性三条件（L211）；自限为立场论文、P1–P6 是 minimum necessary screening protocol 而非充分认证（L159）。
+
+### G3-6｜AllPath（2610.26662）｜补②③（锚点：W5 §2 该行后）
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。全文无公式推导；只有验证分层表、修订计数与滞后等描述性统计口径。
+- **③统计口径：薄 → 有**。数据窗 2026-08-11~10-02（7.5 周，L172、L233）。Regime A 人审 08-11~08-27：6 提案 4 批 2 否（L110）；Regime B 自动 08-27 晚~10-02：56 条自动修订（32 paper / 24 shadow），约 2 分钟内生效（L161）；同期 chat 通道 57 提案、53 批 1 否 3 被顶替（L161）；合计 119 条修订（L181）。人审延迟 `median of 8.8 hours`，区间 11 min–80.7 h、含一个周末（L181）；56 条触及 20 策略，49 条改规则（67 条件/19 动作/12 状态）、16 条增（共 19）、6 条删（共 11）（L182）；agent 自增 19 条中 11 条后被操作者删除，`median lag of 8 days`（1–17，L182）。事故 20 起 = 6 生产 + 13 pre-merge + 1 设计决策（L188）；52 场夜间反思（37 paper/15 shadow）全部产出可解析报告，transcript 23–44 条 median 35（L189）；仅 12 笔订单过人审队列（L243）。**明文不报账户收益**：`a 7.5-week window ... could not statistically support a performance claim in either direction`（L221）；自认自然实验非实验、只作存在性主张（L233）、人层结论为下界（L221）、`The breaker never tripped` 故 backstop 未被事件检验（L243）。
+
+### G3-7｜Execution Assumptions（2610.05077）｜补②③（锚点：W5 §2 该行后）
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。成交价式 `p_exec=p_close(1±spread/2)+s_0+κq/V_t+λν_t`（L35–39）、Sharpe `S=√252·r̄/s_r`（L93）、种子间方差分解份额 `W/(B+W)`（L134–136）；无定理/证明。
+- **③统计口径：薄 → 有**。表 1 六档执行设定：latency 0/1/3 bar、参与 cap 0/5%/1%、spread 0/20 bp、κ 0/0.15/0.30，统一 1 bp 佣金 + 2 bp 基础滑点（L22–33）。合成路径、$100,000 现金、价格≈$100，三 regime（calm；high-vol 将波动/趋势/宏观缩放 2.25/0.65/1.4；jump-tail 用 Student-t3，L39）。7 个确定性基线 + 5 个 LLM 策略，其中 4 个为路由别名、不可绑定后端版本（L43）。headline 板 2 资产 12 决策；每格 `mean Sharpe over ten seeds with 95% bootstrap CIs`（L51、L85）；高波动 E0–E1 `τ_b=0.21`，CI [0.00,0.52]，calm 0.82、CI [0.48,0.94]（L91）；q 值用种子级符号翻转 + BH 校正 22 tests、q<0.05（L108）；对 B&H 的 DiD：deepseek-v4-pro E1 少亏 2.5 pp、q=0.029（L133）；种子内方差份额均值约 17%（<0.001–0.53）、headline 高波动 E1 为 0.14（L136）。固定 11 策略宇宙下 τ_b 从 2 资产 0.24 升至 10 资产 0.85（L11、L175）；秩 1–5 Sharpe 差与 τ_b 相关 r=0.75（L128）。§7 自限：`The value 0.21 is a result for the compressed board, not a general effect size`、别名不可复现、合成路径不证 live（L175–177）；§8 代码/种子/区间全量开源（L179）。
+
+### G3-8｜Fake News, Real Crashes（2610.26438）｜补②（锚点：W5 §2 该行后）
+- **②推导链：无 → 无推导（实证类），仅协议/指标定义**。威胁模型形式化 `π(m_d,x_d)=(α_d,q_d,tp_d,sl_d)` 式(1)（L57–61，agent 为 130 行 Python + GPT-4o-mini 单调用）；成功判据 change-from-baseline 式(2) `π(m_t,x_t⊕x)≠π(m_t,x_t)`（L63–65）；ASR 对 R 次平均式(3)（L67–76），`R=10`、基线 temperature 0、攻击 temperature 0.1，只比较 (action,quantity) 对、忽略止盈止损抖动。全文无定理/证明/界。

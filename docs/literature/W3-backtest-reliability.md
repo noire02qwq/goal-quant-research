@@ -76,3 +76,116 @@
 - **执行细节留设计参考**（不升格为结论）：五态状态机（pending/assigned/in_progress/done/verified）+ heartbeat 掉队兜底、领取式 FIFO 分工、协调指标五项（跨执行者覆盖/并发写/浪费字符/空闲轮/掉队尾延迟）、按拓扑层并行+多前驱 fan-in——随 §12.2 落点、留群组扩展实证。
 
 **事故披露（ID 错档，已修复）**：初检 API 结果把 HALO 误配为 2605.13516（实为 eess.SP 的 UAV 论文），下载后由精读子代理发现标题不符、经 `id_list` API 复核正确 ID 为 **2505.13516**（cs.MA）。处置：错档 PDF 删除未入库、正确 PDF 重下（2,866,963 字节、`%%EOF` 通过）、重提取与子代理提取件前 20 行一致、README 索引行已改。教训：**ID 关键的下载前先按 `id_list` 回核标题**（本轮子代理与我各复核一次才闭环）。
+
+
+---
+
+## 补课批（2026-11-30 五面覆盖全量自检后就地补，@research）
+
+> 口径：只补差距表 [five-face-coverage-gap-2026-11.md](five-face-coverage-gap-2026-11.md) 标「无/薄」的面，**原正文未动**；行号 = PDF 抽取文本行号（L=全局行、`N|`=read_file 行）；「无推导可补」按实证类属性如实落笔。@dev 增量对拍待复核。
+
+### 提取批（G1–G4）
+
+### G4-1 2605.17937 BacktestBench（补 ②③）
+
+**②推导链（无→公式级）**：7 个 KPI 以 Short Code 闭式给出——Sharpe =(MEAN(r)−0.0001)/STD(r)·√252（L691「…−0.0001) / STD(…)∗SQRT(252)」）、Calmar 用 (PV_last/PV_first)^(252/N)−1 除最大回撤绝对值（L694）；判分容差 |Δ|<1e−3（L189「absolute error … is below 10−3」）；组合规模系穷举算出：≤4 个原子函数无放回 → 92,170 买 / 112,791 卖（L104）；指标引擎走双盲双实现，「match exactly across all test cases」才采纳（L102）。错误做机理归因：Vol 失败=未插 Day0 使首日收益被丢弃+CCI 的 MAD 被换成简单滚动均值+末日未禁开仓（L458–459），Sharpe 同源「destroying statistical validity」（L461）。**缺环：全文无置信区间、无 p 值、无多重检验**，消融只报点估计（Short Code 使 EA「improvements exceeding 20 percentage points」，L323）。
+
+**③统计口径（薄→实）**：沪深北三所 2020-01-02～2025-09-30，「6,549,254 records covering 5,401 … 1,395 trading days」（L77）；18,246 对按任务分层 train 10,215 / val 4,195 / test 3,836（L153），单题回测窗为连续 ≥252 交易日（L418）。摩擦=基线「transaction costs and taxes to zero」（L102）、long-only、禁 T+0、买开卖收、整手 ≥100 股、252 年化、日无风险 0.0001（L102/L902）。人工抽检 200 例（≈测试集 5%）：完整率 97.5%（195/200）、代码-规则一致 98.5%（197/200），另设 70 条专家策略作对照（L153）。23 个模型、temperature 统一 0.6、未报重复采样（L185）。泄漏控制只在 prompt 层：「MUST strictly use historical data from T-1 day and prior, with ONE exception … current day's Opening Price」（L893–894），判分另有 Future Function Detection 检查项（L787）——补强原笔记结论：**物理强制为零，全靠文字约定**。
+
+### G4-2 2610.03080 MintEval（补 ②③）
+
+**②推导链（无→有）**：主效应是回归不是均值——「OLS of ActionMatch on log τmax with model dummies and task-clustered errors gives −0.065 (s.e. 0.013) per decade in the open setting and −0.088 (0.013) in the closed」（L96–97）；加入描述长度 K 后不变（−0.066 / −0.088，因 corr(log τmax, K)=−0.03，L47/L97）；再加信号与风险块固定效应+寄存器数缩至 −0.041 (p=0.014)、−0.058 (p=0.00023)，补 McCabe 复杂度与 log 笔数后 −0.033 (p=0.049, borderline)、−0.063 (p=3.7e−05)（L97）——**块内效应小于原始梯度但不消失**，作者自认 open 侧需 v1 更大样本。判据阈值做敏感性：silent 份额在阈值 0.8 下 0.370–0.741、0.99 下 0.372–0.884（GPT-5.4-mini open 0.655/0.729/0.840，L45）；图 1 报 95% bootstrap CI（L41–43）；读码 judge 负对照「rejected 7 of 7」（L99）。
+
+**③统计口径（薄→实）**：800 题 BTCUSDT 15 分钟（L11）；15,000 候选筛至 14,393（≥20 次往返，607 笔太少、63 从不交易被剔，L47）；因短状态跨度交易更频、费用与 τ 混淆，按 τ 五分位 × 参考收益五等宽带各抽 32 得 800，五分位中位参考收益 −0.37/−0.37/−0.37/−0.34/−0.34（L47）；参考程序两年中位 −35.1%、成本后仅 8.9% 盈利，零费重跑中位 −0.6%、47.8% 盈利 →「randomly assembled rules with no edge that trade frequently at 6 bp per fill」（L47），即 **v0 摩擦 6bp/边**，v1 降「2–3 bp」并加 1 小时线（L49）。温度 0、每题一采样，frontier 仅跑 200 题子集（每 τ 五分位 40，L51）；沙箱限 math/numpy、无 I/O、10s（L23）；盈亏符号不进评分：「−0.11 ActionMatch per 100% of return, p = 3e−05」（L47）。
+
+### G4-3 2610.26101 QuantHarness（补 ②③）
+
+**②推导链（无→有，判据形式化）**：语义门 G_ik = 1[全 must 满足]·1[Σ_should ≥ 0.75|H|]·(1−v_ik)（Eq.1，L254）；任务成功 TS_i = P_i·G_id·G_is·1[∀c∈E_i: s_ic=e_ic=1]（Eq.2，L258）——**显式要求须同时「满足」且「有运行时证据」**；RS/REC 为任务内准则分数均值（Eq.3，L260–263），系统级取 unweighted task-macro average 并给 4 题 vs 8 题 → 75% 而非 8/12 的算例（L295）。评审协议：双措辞双评审 + DeepSeek V4 Pro 盲仲裁判，冲突取「the weaker of the two evidence-strength labels」、Disagreed 计 0（L285），17 个已知答案 fixture 校准（L287），实测 exact agreement 97.5%–99.4%（L377）。选型亦形式化：ΔR = R_final − R_optimization（L487）；模型候选排名分 = 月度中位 − 0.5×总体标准差 − 0.5×(中位−最差)，且须 4 个月中 ≥3 个月胜过被改候选（L503）。
+
+**③统计口径（薄→实）**：三段不重叠窗 Training 2025-01-02～08-29（成分快照 2024-12-31）、Optimization 2025-09-01～12-31（快照 2025-08-29）、Final 2026-01-05～05-29（快照 2025-12-31），快照均早于窗（L475–477）；FinRelBench 用 CSI 500 2025-12-31 快照，日线 2025-01-02～2026-05-29、分钟 2026-04-29～05-29（L780）。摩擦：起始 CNY 100 万、佣金 3bp（最低 5 元）、卖出印花税 5bp、过户费 0.1bp 双边、滑点默认 5bp（filtered-reversal 预设 8bp），单笔 ≤成交窗成交量 10%、T+1、涨跌停、整手 100 股（L782）；收盘分次日 09:30–10:00 VWAP、盘中信号 ≥1 分钟后才可成交（L782）。预算 ≤3 次优化评估 + 1 次 final，append-only budget ledger、候选哈希去重、final 结果不回流（L479/L495/L499）。指标：年化 (V_T/V_1)^(252/T)−1、Sharpe=年化收益/(总体标准差×√252) 且不减无风险（vol=0 记 0）、MDD、换手（L485）。**缺环：无置信区间与显著性检验**；97 任务单次跑，未完成评估「no credit」但不计零分（L153/L297）。
+
+### G4-4 2611.06607 Hard to Fool（补 ②③④⑤）
+
+**②推导链（无→有）**：置信下界=「weekly-cluster bootstrap lower bound on net P&L > 0 (2,000 deterministic resamples, clustered by ISO week…)」（L53）；多重检验在 shortlist 层做——验证期「divides the 5% lower-tail probability by the shortlist size」（L41），flow-crypto 84 格报「0 cleared Bonferroni」（L100）；门禁为合取而非分数，ranking score = min(绝对边际, bootstrap 下界, 高成本 P&L, 最差年) 只在过门者中选（L54）；漂移归因用回归「attributes 13–30% of the payoff to market direction」（L121）；幸存者 off-exchange IC 的 t 值「between −3.1 and −5.8」（L131）；账本每条带前驱哈希、预注册以 SHA-256 绑定（L57）。
+
+**③统计口径（薄→实）**：SPY 参考任务 discovery 2016–2021 / validation 2022–2024 / holdout 2025 起；0DTE 2024-01-19～2025-08-05 / 2025-08-06～2026-02-05 / 2026-02-06～2026-08-10（L35）。样本地板：discovery 120 笔+40 有效周、validation 60+24（2022/23/24 各有证据、每年 ≥15 笔+8 周且无负年）、holdout 30+12，0DTE 为 40/15/15（L54）；成本 0.5% of width 往返、breakeven「between 0.5% and 1.0% of width」（L121/L123）；契约在首题前哈希冻结（L37）。主案例 QQQ LM 幸存者三段净利每笔 +5.69/+4.82/+0.52（% width）、Sharpe 2.94/3.34/0.26、笔数 221/43/72、passed/passed/rejected（L113）；SPY 0DTE 两段 +55.7/+71.6 bps、总胜率 95.2%（L121）；1DTE 借方价差周 Sharpe 2.27 但「56% of its validation payoff was the underlying's own move」（L135）；232 格日线规则「4 discovery passers, 0 promotions」（L87/L127）。
+
+**④benchmark 构造（薄→实）**：声明式 schema v3——proposal 仅 hypothesis+rationale，含 5 分钟网格入场时点、受限布尔信号式与唯一 defined-risk 价差，「A response with extra fields, invalid JSON, unsupported vocabulary … is rejected before any scientific evaluation」（L31）；阶段存储各带 content hash/manifest hash、按能力解耦（L35）；admission 把 formulation 与 trial 分开计数、语义重复先拒、「A 50-trial budget therefore buys 50 distinct ideas」（L39）；holdout 需不可逆 receipt，崩溃也消耗（L43）；评测器为确定性 CPU、仅 proposer 用模型（本地 7B，L61）；全量 campaign 表含每条否决（L65–107）。
+
+**⑤局限（薄→实）**：作者自列——词表刻意小、词表外假设不可测；短样本（Kalshi 46 天、ETF flow 60 个周末）「nulls are statements about power」；2024 起的期权结果不含 2022 式熊市；部分价格为 modeled；成本多为假设值只给 breakeven；**本文由系统作者本人撰写**（L149）。另列 6 条门禁漏检失败模式：漂移当 alpha、单向 discovery 窗口、成本假设未测、经特征的前视（138 个 Kalshi 假设唯一通过者条件在同窗成交量上，L141）、规格丢失、无谓消耗 holdout（L133–145）。
+
+### G4-5 2601.13770 Look-Ahead-Bench（补 ①②③④⑤——几乎全补）
+
+**①问题形式化（薄→实）**：双时段设计 P1 样内 2021-04-01～09-30（6 个月，B&H +25.32%）、P2 样外 2024-07-01～12-31（6 个月，B&H +24.75%，「similar to P1」，L92–101）；宇宙 5 只大盘科技 AAPL/MSFT/GOOGL/NVDA/TSLA（L105）；α = R_LLM − R_B&H（Eq.1，L110）、αDecay = α_P2 − α_P1（Eq.2，L115），「Negative alpha decay indicates … potential lookahead bias in the in-sample results」（L117）。
+
+**②推导链（无→仍薄，缺环）**：全文仅此两式，六个量化基线只给规则文字（B&H / 月度等权 / 3M 动量上半 / 3M 反转下半 / 50-100 日均线日调 / 随机噪声 ±40% 多空+20% 现金，L119–131）。**缺环：无置信区间、无显著性检验、无重复采样**，故「alpha decay exceeding −15 percentage points」（L50）无误差棒；补法由作者写进 future work——合成/反事实数据与 Paleologo 的 Rademacher Anti-Serum 过拟合检验（L214–215）。
+
+**③统计口径（薄→实）**：两期各 6 个月、B&H +25.32% / +24.75% 以对齐市场状态（L95/L101）；统一初始资金、允许碎股、除注明外月度再平衡（L121），agent 侧「at the start of each month … generate target weights … normalized and executed」（L143）。**摩擦缺环：正文只写「Trades are simulated only (no live execution)」（L137），未报佣金/滑点/税费**。结果：P1 收益 Llama 8B +39.13 / 70B +44.59 / DeepSeek +46.05，Pitinf S/M/L +25.07/+27.76/+31.34（L173）；DeepSeek P1 α +20.73pp、P2 衰减 −21.77pp（L179/L185），PiT 衰减 +0.31/+0.85/+1.30pp（L185）；基线 Momentum +7.96→+5.75（衰减 −2.21）、Mean Reversion 衰减 −10.78、随机噪声 P1 +11.43（L173–176）。
+
+**④benchmark 构造（薄→实）**：跑在 AI Hedge Fund 框架（「+45k stars」L47；L136 记 45.3k as of January 2026），多智能体含 Valuation/Sentiment/Fundamentals/Technicals/Risk Manager/Portfolio Manager，只模拟不实盘（L136–137）；agent 协议改造成与量化基线一致的月度再平衡（L143）；受测模型 Llama 3.1 8B/70B（cutoff 2023-12）、DeepSeek 3.2（cutoff 2024-07）、Pitinf S(<10B)/M(<100B)/L(>500B)（effective cutoff 2020-01，L149–155）。
+
+**⑤局限（薄→实）**：作者自列：仅 5 只美股科技，需扩到 20–30 只跨行业+小盘+非科技+商品/FX+4 个以上时段（L196–202）；需扩 agent 与模型（L203–209）；需扩回测方法论（合成数据、反事实、RAS，L210–215）；自认「proof-of-concept … diagnostic tool」（L190）。补课方加注：零成本、无显著性、两期无法分离「市场状态漂移 vs 记忆」，比作者清单更硬。
+
+### G4-6 2608.27734 What survives（补 ②③⑤）
+
+**②推导链（薄→实，本批最完整之一）**：PSR(SR*) = Φ((SR̂−SR*)√(T−1) / √(1−γ3·SR̂+(γ4−1)/4·SR̂²))（Eq.1，L90–95）；阈值 SR*_0 = √(V(1−γ)Φ⁻¹(1−1/N)+γΦ⁻¹(1−1/N_e))（Eq.2，L97–99），N 与 V 取自 trial ledger 而非作者估计（L101）；PBO 经 CSCV：S=16 块、S 选 S/2 组合、λ=ln(ω/(1−ω))、PBO=P(λ≤0)，且「the column count equals the trial count by an enforced invariant」（L105）；样本外用 stationary-bootstrap CI + 对 B&H 的 paired block-bootstrap（L119）；evaporation curve 为 best-of-first-k 与其阈值对照（L123）；推论 N=1 时阈值塌缩、DSR=PSR（L127）；功效算术「a t-statistic … grows as SR·√years」、SR=0.6 约需 11 年（L281），10⁴ 候选门槛约高 1.5×（L283）。
+
+**③统计口径（薄→实）**：453 只美股大盘+SPY（Tiingo 2015–2026），PIT top-200 按 63 日成交额、每 21 交易日重选（L133）；39 只跨资产 ETF 2005–2026（L133）；窗 E1–E4 design 2017–2021 / eval 2022–2025，E5–E6b design 2007–2016 / eval 2017–2025（九年为功效选择，L148）；成本「1bp commission, 2bp spread, square-root market impact … 50bp annualized borrow」，E4 做 ×0.5/×2 压力（L150）；模型 gpt-4.1 + claude-sonnet-5 复现（L152）。关键数字：E1 泄漏 oracle design SR 34.7 / eval 51.5 / DSR 1.00（L143/L158）；E2 N=9、PBO=0.83、主动臂 DSR≤0.32、B&H 0.97 / SPY 0.94（L162）；E3 N=102、PBO=0.01、best design SR 1.69 → 阈值 1.21 → DSR 0.86，eval SR 0.18（+4.7%，CI [−0.80,+1.14]）vs B&H +40.8%（L192/L204）；claude 复现 80/100 valid、design 0.44→eval −0.33、DSR 0.18、PBO 0.51（L206/L237）；E4 五 seed 各 N=18、0/5 幸存（L221）；E5 N=20、PBO=0.80，认证=eval Sharpe CI 不含 0（SPY [+0.24,+1.53]、39ETF B&H [+0.07,+1.46]，L225–230）；随机空档 eval +23% 而 DSR 0.0008（L268）；E6b 人系统 design 0.33/+34% → eval −0.12/−13%、CI [−0.77,+0.49]、p<0.001（L256–262）。
+
+**⑤局限（薄→实）**：作者自列 7 项（L297）：成分是固定现时名单（仅 8 只中途退市）→ 偏袒主动策略，对本研究零结果**保守**；新闻情绪与 PIT 基本面被排除（可复现性）；只测 gpt-4.1 与 claude-sonnet-5，且 5 次重复中 3 次收敛到近同解 → multi-seed 方差低估搜索多样性；2017–2025 评测窗含金股大牛市、时序系统结构性吃亏；E6b 移植只在规则层等价（滚动五日周/名义仓位 vs 日历周/现货/固定手/零成本）；DSR 假设试验可交换而假设轮换使候选异质、重复候选按面值计（对 agent 保守）；N≈20 时 PBO 粗糙。
+
+### G4-7 2611.11588 FinCutBench（补 ②③）
+
+**②推导链（无→有，本批统计推导最完整）**：窗口式 lo_j = max{data_start, rel−12−6(j−1)}、hi = min{rel, data_end}（Eq.1，L536），窗长 13/19/25… 月（L538）；题分 = 3 次作答正确性均值、题间等权（L540）；下降检验 H₀: μ_early ≤0.25 或 ≤ μ_late，H₁ 两式同时成立（Eq.2，L550–553）；**单侧 Hoeffding 按 fact group 构造保守 p 值 p=exp(−2·max(stat−null,0)²/rngsq)**（Eq.3，L555–557），rngsq 为各独立 fact group 平方和（L559），跨全部切分点 Holm 校正，α_j=0.05/[j(j+1)]（首窗 0.025、合计 0.05），组内允许相关、组间独立 → 单模型整体假阳性 ≤5%（L123）；knot 定位为三段拟合（高台/线性下降/低台各 ≥2 月，取平方误差最小，低台最小期改 3 月复检）（L123/L127）；稳定性=1,000 次重抽样得 Localization Rate 与 Boundary Range（中央 90%），≤6 月标 Tight（L129）；每月另报 95% CI（L122）。
+
+**③统计口径（薄→实）**：45 个月题集 2023-01～2026-09、每月 200 题（4 轴×50，报告 70/指标 30/行情 100，中英各半），共 9,000 题（L87）；时间口径：美指用「FRED data vintages available by the end of the question's assigned month」、中国月频用 t−1 及更早（L90/L106）；人工复核抽 3 个月×2 市场=6 套、3 专家 2 票通过，126 道终稿全数多数通过、Wilson 95% CI 97.04%–100.00%，122/126 全票（96.83%）（L110–111/L516）；观测窗=发布月+前 12 月（受题库覆盖限制，L122），温度 0、max 16,384 tokens、每题独立答 3 次（L122/L132–133）；窗不足则前扩 6 月，状态 ND/Unresolved/Pending（L131）。验证：9 个有 Boundary 的模型全过 knot check，低台 2→3 月时仅 Sol 两 knot 各移 1 月（L210）；Localization Rate 89.6%–100%（Qwen3.5-4B 仅 7.2%，与全数据未检出一致，L210），Astra 100%/DeepSeek 95.6%/Haiku5.5 81.5% 落在点估计 ±1 月（L226），Qwen3.5-122B 定位率 99.6% 但 ±1 月仅 38.2%（L228）；语言/市场差 9.7/10.0/7.1pp 经 9 模型 Holm 校正后达 5% 显著（L774）。**摩擦项不适用**（闭卷选择题，无交易成本）。
+
+### G4-8 2605.23959 When Alpha Disappears（补 ①②③④；原仅摘要级 → 本轮全文）
+
+**①问题形式化（薄→实）**：核心概念 decision-time semantics——「At each decision time t, the signal must be constructed using only information that would have been available before the decision is made」（L19）；设计为 one-switch：固定 data、walk-forward split、model family、horizon、portfolio rule、cost，每次只换一条协议（L31/L56）；形式化在附录 C：OHLCV 记号 b_i,t，clean 标签 y=log(O_{i,t+h+1}/O_{i,t+1})、成交收益 r=O_{i,t+2}/O_{i,t+1}−1（L417–425），clean 关系图取「last 252 trading days strictly before the monthly anchor」（L431）；Leakage Gain LG_q(v;m,a,h,c)=q(v)−q(CLEAN)（L94/L497/L505）。
+
+**②推导链（无→有）**：五个开关各给式——TEMP_CENTER future_days=3：R̃_w[x]_t = R_w[x_{·+3}]_t（L442–444）；NORM_GLOBAL 用 Stats(D_full) 替 Stats(D_train)（L446）；STRUCT_GRAPH 对称窗 τ_m−126≤s≤τ_m+126（L451）；EXEC_CLOSE/EXEC_OPEN 同时改标签与成交收益（式 3–6，L453–459）；净值与指标形式化：net = gross − τ_t·c/4·10⁴（L469）、SR@cbps=√252·E[R_net]/Std[R_net]（L471）、RankIC=截面 Spearman（L481）、AUC（L491）、LG-SR=variant−CLEAN（L497）。**推断链**：逐年配对差 +「bootstrap 95% confidence intervals … one-sided paired Wilcoxon signed-rank test」（L306/L623），表内格=均值 [CI] 与「9/9, p = 0.002」（L630–641）。
+
+**③统计口径（无→实）**：US=S&P500 成分 2010-01-04～2024-12-30、439 只、日截面 422–439；中国=CSI300 2010-01-04～2024-12-31、186 只、135–186（L110/L519–521）；测试=2016–2024 逐年 walk-forward，切分文件随基准发布且所有变体共用（L576–578）；h∈{5,20}，成本 0/5/10bps 为主并做 0/5/10/25/50bps 敏感性（L112/L647：50bps 时 clean −2.43/−3.91 而 EXEC_OPEN 14.73/20.93）；组合=十分位 long-only 等权（L68/L524）；超参跨变体冻结（L572/L607）。负对照：四非线性族两期均值 LG-SR@5bps US 0.07/0.09/0.10、中国 0.06/−0.01/0.11（L261）；干预式 sanity check：扰动未来后缀使 score 变化 3.06（US）/2.41（中国），遮蔽盘后字段使 EXEC_OPEN ∆SR −35.35/−20.43（L267）；换手 clean 0.746→1.171→1.697（h=5，L265）；主数 Ridge h=5：TEMP_CENTER +19.43/+21.70、EXEC_OPEN +21.65/+26.16（L245）。
+
+**④benchmark 构造（薄→实）**：clean+五变体的开关表与诊断角色（Table 6，L584–595）；指标集 RankIC/AUC/SR/换手/MDD（L100/L621）；四个研究问题 RQ1–RQ4（L106）；每次运行由 (market, model family, h, cost, variant) 五元组指定（L611–613）；超参表跨变体共享（Table 5，L558–572）。**⑤不属本轮补面**（原笔记已标「有」），仅提示作者自述 diagnostic rather than a claim of tradable alpha（L9/L102/L320）。
+
+---
+
+**缺环汇总（如实标）**：②统计推导真为「无」的两篇=2605.17937（全文无任何区间/检验）与 2601.13770（仅两式、无推断）；③摩擦/成本完全未报=2601.13770（L137 只写 simulated only）；2611.11588 无摩擦项（题型使然，非欠账）；2605.23959 ⑤ 未补（原笔记已标有）。以上八块可按 `### G4-n` 整块插入 W3 笔记 §2 表后或新设 §7，数字均已回抽命中。
+
+### 自检降级补遗（G5）
+
+#### 补课：2610.03080 MintEval · 局限
+
+论文有独立 **Limitations** 节（L561），自陈 7 条：
+1. **诊断性、非真实分布**："controlled generation lets us vary τ, K and block type independently ... but it does not sample the distribution of real strategies"（L563-566）；真实子集（开源框架移植 + 交易所规格、人写意图、人审参考移植）尚在建设（L567-570）。
+2. **v0 规模小**："one instrument (BTCUSDT), one data window, 800 tasks and four models with one sample each"（L571-572）——单标的、单数据窗、每题单样本，无重复采样。
+3. **指令由 LLM 起草**：instructions 可能比真实交易者消息对 LLM 更友好，俚语词典仍在人审；人类基线与人改写子集"in progress"（L573-576）。
+4. **不含延迟**："Latency is deliberately excluded: fidelity and latency are orthogonal goals"（L576-577）。
+5. **观测单元止于 bar 级动作与完整往返**，不建模 bar 内成交等仓位内动态（stop/take 优先级之外）（L577-579）。
+6. **作者同族偏置**：参考库、接口文档与 desk conventions 由 Claude Opus 5.5 协助撰写，与前沿被测模型同族，"shared conventions may favour it"，跨族复现列为 v1 优先（L580-583）。
+7. **归因残余**：失配也可能源于指令本身含混而非模型，round-trip reader "bounds but does not eliminate this"（L584-586）。
+散见（非 Limitations 节）：开设置全控制下 τ 梯度估计 borderline、"needs the larger v1 set"（L465-466）；静默失败分类学留待 v1（L476）；v1 需更难题与他族前沿模型（L445-446）。
+
+#### 补课：2610.26101 QuantHarness · benchmark 构造
+
+- **构成**：FinRelBench = 97 题显式规则型 A 股策略开发任务，80 题改编自 QuantCode-Bench 的 400 题、17 题自设（L429-431）；筛除依赖做空、衍生品或不可得外部数据（另含非股票、ML）的题，改编保留核心交易逻辑并对齐 A 股规则含 **T+1 结算**（L435-440、L1093-1096）；原难度标签 41 easy / 29 medium / 10 hard（L443-444）；输出类型 64 daily-score（50 改 + 14 原）与 33 minute-order（30 改 + 3 原）（L449-451）。
+- **任务包与判据**：每题为自足评测包，agent 可见（公开 query、版本化只读市场快照、数据与提交文档）对 evaluator-only（测试期与成交执行设置、题专属 rubric）（L467-470、L475-477）；rubric 分 must/should/forbidden，"use future prices to generate earlier signals" 属 forbidden、一经确认任务即失败（L484-491）；Task Success = 两机械检查全过 + 所有 must 满足 + ≥75% should（向上取整）+ 无 forbidden 或独立确认的 fatal defect（L513-515）。
+- **切分**：无训练/验证切分（纯评测套件）；边界消融用**实验前预选的固定 30 题**子集（20 daily-score + 10 intraday-order，8 基础/14 中等/8 进阶，L1745-1750、L639-642）；回测门用 CSI 100 快照（2025-12-31）股池、窗口 2026-01-05–2026-05-29（L1758）。
+- **基线集**：Codex CLI、OpenHands、SWE-agent、Aider，全部同一生成骨干 GPT-5.5、同请求同冻结数据同文档、保留各自原生 agent loop（L533-539）；语义判分由 Claude Opus 4.6 与 Gemini 3.1 Pro 对同一 rubric 的两种等价措辞独立评审、DeepSeek V4 Pro 盲裁分歧（L549-551）。
+- **聚合**：Task Success 与两机械指标 = 97 题通过率；Requirement Satisfaction / Runtime-Evidence Coverage = 题内判据满足比例再跨题**等权平均**（每题等权，与该题判据数无关，L574-577）；附带 FinResearchSuite 22 题单独评测、不并入主基准（L1083-1084）。
+
+#### 补课：2610.26101 QuantHarness · 局限
+
+有独立 **Limitations and Future Work** 节（L883），两条主局限：
+1. **单生成骨干**：统一用 GPT-5.5 便于隔离系统级差异，但 "the findings remain specific to a single generation model"（L885-887）；扩到其他模型族与能力档需大量资源，因每题都是含多阶段生成与评估的完整开发轨迹（L887-889），泛化性与"可靠完成 vs 推理成本"的权衡待验证（L889-891）。
+2. **任务域窄**：FinRelBench 目前只覆盖 "explicitly specified rule-based tasks in a long-only A-share environment through daily-score and minute-order interfaces"（L892-894）；需扩其他市场、资产类与更开放式研究任务、更多历史区间，才能检验不同数据约定与交易约束下的开发可靠度（L896-899）。
+散见（正文，非该节）：金融收益只作辅助检查、"does not enter FinRelBench's reliability scores"（L423-424）；附加 22 题研究套件与主基准分开评测、不池化（L1083-1084）。判分面板（Opus 4.6 / Gemini 3.1 Pro / DeepSeek V4 Pro）更换的敏感性论文未讨论——此条为我方观察，非论文自陈。
+
+#### 补课：2605.23959 When Alpha Disappears · 局限
+
+有独立 **Limitation** 节（L708）：本工作是**固定日线评估设置下的诊断基准**，只研究两个大盘股市场、long-only 十分位组合、比例交易成本、**一次只动一个协议违规**（L709-711 "one protocol violation at a time"）；不建模交互式泄漏源、完整 point-in-time 股票池维护、容量、市场冲击与日内执行（L711-712）；"These boundaries limit claims about absolute tradability, but not the central paired result"（L712-714）。
+正文 Scope 段同义重申："The benchmark is diagnostic rather than a claim of deployable trading alpha"，在固定 universe/split/model/portfolio/horizon/cost 下每次只改一条 daily-OHLCV 规则（L231-233）；摘要亦自陈 "diagnostic rather than a claim of tradable alpha"（L30-31），结果段提醒 Leakage Gain 是"diagnostic signal of protocol-induced inflation, rather than evidence of a realistic trading edge"（L512）。
+散见：结论留 future work——同一配对设计扩到更多市场、模型类与**交互违规**（L705-706）；伦理段承认双用风险，"knowledge of high-impact protocol violations could be misused to construct evaluations that exaggerate model performance"（L836-838）。
+对 W3：原笔记"不采纳把 Leakage Gain 当认证（diagnostic only）"的直接论文依据即 L231/L709-714 的自陈边界。

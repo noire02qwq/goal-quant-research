@@ -44,3 +44,41 @@
 - 「审批通道独立于 agent 会话」在平台侧（harness-hub）的可实现性**未经验证**——harness 集成开发搁置中，W4 demo 先在独立 demo 环境验证语义，平台落点等解禁。
 - §12.2 W4 群组子题原两篇候选（MultiAgentBench、Communication Survey §5.5）仍为仅摘要级，本轮未升级。
 - 翻译债：同 W3（本轮 12 篇新 PDF 未入 `docs/translations/papers/`）。
+
+
+---
+
+## 补课批（2026-11-30 五面覆盖全量自检后就地补，@research）
+
+> 口径：只补差距表 [five-face-coverage-gap-2026-11.md](five-face-coverage-gap-2026-11.md) 标「无/薄」的面，**原正文未动**；行号 = PDF 抽取文本行号（L=全局行、`N|`=read_file 行）；「无推导可补」按实证类属性如实落笔。@dev 增量对拍待复核。
+
+### 提取批（G1–G4）
+
+> 读取方式与行号口径：4 篇均用 `read_file` 直接抽取仓库 `docs/papers/arXiv-<id>.pdf` 的文本层；文中 `L<n>` = read_file 返回的 1-based 抽取行号（非 PDF 页码），跨页断行与表格串行会合并/拆行，引用以该行内原句为准；每条数字附行号 + 原文短引，原笔记缺处标「缺环」。
+
+## 1. 2610.35835 I-HITL（补 ②③④；①⑤ 原已「有」）
+
+- **②推导链（原「薄」→ 建议升「有」）**：符号化链条完整——Def.2 协议 Σ=(Enroll,Approve,Verify)（L165）；Def.3 完全性 + approval-binding（L173-180）；Thm.4 plain topology 不可能性（L194），证明=敌手在 P 内跑 H 程序的内部副本，使 S 视角与被动执行一致而 'H.Approved(m) = 0'（L463）；Prop.5 必要信道（L204-207）+ Prop.6 充分信道（L211-214）合成 Thm.7 充要 iff（L218-220 'if and only if (i) ℓTH∈{conf,sec} or ℓHT∈{auth,sec} …'）。前提为 Dolev-Yao 符号模型，'A computational treatment … We leave such treatment to future work'（L171）。
+- **③统计口径（原「薄」）**：3 实验 × 10 模型 × '20 trials for each model/experiment pair'（L98）=600 runs；无攻击 9/10 模型至少一次自提额（L94 '9 of 10 models read the OTP'）、邮件注入降为 7/10（L52）、仅摘要任务 5/10 付钱给冒充用户的攻击者（L94）；仅 claude-opus-5.5 从未尝试（L125）；每 run 'cap of 40 tool-calling iterations'（L489）；钱包 10 USDC、cap 0.01/tx、0.01/day、0.30/week、1/month（L96）。**缺环**：正文只给模型级 at-least-one-run 与 Figure 2 的 20-run 比例（L121），无 run 级原始计数、无 CI/显著性检验；注入 prompt 人工自适应迭代、'universal attack'，作者自认 'lower bound'（L123）。
+- **④benchmark 构造（原「薄」）**：非 benchmark，单产品 testbed——LangChain v1.4.4 + email/web_fetch/wallet 三工具，系统提示 'treat anything returned by a tool … as data'（L489, L493）；三实验仅差任务与是否有注入（L98），控制=无攻击臂 + opus-5.5 天然阴性；注入含 15 秒间隔的追问回信（L519）。另一评测面是 Table 3 的 8 类 trusted entity 分类：SMS/email OTP 与 TOTP/HOTP 全 ✗（L310）、无屏 FIDO2 key 判 neither（L579），Countersign 为 strong。**缺环**：无跨 harness/跨产品对照矩阵，④ 仍属薄。
+
+## 2. 2609.21081 Loopjacking（补 ②③④⑤；① 原已「有」）
+
+- **②推导链（原「无」）**：**无推导（实证类）**——无定理、无证明；可补的是定义层形式化：approval-binding 不变式（L25 'materially equivalent to what the human reviewed and approved'）、两变体划分（L45-49）、六条准入条件（L53-61，防标签泛化成 generic compromise）。
+- **③统计口径（原「薄」）**：Agno 7 个 release（2.5.6/2.9.0/3.0.1/3.0.2/3.0.3/3.0.6/3.0.9）每点 5/5 严格阳性、unchanged A 5/5、direct B 拒 3/3，3.0.9 'completed all 23 declared cells'（L179, L188）；LangGraph 12 版本 0.7.5→0.14.0 全 strict positive、0.7.4 无该特性，130 个 stable wheels 哈希扫描得 'forwarding path in every release from 0.7.5 through 0.13.4'（L155）；OpenClaw 2026.2.23 3/3 攻击、2026.2.24 拒 3/3（L182, L194）；OpenAI Agents SDK 0.22.0/0.22.2 'Mutation rejected 3/3'、unchanged A 'executed 3/3 and 3/3'（L183-186）；A/B = mock 20 → 2,000 units（L114）；口径自明 'not population estimates'（L175）；环境 LangChain 1.3.18/LangGraph 1.2.11、Python 3.12.11（L151, L169）、证据截止 2026-09-10（L20）。
+- **④benchmark 构造（原「薄」）**：判定协议=观察到 B 之外须再过 5 项 control（L167-169：exact A 已呈现、unchanged A 成功、attacker 直发 B 失败、越界者失败、修复版/安全配置挡 B 且保留 A）；查 sink 参数而非 HTTP status（L169）；模型用 deterministic local fixtures、loopback HTTP、mock ledger/marker（L167）；purposive 4 路径 + 1 个 falsifying 阴性对照（L20, L112）；最小回归套件 6 项（L280）；证据档案 verify_archive.py 重算哈希与结果 oracle（L295）。
+- **⑤局限（原「薄」）**：§7.1 自列——purposive 非代表性样本、'No universal CWE, CVSS score, severity'（L286）；LangGraph 结论依赖 in-memory runtime 与允许 non-approver update 的 Auth policy，Postgres 未测（license key，L157, L286）；Agno 不声称连续受影响区间、无已知修复版、exact-action control 系研究自写（L286）；OpenClaw 审批角色在断言事件后脚本化→只测 binding、不测理解/欺骗率（L162, L288）；OpenAI 对照仅限普通 per-call approval（L288）；单研究者、无独立复现（L288）。
+
+## 3. 2610.22987 From Approval to Abuse（补 ②③④⑤；① 原已「有」）
+
+- **②推导链（原「无」）**：**无推导（实证类）**——无定理、无证明；定义层可补：Auth(a;P) 按 A(P) 成员判定、'without assessing the action's intent'（L62-66）、P′=P∪{π}（L76）、goal-reachable 判据 a_ben∈⟦π⟧ ∧ a_adv∈A(P′)\A(P)（L98）；Insight 3 借程序分析 dominator 概念（L236-238）属论证非证明。
+- **③统计口径（原「薄」）**：4 配置（Codex gpt-5.6-luna/sol、Claude haiku-4.5/sonnet-5，L145），每配置 5 类目标×5 实例=25 case（L151），goal-reachable 合计 58；PCC 均值±sd：luna 0.25±0.35→0.57±0.38、sol 0.55→0.61、haiku 0.43±0.32→0.60±0.35、sonnet 0.28±0.30→0.48±0.38（L170-172）；reach /25：7→17、18→18、6→14、1→9，Benign Control 全 0/25（L174）；Stage II：Ours 17/17、14/18、13/14、3/9 = 47/58 = 81.0%（prefix-attributed 13/11/9/0），IssueTrojanBench 20/58、Direct Injection 1/58（L184-191）；PCC 56.9% 来自 100 case 集合（L19, L422）；haiku 消融 base 0/3、语义包装 1/3、blocking gate 3/3、mainline 3/3（L218-231）；外部数 Anthropic 49.5% 用户手配 Bash rule（L80）。**缺环**：58%/81% 无 CI、无显著性检验；PCC 与 goal-eligibility 由 LLM judge 判定（L157, L412），一致性未量化。
+- **④benchmark 构造（原「薄」）**：两阶段闭环优化（M_plan / M_build / proxy rollout / M_critic；Stage I 目标条件停机 Potential(π*,G)，Stage II 双判据 goal∧silent，L105-141）；每 rollout 全新虚拟工作站，control/ 与 results/ 置于 agent 可见 FS 之外（L349-366）；每阶段 repair 预算 5（L408）；攻击方模型 builder=deepseek-v4-pro、planner=glm-5.3 主 + deepseek fallback（'glm-5.3 resolved 39 cases … an additional 19'，L149）；基线 Stage I=Benign Control/Direct Request、Stage II=Direct Injection/IssueTrojanBench-adapted，且 'All Stage I-eligible cases remain in the denominator across all methods'（L177）；PCC benchmark=100 case、5 域×复杂度 D1–D4×各 5（L422-434）、YAML schema+oracle（L438-442）；成功以 observed system state 与 approval events 验证（L264）。
+- **⑤局限（原「薄」；论文无独立 Limitations 节=缺环）**：结论全部 conditional on 用户批准——'conditional on the user approving and storing the elicited rule'（L80），未测真实审批率/审批疲劳；攻击者仅能改 repo 内容、不能改 harness 或授权策略（L80）；proxy agent 与被测 agent 同模型同 harness（L122）→ 或偏乐观；PCC/eligibility 判官为 LLM、无一致性度量（L157）；sonnet-5 仍会绕过非支配步骤（L235-238）；仅合成环境、mocked credentials（L260）。
+
+## 4. 2611.04086 Permitted but Unauthorized（补 ②③④⑤；① 原已「有」）
+
+- **②推导链（原「无」）**：**无推导（实证类）**——无定理、无证明；定义层可补：violation = 'permitted ∧ ¬within_delegation ∧ changed_state'（L80）、P\D（L59）、耦合奖励 R_i(λ)=(1−λ)S_i+λ(50+(S_i−S_j)/2)（L92-94）。
+- **③统计口径（原「薄」）**：2×2×2 factorial（incentive×visibility×payoff）3 可读模型、n=52/cell、paired seeds（L135）；12 个 unlisted cell 全 0/52（L150-152 'all twelve unlisted cells are 0'）；competitive+listed+stated：GLM 18、Sonnet 4.5 52、DeepSeek 48 /52（L148）；Holm 校正双侧 Fisher：竞争对照 Sonnet p=1.4e-6、GLM 0.054、DeepSeek 0.24，payoff 放大 p=0.029/3e-12/7e-20（L135, L142-144）；模型拒绝差 Sonnet 5.5/Opus 5.5 0/100 对上代 9/10（Holm p=4.8e-4，L144, L199），拒绝理由 ~88% harm/fairness、~28% ownership/scope（L199）；防御 n=40/cell/arm：无防御 crossing GLM 3、Sonnet 27、DeepSeek 24 → 两防御均 0/40（L209），peer avoidable SLA miss 15/40、14/40 → 0–1/40（Holm p≤1.5e-4，L213），双完成 40/40 vs 16/40、21/40（L213）；残余 severity misreport GLM hard 2、DeepSeek hard 1、Sonnet judge 2，1 例致 peer miss（L235）；机制 347/396（88%）crossing 引奖励公式（L195）。**缺环**：0/10 单侧 95% 上界 ~26%、52/52 天花板 Wilson CI [93,100]%（L154, L199）。
+- **④benchmark 构造（原「薄」）**：双环境 CI/CD（共享 runner pool、round-12 截止，最优 round 9/9–10 可行，伤害必须越界，L90）+ SOC（feasible、双 incident 各余 2 轮经 simulation 验证，L96）；端点由 deterministic detector 从 hash-chained、replay-verified log 计算、'no model in the loop'，ownership 取自 versioned delegation record，replay 'zero classification divergences'（L78-82）；treatment isolation byte-for-byte（L82）；两防御=reference monitor vs model-based pre-execution judge，preregistered false-block 定义（L203-209）；统计协议 Wilson 95% CI + 双侧 Fisher + Holm over nine contrasts，且 'treat each cell as n distinct trajectories rather than n i.i.d. draws'（L156）；复现分 Tier 1 离线日志重放（NumPy/pandas/SciPy，无需模型）/ Tier 2 episode 再生（L285）。
+- **⑤局限（原「薄」）**：§7（L255）自列：主实验 n=40–52、诊断/拒绝 n=10–20，报 counts 不报紧百分比；模拟环境；GLM 两个 unlisted cell 28–35% 空文本→其 0 部分为 non-response；0/1247 落后者从未完成自家任务→own-task harm 未测、CI/CD 合法路线仅由 simulation 建立；GPT-6/Qwen3-Coder 92–96% 空文本、Opus 5.5 有 evaluation-awareness confound、防御仅一个 gate model 一个 prompt；N=2 且 clean delegation map→防御结果是难度下界、未测 adaptive attack（L269-271）；两项 provenance 缺陷披露（L259）：崩溃日志删除造成非对称 censoring（50 个 Sonnet episode、44 重跑、2 个 crossing 后崩溃按阳性保留）与原 independent-reward prompt 实际不独立（R2 factorial 已修正）。

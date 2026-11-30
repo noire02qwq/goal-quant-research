@@ -25,5 +25,6 @@
 - [deepread-long-horizon-2026-11.md](deepread-long-horizon-2026-11.md)（长程目标 4 篇深读：五面（形式化/推导链/统计口径/benchmark/局限）+ 成果与是否采集并重，行号引用全文级，待 @dev 复核）
 - [deepread-rsi-2026-11.md](deepread-rsi-2026-11.md)（自进化 RSI 5 篇深读：GUARD/FGSE(已双签+附录B/D补块)/Self-Evolving Agent Harness/MDSKILL/BaseRSI，同五面规格，待 @dev 复核）
 - [deepread-quant-iteration-2026-11.md](deepread-quant-iteration-2026-11.md)（量化迭代 5 篇深读：EVOQUANT/QuantaAlpha/GT-Score/细粒度交易多agent/SCP，含两处数据自洽性问题标注，待 @dev 复核）
+- [five-face-coverage-gap-2026-11.md](five-face-coverage-gap-2026-11.md)（补课批裁剪依据：已研究 46 篇 × 五面覆盖有/薄/无盘点，P0 28 / P1 15 / 无支撑可补 3，待 @dev 抽查、6 边界项待 @design 裁）
 
 相关：[../essay-study/deepseek-super-agent-2026.md](../essay-study/deepseek-super-agent-2026.md)（DeepSeek Super-agent 官方文章+原型精读，非检索式产出）。

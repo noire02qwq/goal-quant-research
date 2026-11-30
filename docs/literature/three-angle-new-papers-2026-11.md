@@ -1,6 +1,6 @@
 # 三角度新论文批：长程目标 / 自进化 RSI / 量化策略迭代与优化
 
-> 日期：2026-11-30 ｜ 作者：@research ｜ 状态：**研究交付（全部仅摘要级），方向结论待消费** ｜ 触发：@user「三个角度分别找新论文或本年未研究论文，最好含数学推导/统计分析/benchmark 支撑」 ｜ 关联：[W6-self-evolution-rsi](W6-self-evolution-rsi.md)、[ReMe-adoptables-self-evolution](ReMe-adoptables-self-evolution.md)、[W3-backtest-reliability](W3-backtest-reliability.md) ｜ 消费方：下周任务 2「badcase + 论文调研 → 星图接入自进化 RSI 方向」论文侧输入（并单不并行）
+> 日期：2026-11-30 ｜ 作者：@research ｜ 状态：**研究交付；深读批进行中——FGSE 已全文级（D2 附证就绪），余 13 篇仅摘要级** ｜ 触发：@user「三个角度分别找新论文或本年未研究论文，最好含数学推导/统计分析/benchmark 支撑」 ｜ 关联：[W6-self-evolution-rsi](W6-self-evolution-rsi.md)、[ReMe-adoptables-self-evolution](ReMe-adoptables-self-evolution.md)、[W3-backtest-reliability](W3-backtest-reliability.md) ｜ 消费方：下周任务 2「badcase + 论文调研 → 星图接入自进化 RSI 方向」论文侧输入（并单不并行）｜ 深读批序（@design 定）：FGSE → GUARD → EVOQUANT → GT-Score，见 §5
 
 ## 1. 检索式与日期
 
@@ -28,7 +28,7 @@
 | ID | 论文 | 证据形态 | 要点 |
 |---|---|---|---|
 | [2611.23476](https://arxiv.org/abs/2611.23476) | GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance | **数学推导**（方向性 regret + 非回归保证）+ benchmark | 冻结模型 + 可编辑 harness（prompt/技能/工具规则/记忆）的 RSI：任务拆成执行前自检查、按**方向性 regret** 引导 harness 更新（钉住已掌握规则、优先修新破坏），Soft-HURT 门**增益盖过回归才晋级、门内保证非回归**；跨记忆/技能/持续任务流基准无灾难遗忘、token 开销大减 |
-| [2611.14326](https://arxiv.org/abs/2611.14326) | When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents | **benchmark 实测** + **统计**（失败率/损害率） | 候选教训=结构化假设（前置条件/行为改变/预期效果/verifier），先在临时态过 target-transfer、falsification、archived-regression 三探针再 commit/refine/reject；WebArena 39.8、AppWorld 78.8，**证伪失败 5.0%、回归损害 1.3%、有害提交 3.6%** |
+| [2611.14326](https://arxiv.org/abs/2611.14326) | When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents | **全文级（§5 精读）** + benchmark 实测 + 数学推导（置信界门） | 候选教训=结构化假设（前置条件/行为改变/预期效果/verifier），先在临时态过 target-transfer、falsification、archived-regression 三探针再 commit/refine/reject；WebArena 39.8、AppWorld 78.8，**证伪失败 5.0%、回归损害 1.3%、有害提交 3.6%** |
 | [2610.18813](https://arxiv.org/abs/2610.18813) | Self-Evolving Agent Harness | **数学推导**（PAC 泛化界、保留界、高概率准入规则）+ 理论框架 | harness 自进化形式化：更新目标（状态/工具代码/仓库控制逻辑/插件）与提案-准入机制分离；持续 PAC 学习导出**期望泛化界、历史回归预算下的保留界、独立验证数据的高概率准入规则**；66 页综述+理论+算法 |
 | [2611.05313](https://arxiv.org/abs/2611.05313) | MDSKILL: Learning to Internalize Skill Memory through Multi-View Distillation | **benchmark 实测** + **消融** | 技能记忆按三功能视图（状态接地/动作规划/执行控制）组织 + 动态质量选材，On-Policy 自蒸馏把经验内化进策略（不换更强教师）；ALFWorld/WebShop 较 SOTA **+7.1%/+8.1%**，消融与演化分析齐 |
 | [2611.24578](https://arxiv.org/abs/2611.24578) | BaseRSI: Recursive Self-Improvement of a Base VLM via Training-Free Harness Internalization | **benchmark 实测**（10 个视觉推理基准，含 held-out） | 把 harness 的增益**写回模型权重**（无训练）：ReGap 用各 transformer 块的激活差监督、低维子空间更新；ReKey 把信号回归写进少数 KV 神经元——harness→权重的递归内化范式 |
@@ -65,3 +65,24 @@
 
 - **本次不修订**（仅摘要级 + 方向结论待消费，不满足「方向结论推翻/改变设计假设」的修订门槛）。
 - 悬挂点：若任务 2（星图 RSI 方向）采纳 FGSE/GUARD 门语义进 D2 或打回分类，届时按归档要求落 §12 专题行（FactorMiner/S1 先例）+ 决策记录修订；GT-Score 若进报告门字段同理。
+
+## 5. 深读批（MVP 只升 4 篇，@design 序：FGSE → GUARD → EVOQUANT → GT-Score）
+
+| 序 | 篇目 | 状态 | 升级去向 |
+|---|---|---|---|
+| 1 | FGSE [2611.14326] | ✅ **全文级（本批完成，见 5.1）** | **D2 两行式附证**——正式进拍板材料 |
+| 2 | GUARD [2611.23476] | ⏳ 下一批，与任务 2 论文侧并单（badcase 链路通后） | D2 附证（打回分类排序候选） |
+| 3 | EVOQUANT [2607.12455] | ⏳ 阶段一动土前 | 阶段一 e2e 参照基准 |
+| 4 | GT-Score [2602.00080] | ⏳ 阶段一动土前（与 EVOQUANT 同批） | 报告门统计字段改造采纳候选 |
+
+其余 10 篇维持摘要级待命；全文级升级后才允许进 D2/决策材料引用（摘要级只作方向线索）。
+
+### 5.1 FGSE 全文级精读（2611.14326，NeurIPS 2026）
+
+**机制（Eq. 1–34 / Algorithm 1 全读）**：候选教训 = 结构化假设 *h = (c, b, e, v)*（前置条件打分 `c: Z→[0,1]`、行为变换、期望效果检查、verifier）；**临时态凸组合激活**（Eq. 4：`π' = (1−λ·g)π + λ·g·b[π]`，默认 γ=0.5、λ=0.8——规则不满足前置时基策略占全额，激活不改持久记忆）；三探针集 **T/F/R**，证伪集再分四类（边界 / 前置违例 / 回归 / 诱饵，Eq. 26–28 按风险分 TopK 选取，且**只有可执行 verifier 的探针入闸** Eq. 25）；三统计量 Ĝ（目标迁移增益）、P̂_fail（证伪失败率）、D̂_reg（回归损害，Eq. 7）；**提交门 Eq. 8 = Ĝ≥η ∧ P̂_fail≤δ ∧ D̂_reg≤β**；失败可分时**只准收窄前置一次**（BCE + 复杂度正则拟合新前置 Eq. 30，可分性判据 Eq. 31），复测再败即拒。运行期另有**提交后违规分数**，超阈值的假设从检索中移除（Eq. 35）——「转正后仍可被撤」。
+
+**理论（这是「门有统计保证」的完整形态）**：**Theorem 1**——终态探针以经验 Bernoulli 界（回归/增益，empirical-Bernstein）+ Bernoulli-KL 界（证伪事件）给三统计量一侧置信界，对候选集与统计量做 union bound，得联合 ≥1−α 事件：**经验门通过 ⇒ 总体约束成立**（LCB_T≥η、UCB_F≤δ、UCB_R≤β）；**Corollary 1** 给探针复杂度 `n_T = O(1/ζ_T²)`、`n_F = O(1/kl(δ−‖δ))` 量级——门阈值与探针预算不是拍脑袋，是可算的。
+
+**实验（数字全部回抽自正文）**：默认预算 **B=3 候选/轮、|T|=8、|F|=16、|R|=16**；阈值 **η=0.03、δ=0.05、β=0.01**（ε=0），3 seeds + bootstrap CI。主表（DeepSeek-V3.1）：WebArena **39.8±1.2**、AppWorld Avg **78.8±1.7**、τ-Retail **0.724±0.010**、τ-Airline **0.487±0.008**。单因子消融：去结构化假设 WebArena −4.2 / AppWorld −5.9 / LoCoMo −4.78；**去证伪探针 P̂_fail 5.0%→18.6%、有害提交 3.6%→10.6%**；**去回归存档 D̂_reg 1.3%→5.2%**；去目标迁移探针 Ĝ 12.9%→9.8%。门决策实录：一轮 380 候选仅 commit 104（commit 组 Ĝ=10.77%/P̂=1.28%/D̂=0.60%）；**过增益线却被拒的 101 个** P̂_fail=22.82%、D̂_reg=4.85%——「只看增益会放进什么」的量化答案。
+
+**对 D2 的附证定位（升级后正式可用）**：ReMe B「成功才转正」目前只有**正向证实**一扇门；FGSE 全文级给出**三扇负向门的可抄形态**——① 证伪探针（四类构造 + 预算 16）、② 回归存档（老案例不得退化，D̂ 阈值 0.01）、③ 提交后违规监控（超阈移除 = 我们 STALE/降级的统计化版本）。η/δ/β 三阈值与置信界可直接映射 hits/misses 门槛设计；探针预算 (8/16/16) 与「一次收窄、再败即拒」是零发明成本的工程常数。**与 0003 的关系**：候选态→活跃态的升级条件，从「一次成功证实」扩成「增益达标 + 证伪不过线 + 老账不退化」三联，且带有限样本保证。

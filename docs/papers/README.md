@@ -72,3 +72,8 @@
 | arXiv-2611.33652.pdf | Self-supervised Clipped-objective RL Framework for Risk-aware Portfolio Management | https://arxiv.org/abs/2611.33652 | docs/literature/three-angle-new-papers-2026-11.md |
 | arXiv-2510.21861.pdf | Mirror Loop 原文（2607.07663 转引的关键证据链，裁③取原文） | https://arxiv.org/abs/2510.21861 | docs/literature/W6-self-evolution-rsi.md（待补课段改引） |
 | diving-reliable-self-evolving-2026.pdf | Diving into Reliable Self-Evolving Agents: A Survey（Preprints.org 202609.0913，非 arXiv 来源按短名-年份归档） | https://www.preprints.org/manuscript/202609.0913 | docs/literature/W6-self-evolution-rsi.md |
+| arXiv-2611.21056.pdf | Evaluation-Free Recursive Self-Improvement for Coding Agents | https://arxiv.org/abs/2611.21056 | docs/literature/W6-self-evolution-rsi.md |
+| arXiv-2611.06328.pdf | EvoCodeAgent: Project-Level Code Generation via Architecture-Code Co-Evolution and Experience-Guided Repair | https://arxiv.org/abs/2611.06328 | docs/literature/W6-self-evolution-rsi.md |
+| arXiv-2611.07595.pdf | Evolver: Turning Agent Exploration into Evolving Capabilities | https://arxiv.org/abs/2611.07595 | docs/literature/W6-self-evolution-rsi.md |
+| arXiv-2611.07624.pdf | Beneath the Surface: What We Overlook When We Talk About Agent Evolution | https://arxiv.org/abs/2611.07624 | docs/literature/W6-self-evolution-rsi.md |
+| arXiv-2503.01935.pdf | MultiAgentBench: Evaluating the Collaboration and Competition of LLM agents | https://arxiv.org/abs/2503.01935 | docs/literature/W4-hitl-approval-authorization.md（§4 群组候选） |

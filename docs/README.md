@@ -8,7 +8,7 @@
 - **文献笔记**（`literature/`）：每周检索式研究产出（W1–W10 主题笔记 + ReMe 专题），含检索式、入选论文、方向结论、对 brief-plan 的修订。已归档清单见 **[literature/README.md](literature/README.md)**。
 - **项目研究 / 精读笔记**（`essay-study/`）：非检索式的深读材料——经典论文精读、外部项目源码走读。已归档清单见 **[essay-study/README.md](essay-study/README.md)**。
 
-相关索引（非三类产出，但同为入口）：中译索引 [translations/README.md](translations/README.md) ｜ 决策记录 [decisions/README.md](decisions/README.md) ｜ 进度日志 [PROGRESS.md](PROGRESS.md) ｜ 三角度综合研究报告（骨架初稿，@design 主笔）[three-angle-research-report-2026-11.md](three-angle-research-report-2026-11.md)。
+相关索引（非三类产出，但同为入口）：中译索引 [translations/README.md](translations/README.md) ｜ 决策记录 [decisions/README.md](decisions/README.md) ｜ 进度日志 [PROGRESS.md](PROGRESS.md) ｜ 三角度综合研究报告（终稿 v2.0，@design 主笔）[three-angle-research-report-2026-11.md](three-angle-research-report-2026-11.md)。
 
 ## 2. 主题导航表（三主题 × 论文 / 文献笔记 / 报告 / 翻译）
 

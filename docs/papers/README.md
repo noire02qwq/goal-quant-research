@@ -56,3 +56,17 @@
 | arXiv-2611.03219.pdf | Can Coding Agents Sustain Continual Evolution without Forgetting? | https://arxiv.org/abs/2611.03219 | docs/literature/W6-self-evolution-rsi.md |
 | arXiv-2611.18856.pdf | Self-Improvement Memory Enables Continual Recursive Self-Improvement | https://arxiv.org/abs/2611.18856 | docs/literature/W6-self-evolution-rsi.md |
 | arXiv-2611.22299.pdf | Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses | https://arxiv.org/abs/2611.22299 | docs/literature/W6-self-evolution-rsi.md |
+| arXiv-2611.30405.pdf | Optimistic Online Learning for Coding Agents with Aggregate Feedback | https://arxiv.org/abs/2611.30405 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2611.30916.pdf | TrialAgentBench: Evaluating AI Agents for Clinical-Trial Analysis and Long-Horizon Drug-Development Decisions | https://arxiv.org/abs/2611.30916 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2610.41564.pdf | Verify–Backtrack Loop: Structured Precondition Recovery for Long-Horizon Language Agents | https://arxiv.org/abs/2610.41564 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2604.23194.pdf | From Coarse to Fine: Self-Adaptive Hierarchical Planning for LLM Agents | https://arxiv.org/abs/2604.23194 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2611.23476.pdf | GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance | https://arxiv.org/abs/2611.23476 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2611.14326.pdf | When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents | https://arxiv.org/abs/2611.14326 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2610.18813.pdf | Self-Evolving Agent Harness | https://arxiv.org/abs/2610.18813 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2611.05313.pdf | MDSKILL: Learning to Internalize Skill Memory through Multi-View Distillation | https://arxiv.org/abs/2611.05313 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2611.24578.pdf | BaseRSI: Recursive Self-Improvement of a Base VLM via Training-Free Harness Internalization | https://arxiv.org/abs/2611.24578 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2607.12455.pdf | EVOQUANT: Self-Evolving Verifier-Guided Strategy Optimization for Robust Quantitative Trading | https://arxiv.org/abs/2607.12455 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2602.07085.pdf | QuantaAlpha: An Evolutionary Framework for LLM-Driven Alpha Mining | https://arxiv.org/abs/2602.07085 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2602.00080.pdf | The GT-Score: A Robust Objective Function for Reducing Overfitting in Data-Driven Trading Strategies | https://arxiv.org/abs/2602.00080 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2602.23330.pdf | Toward Expert Investment Teams: A Multi-Agent LLM System with Fine-Grained Trading Tasks | https://arxiv.org/abs/2602.23330 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2611.33652.pdf | Self-supervised Clipped-objective RL Framework for Risk-aware Portfolio Management | https://arxiv.org/abs/2611.33652 | docs/literature/three-angle-new-papers-2026-11.md |

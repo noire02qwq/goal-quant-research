@@ -70,3 +70,5 @@
 | arXiv-2602.00080.pdf | The GT-Score: A Robust Objective Function for Reducing Overfitting in Data-Driven Trading Strategies | https://arxiv.org/abs/2602.00080 | docs/literature/three-angle-new-papers-2026-11.md |
 | arXiv-2602.23330.pdf | Toward Expert Investment Teams: A Multi-Agent LLM System with Fine-Grained Trading Tasks | https://arxiv.org/abs/2602.23330 | docs/literature/three-angle-new-papers-2026-11.md |
 | arXiv-2611.33652.pdf | Self-supervised Clipped-objective RL Framework for Risk-aware Portfolio Management | https://arxiv.org/abs/2611.33652 | docs/literature/three-angle-new-papers-2026-11.md |
+| arXiv-2510.21861.pdf | Mirror Loop 原文（2607.07663 转引的关键证据链，裁③取原文） | https://arxiv.org/abs/2510.21861 | docs/literature/W6-self-evolution-rsi.md（待补课段改引） |
+| diving-reliable-self-evolving-2026.pdf | Diving into Reliable Self-Evolving Agents: A Survey（Preprints.org 202609.0913，非 arXiv 来源按短名-年份归档） | https://www.preprints.org/manuscript/202609.0913 | docs/literature/W6-self-evolution-rsi.md |

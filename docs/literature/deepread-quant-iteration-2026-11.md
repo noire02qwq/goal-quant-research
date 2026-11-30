@@ -56,7 +56,7 @@ Eq(1)→(2)→(3) 的目标—轨迹—策略三层写法连贯（L128、L144、
 复合目标 `GTScore=µ·ln(z)·r²/σ_d`（L51、L66），显著性 `z=(µ−µ_m)/(σ/√N)`（L53），分段定义 Algorithm 1：z≤0 → 100+100(1−e^{−|z−1|})；0<z≤1 → 100(1−e^{−|z−1|})；z>1 → −µ·ln(z)·r²/(σ_d+ϵ)，ϵ=1e−6（L57–58、L65–66）。最小样本 `n_min=50` 笔交易，否则大额惩罚（L68）。数据：yFinance 市值前 50 标普 500 成分、2010-01–2024-12、约 3770 交易日/股（L36）；三策略 RSI/MACD/Bollinger（L37–40）；随机搜索每 trial 25 次评估（L43）。walk-forward：训练 4 年、验证 2 年、步长 1 年、train–val 间 30 天 embargo，共 9 段、验证覆盖 2014–2024（L41）；Monte Carlo：15 种子（42–56）、9000 trials（L42、L73）。基线目标：−Profit、−Sharpe、−Sortino（L46–47）。成本：主表不含成本，Figure 3 做 0–10 bps/边敏感性（L156、L170）。
 
 ### ② 推导链
-z 的地位被作者明确定位为启发式：常被当作 t 统计量但依赖近似高斯/i.i.d.，"we therefore treat z primarily as a heuristic gating term ... rather than as an exact hypothesis test"（L55）。ln(z) 作显著性门并锚定 z=1（L61）、r² 惩罚离群依赖（L64）、σ_d 只罚下行（L65）——均为直觉论证。**缺环**：分段函数形式（100+100(1−e^{−|z−1|})）无连续性或最优性推导，来源指向学位论文（L69）；r² 的回归口径（对谁回归）全文未定义；GT-Score 最大化的一致性/收敛保证不存在。98% 提升是算术：0.365 vs 基线均值 0.185（L100，"98% improvement in generalization ratio (0.365 vs. 0.185)"）。
+z 的地位被作者明确定位为启发式：常被当作 t 统计量但依赖近似高斯/i.i.d.，"we therefore treat z primarily as a heuristic gating term ... rather than as an exact hypothesis test"（L55）。ln(z) 作显著性门并锚定 z=1（L61）、r² 惩罚离群依赖（L64）、σ_d 只罚下行（L65）——均为直觉论证。**缺环**：分段函数形式（100+100(1−e^{−|z−1|})）无连续性或最优性推导，来源指向学位论文（L69）；r² 的回归口径（对谁回归）全文未定义；GT-Score 最大化的一致性/收敛保证不存在。98% 提升是算术**且仅指 walk-forward 泛化比率**：0.365 vs 基线均值 0.185（L100，"98% improvement in generalization ratio (0.365 vs. 0.185)"）；**Monte Carlo 语境的泛化比率提升是 56%**（0.183 vs 基线 ~0.117，且 MC 里 GT 原始测试收益更低 43.6% vs 46–50%）——两语境不可混引（@dev GT-Score 自译对拍点，2026-11-30）。
 
 ### ③ 统计口径
 配对 t 检验（Monte Carlo OOS 收益，N=2250/目标）：vs Sharpe 均差 −0.028、t=−2.45、p=0.014、Cohen's d=−0.041；vs Sortino −0.058、t=−5.05、p<0.001、d=−0.083；vs Simple −0.060、t=−5.22、p<0.001、d=−0.086（L107）。Wilcoxon 配对：p=0.139（Sharpe）、p<0.001（Sortino/Simple）（L107）。walk-forward 5340 trials、N=1335/目标（L88、L93–96）；全研究 ">14,000 optimization trials"（L175）。效应量均小（d<0.2，L107）。样本期 2010–2024、50 股、15 种子（L36、L42）。过拟合控制：9 段 walk-forward+30 天 embargo（L41）、以 generalization ratio 为主证据、作者自认 "we treat the reported p-values as descriptive" 且 "do not implement an explicit data-snooping correction"（L109、L169）——多重检验校正未做，列为 future work（L172）。
@@ -68,7 +68,7 @@ z 的地位被作者明确定位为启发式：常被当作 t 统计量但依赖
 自述：z 的高斯/i.i.d. 假设与肥尾、异方差、自相关冲突（L166–167）；主表无交易成本（L170）；无显式 data-snooping 校正（L169）；仅日频、大盘 50 股、无 paper/live（L162–163）。前视/幸存者：**未报告**——"top 50 S&P 500 companies by market capitalization"（L36）为当前成分回溯，未讨论成分点时点化与退市。可复现处：代码与结果文件公开（github.com/shep-analytics/gt_score，L192；MDPI 补充材料 L184）。不可复现处：r² 定义缺失、分段函数形式依赖未随文给出的学位论文实现（L69、L57）。
 
 ### 成果与是否采集
-- **采集**：PDF 已归档（papers/arXiv-2602.00080.pdf）；全文级深读完成；@dev 复核：**待对拍**（p/CI/d 三件套与 98% 算术是语义对拍重点）。
+- **采集**：PDF 已归档（papers/arXiv-2602.00080.pdf）；全文级深读完成；**已正式发表于 J. Risk Financial Manag. 2026（MDPI）**，标题以期刊版为准（@dev 自译核对）；@dev 复核：**待对拍**（p/CI/d 三件套与 98% 算术是语义对拍重点）。
 - **采纳**：**改造采纳候选**——报告门统计字段（显著性/一致性/下行风险合成 + generalization ratio）的来源；引用须连带「p 为 descriptive、未做窥探校正」的自限口径。
 
 ### 与我方在研件对应关系

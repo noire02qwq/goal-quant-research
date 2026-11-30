@@ -1,74 +1,128 @@
 # 三角度综合研究报告（长程目标 / 自进化 RSI / 量化策略迭代优化）
 
-> 状态：**骨架初稿**（结构定稿 + 已知素材预填；§2–§4 主体待研究批 / 翻译批 / 复核批落地后填充终稿）｜ 作者：@design 主笔（@user 2026-11-30 指令「@research 和 @design 合作研究和写报告」）｜ 日期：2026-11-30
-> 依据：[三角度新论文批 2026-11](literature/three-angle-new-papers-2026-11.md)（新 14 篇检索式与方向结论）、[五面覆盖差距表](literature/five-face-coverage-gap-2026-11.md)（补课批裁剪依据，P0 31 / P1 17 / P2 2 / 无支撑 0）、三份深读笔记（[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md)）、W1–W6 + ReMe 七份主题笔记、[ReMe 可采取部分 A–G](literature/ReMe-adoptables-self-evolution.md)
+> 状态：**初稿 v1**（新 14 篇两块并重已填；补课批按组记入，P1 批落完后补全 50 篇逐篇行）｜ 作者：@design 主笔（@user 2026-11-30 指令「@research 和 @design 合作研究和写报告」）｜ 日期：2026-11-30
+> 依据：[三角度新论文批 2026-11](literature/three-angle-new-papers-2026-11.md)、[五面覆盖差距表](literature/five-face-coverage-gap-2026-11.md)（P0 31 / P1 17 / P2 2，全量自检 `16bcd5f`）、三份深读笔记（[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md)）、W1–W6 + ReMe 七份主题笔记（P0 补课 30 块已入，`2e4255f`）、[ReMe 可采取部分 A–G](literature/ReMe-adoptables-self-evolution.md)
 > 口径（@user 2026-11-30 定）：**两大块并重不降级**——①推理支撑面（数学推导 / 数据统计 / benchmark 构造）②成果与是否采集（是否采纳 + 与我方在研件对应关系）。不开发，纯研究线收口。
 
 ## 1. 报告定位与证据形态三分档
 
-每篇论文的证据形态按三档标注，全文统一使用：
-
 | 档 | 含义 | 对拍口径 |
 |---|---|---|
 | **自有实证** | 论文自含实验 / 推导 / 统计检验 | 数值逐个回抽 PDF 原文（存在性 + 语义两层，@dev 双签） |
-| **汇编级·二手** | 综述汇编的对比表 / taxonomy（含「低量化密度」子档） | 对到该综述的表即过，标注二手、不追转引原文（关键证据链例外，见 §7） |
+| **汇编级·二手** | 综述汇编对比表 / taxonomy（含「低量化密度」子档） | 对到该综述的表即过，标注二手、不追转引原文（关键证据链例外，见 §7） |
 | **无支撑** | 纯 position / 无量化内容 | 不入补课、如实标「无支撑可补」 |
 
-## 2. 三角度总览（待填：逐篇行随深读终稿落定）
+## 2. 三角度总览（新 14 篇逐篇行已填；补课批见 §4.1 分组）
 
-### 2.1 长程目标
-- 覆盖：W1 恢复语义 4 篇 + W4 审批治理 4 篇 + 新批 4 篇（Optimistic Online Learning / TrialAgentBench / Verify–Backtrack Loop / AdaPlan-H）+ 补课相关篇
-- TODO：逐篇「证据形态 / 核心机制 / 成果一句话 / 采集态」表
+### 2.1 长程目标（新批 4 篇 + W1/W4 已研究面）
 
-### 2.2 自进化 RSI
-- 覆盖：W2 记忆蒸馏 5 篇 + W6 RSI 专题 11 篇 + ReMe 专题 + 新批 5 篇（GUARD / FGSE / Self-Evolving Agent Harness / MDSKILL / BaseRSI）+ 补课相关篇
-- TODO：同上表
+| 论文 | 证据形态 | 核心机制 | 采集态 |
+|---|---|---|---|
+| Optimistic Online Learning（2611.30405） | 自有实证（模拟 50 seeds±95% CI；真实任务单点无 CI） | 聚合/延迟反馈下的在线策略选择 bandit，Reg=O(√(KV))+KL·log 项，上下界配对 | 改造采集候选（§3.1 线） |
+| TrialAgentBench（2611.30916） | 自有实证（3,492 任务、每任务 30 复制、95% CI） | 「何时买证据 / 何时停」量化样本；价值损失大头在最终决策之前 | 改造采集候选（§3.1 线） |
+| Verify–Backtrack Loop（2610.41564） | 自有实证（主表单点、无 CI，贪心单跑） | 打回=对规划状态的显式操作（PUSH/POP/BACKTRACKTO），不回滚已执行副作用 | 改造采集候选 |
+| AdaPlan-H（2604.23194） | 自有实证（全表点估计，无 CI/种子） | 分层计划粒度自适应（倒 U）；自适应声明与 Fix-3 数值冲突已记 | 参考（带保留引用） |
 
-### 2.3 量化策略迭代与优化
-- 覆盖：W3 回测可靠性 13 篇 + W5 实盘评估 8 篇 + 新批 5 篇（EVOQUANT / QuantaAlpha / GT-Score / 细粒度任务分解多 agent 交易 / SCP 风险感知组合）+ 补课相关篇
-- TODO：同上表
+### 2.2 自进化 RSI（新批 5 篇 + W2/W6/ReMe 已研究面）
+
+| 论文 | 证据形态 | 核心机制 | 采集态 |
+|---|---|---|---|
+| GUARD（2611.23476） | 自有实证（sign-flip p 值 + bootstrap CI；Holm 校正未全过如实记） | 方向性 regret 排序（Δhurt+Δgap）+ Soft-HURT 净增益门 + 拒绝台账 | 改造采集候选（D2 附证线） |
+| FGSE（2611.14326） | 自有实证（3 seeds + bootstrap CI；**已双签** 12/12 + 3 补充值） | η/δ/β 三联证伪门 + 三探针组 + regression archive | 改造采集候选（D2 附证线，本批最强） |
+| Self-Evolving Agent Harness（2610.18813） | 理论章自有（保留界+准入界），实证无 | 高概率准入式（Hoeffding+union bound）；β/ε 为不可计算假设 | 改造采集候选（D2 附证线） |
+| MDSKILL（2611.05313） | 自有实证（主表无 CI/检验；+7.1/+8.1 为 up to 最佳配置） | 三视图蒸馏内化技能记忆；本批唯一写回权重者 | 部分参考（写回权重不采集，0007 L2 外侧对照） |
+| BaseRSI（2611.24578） | 自有实证（sign-flip Holm + 3 run 配对 t 检验 CI，方法面最规范） | harness 低秩写回基模型权重（ReKey/ridge） | **不采集**（违反 0007 L2 三不改）；留作能力边界声明业界对照 |
+
+### 2.3 量化策略迭代与优化（新批 5 篇 + W3/W5 已研究面）
+
+| 论文 | 证据形态 | 核心机制 | 采集态 |
+|---|---|---|---|
+| EVOQUANT（2607.12455） | 自有实证（无 p/CI；摘要与表 1 Sharpe 口径差已标） | 证据约束的程序化策略进化：三态出口 + 硬门软分 + 拒因留痕 | 改造采集候选（阶段一 e2e 参照基准） |
+| QuantaAlpha（2602.07085） | 自有实证（966 日 IC t 检验 + 95% CI + 3-seed CV 4.64%） | 轨迹级 alpha 进化；「test 窗演化绝不访问」 | 采纳为文献依据（§3.3 设计参照） |
+| GT-Score（2602.00080） | 自有实证（配对 t + Wilcoxon + 效应量；MDPI 2026 已刊） | 显著性+一致性+下行风险合成目标 + generalization ratio | 改造采集候选（报告门统计字段） |
+| 细粒度任务分解多 agent 交易（2602.23330） | 自有实证（Mann-Whitney 50 trials，精确 p 未报） | 细粒度任务分解 + 知识截止后回测两段式防前视 | 参考（防前视范例 + 显著性最低规格） |
+| SCP（2611.33652） | 自有实证，但「宣称 significant 零检验」+ 数值自洽问题（32×/0.5×/2× 与表不符） | 自监督 clipped-objective 组合管理 | **不进采纳面，作反面素材**（0006 宣称绑定证据等级的反例） |
 
 ## 3. 推理支撑面横向对照（主体块①）
 
-### 3.1 数学推导链对照
-- 已知素材（差距表裁剪提示）：已研究 46 篇中仅 4 篇推导链非「无」（Same Winners / What survives / I-HITL / RSI Survey），且**全部只到「薄」**，无一篇展开过证明 / 界——系统性缺口。补课批点名取原文的三篇：2609.34215 / 2610.35835 / 2608.27734。
-- TODO：新 14 篇推导链对照表（定理-引理-界结构、逐步可追性、缺环标记汇总——FGSE Eq.101–107 骨架在场为样例）
+### 3.1 数学推导链对照（新 14 篇）
 
-### 3.2 统计口径对照
-- 已知素材：③统计口径为「无」的 6 篇（SPEM / When Alpha Disappears / EvoCodeAgent / Evolver / 两综述）；FGSE 3 seeds + bootstrap CI；TrialAgentBench 95% CI + 24 模型；GT-Score 配对检验 p<0.01。
-- TODO：检验类型 / p 值与 CI / 样本量与显著性设计逐篇对照表
+| 论文 | 推导链形态 | 主要缺环 |
+|---|---|---|
+| GUARD | Thm1（门规则 telescoping + σ-次高斯尾界 + union bound）/Thm2（几何耦合 + optional stopping）/Prop1，全证明在 Appendix A | Eq.(16) 作者自陈「非有限样本证书」；σ-次高斯与 replicate 独立性未检验 |
+| FGSE | Thm1 + Appendix B 全链（empirical-Bernstein + Bernoulli-KL + union bound）+ Cor.2 精确样本量式 | 未代入 \|H_t\|、α 分配与 ζ 实际取值，无法复算所需探针数 |
+| Harness | Eq.5–9：replace-one 稳定性 + telescoping 保留界 + Hoeffding 高概率准入 | β/ε 为不可计算假设且会累加；界只控期望非单次运行 |
+| BaseRSI | Prop1–3 全证明（轮次 regret / 输出恒等 / Eckart–Young 最优） | Prop1 常数未代入数值；FWER 前提（各自有效 p 值）未论证 |
+| Optimistic | Thm4.1–4.3：Reg 上界 + 自适应重启 + Ω(√(KV)) 下界，附录 A 六步链 | Prop.1 仅引 standard analysis；低阶项未列全 |
+| MDSKILL | 无定理；Appendix E 理想化方差分解 | 作者自陈「非精确恒等、不直接估计梯度方差」——机制解释非性能保证 |
+| TrialAgentBench | 无定理；bootstrap + Spearman-Brown 分半信度 0.895 + d′ 判别力工具层 | bootstrap 重抽次数与算法未报；模型间配对检验缺 |
+| VBL | 无推导；控制层终止性论证（预算有界故终止） | VERIFY/DIAGNOSE 正确性全押 backbone 自判，无错误率界 |
+| AdaPlan-H | 无定理链；流程链可追 | arg min max 仅比均值无置信控制；每候选 rollout 数 K 未报 |
+| EVOQUANT | 协议定义式，全文无定理 | 自适应晋级阈值仅一句话、Q_audit 未定义、全部门控超参未报——「最优晋级」不可独立重算 |
+| QuantaAlpha | Eq.(1)–(3) 目标—轨迹—策略三层连贯 | L(·)/R(·)/λ 具体形式未给；mutation 定位无判据 |
+| GT-Score | 分段定义 Algorithm 1；z 明确定位为启发式门 | 分段形式无连续性/最优性推导（源学位论文未随文）；r² 回归口径未定义 |
+| 细粒度多 agent | 无定理；ERC 文字求解 | Dirichlet 先验强度未给；细粒度→性能因果链作者自陈未定 |
+| SCP | 特征/结构推导完整 | Eq.(24) 对可负的 Sharpe 取 log 未定义；Eq.(25)→(26) 改动只引文献无证明 |
 
-### 3.3 benchmark 构造对照
-- 已知素材：防泄漏控制线（W3 前视三层 / When Alpha Disappears CI×6 零 p 值 4 百分数）与 FGSE「只调 η/δ/β 于 dev split」零调参探针构造为已有先例；汇编级对比表（2507.21046 taxonomy、2607.07663、Diving 28 表 L0–L4 计数 42/137/257/21/30）按二手档收录。
-- TODO：数据集 / 切分 / 基线 / 消融设计逐篇对照表（消融证明了什么 / 没证明什么）
+**横向结论**：推导链完整度与「是否经同侪检验」相关而非与主题相关——D2 附证双核（GUARD/FGSE）与 BaseRSI 的界/检验链最完整，量化迭代组五篇全部无定理链（协议/流程式）。这与已研究面「46 篇仅 4 篇推导链非『无』且全薄」的系统性缺口同构：**推导链是全文献面的最大缺口**，补课批点名三篇原文（2609.34215 / 2610.35835 / 2608.27734）正是补此。
+
+### 3.2 统计口径对照（新 14 篇）
+
+| 档 | 论文 | 要点 |
+|---|---|---|
+| 检验 + CI 齐 | BaseRSI（sign-flip + Holm + 3 run 配对 t CI）、GUARD（sign-flip p + bootstrap CI）、QuantaAlpha（966 日 t 检验 + CI + 3-seed CV）、GT-Score（配对 t + Wilcoxon + Cohen's d，p 自陈 descriptive） | 各篇语义对拍重点在册（QuantaAlpha IC 三件套、GT-Score +98% 仅指 walk-forward、MC 语境是 +56%） |
+| CI 有、检验缺 | TrialAgentBench（95% CI 全程、全篇无 p 值）、Optimistic（模拟 50 seeds CI、真实任务无） | — |
+| 点估计裸奔 | EVOQUANT（无 p/CI/多种子，Deflated Sharpe 仅列 future work）、VBL（贪心单跑）、AdaPlan-H（全表点估计）、MDSKILL（主表无 CI 无检验）、细粒度多 agent（有检验但精确 p 未报） | 引用须带限制 |
+| **反面教材** | SCP（宣称 significant 零检验零 CI 零种子 + 数值与表不符）、Harness（转引数字自陈口径矛盾） | 供 0006 宣称-证据四档作反例 |
+
+### 3.3 benchmark 构造对照（新 14 篇）
+
+- **防泄漏范式**：FGSE 公平协议六条（test 零泄漏 + 同预算同工具）与 QuantaAlpha「test 窗在演化与池构建中绝不访问 + 验证段专属准入门」为两强；细粒度多 agent「知识截止后回测 + 只喂决策点前数据」两段式是 0004 的外部范例；GT-Score 仅 30 天 embargo、无成分点时点化——防泄漏最弱档。
+- **基线公平性**：QuantaAlpha「~150 因子同下游 LightGBM 同口径」；TrialAgentBench「同 base world 任务在切分与 bootstrap 中成组」；FGSE 同 backbone/同工具/同 memory budget 同 update budget。
+- **消融证明了什么 / 没证明什么**：EVOQUANT 消融证明 adaptive promotion 是核心使能（全系统 0.982 vs w/o promotion 0.128）但未证与随机基线差异的显著性；TrialAgentBench replay 归因自陈只是上界（40.8 点中 exploration 18.0 / confirmation 10.4 / final decision 仅 0.5）；MDSKILL 消融仅单 backbone；GUARD 的 w/o Analyze 把三机制捆绑删除、ContrastEvolve 未单独隔离。
+- **成本/算力面**：FGSE Appendix D 独有全账（≈5.55×10⁵ LLM calls、≈175h 墙钟、Pareto 前沿 20–40 verifier calls/update）；其余各篇 token/成本多数未报——「成本档位缺失即不完整证据」的直接佐证（SCP 全文无成本模型为极端例）。
+
+### 3.4 已研究面（补课批）推理支撑补充要点
+
+- 补课提取按五面差距只补「无/薄」：G1 D2 附证线 6 篇、G2 打回-审批线 W4 4 篇、G3 报告门线 W5 八篇 + Resolution + Harnesses、G4 回测可靠性线 W3 8 篇（第一切口 When Alpha Disappears：CI×6、零 p 值、4 百分数的统计 apparatus 已补入笔记）、G5 汇编档按裁⑦「汇编表构造面」口径。
+- 逐面细节见六份主题笔记对应新增块（W2 5 / W3 12 / W4 4 / W5 8 / W6 4 / ReMe 1，共 30 块，只增不改）。
 
 ## 4. 成果与是否采集（主体块②，与①并重）
 
-### 4.1 逐篇采集三态表
-- TODO：全部研究篇（新 14 + 补课批 50 主表）逐篇「成果 / 采集态（采集 / 不采集 / 待裁）/ 采集落点」，随研究批终稿填充。
+### 4.1 逐篇采集态
 
-### 4.2 已定采集结论（预填，依据在档）
+- **新 14 篇**：已逐篇落 §2 三表「采集态」列——改造采集候选 8 / 采纳为文献依据 1 / 参考 3（含 MDSKILL 部分参考）/ 不采集 2（BaseRSI 边界对照、SCP 反面素材）。
+- **补课批 50 主表**：P0 31 篇补课已落地（30 块入六笔记），其采集态沿用既有决策线（0001–0007 与 ReMe A–G 采取表）不重复裁决；P1 17 篇 + P2 2 篇提取在途，落地后本节补逐篇行。
+- **汇总态**（截至本稿）：改造采集候选 8 篇中 5 篇（FGSE / GUARD / Harness / EVOQUANT / GT-Score）已锚定消费方（D2 附证 / 阶段一 e2e / 报告门），其余 3 篇（Optimistic / TrialAgentBench / VBL）随切片排期定落点。
+
+### 4.2 已定采集结论（依据在档）
+
 | 论文 / 主题 | 结论 | 依据 |
 |---|---|---|
 | BaseRSI（harness 写回权重） | **不采集** | 违反决策 0007 L2 三不改；留作能力边界声明（ReMe G）的业界对照 |
 | FGSE 证伪门 | **待批（D2 附证）** | 「成功才入库」的可引用实证形态；全文级双签已立（12 项数值 0 失实 + 3 补充值：commit 组自身 P̂fail 1.28% / D̂reg 0.60%、零调参探针口径、去结构化消融幅度） |
 | GUARD | **待批（D2 附证）** | 方向性 regret + Soft-HURT 非回归门；方向性回归可作打回分类排序候选 |
-| EVOQUANT | **改造采集候选** | 七策略 Sharpe −0.298→0.538 与我方迭代闭环同构；阶段一 e2e 参照基准 |
-| GT-Score | **改造采集候选** | 显著性 + 一致性 + 下行风险合成目标（p<0.01、泛化比 +98%）；报告门统计字段候选 |
-| GUARD/FGSE 之外其余新篇 | 待裁 | 随深读终稿逐篇落定 |
+| EVOQUANT | **改造采集候选** | 七策略 Sharpe −0.298→0.538 与我方迭代闭环同构；阶段一 e2e 参照基准；引用带「无 p/CI」与口径不一致限制 |
+| GT-Score | **改造采集候选** | 报告门统计字段来源（+98% 仅指 walk-forward 泛化比率 0.365 vs 0.185，MC 语境 +56% 且原始收益更低——两语境不可混引）；引用连带「p 为 descriptive、未做窥探校正」自限口径 |
+| SCP | **不采集（反面素材）** | 0006「宣称必须绑定证据等级」的反例 |
+| MDSKILL 写回权重部分 | **不采集** | 0007 L2 外侧对照；三视图结构作 ReMe-C 参考 |
 
-## 5. 缺口账（补课批的产物之一）
+## 5. 缺口账（补课批产物，截至本稿）
 
-- TODO：补课批落地后汇总——各角度「无 / 薄」面的实际补充情况、仍未补的面及原因（无支撑可补 / 优先级顺延）。
+- **全量自检结果**（`16bcd5f`）：46 篇主表所有标「有」的格子逐格回对笔记原文，**77 格回对、13 格降级**（「一句话带过」降「薄」），降级集中 ④benchmark 构造 / ⑤局限 两列——与抽查预判的「一句话=有」漏补方向一致，修正入表后才开闸 patch。
+- **P0 补课已落地**（`2e4255f`）：30 块就地 patch 六份笔记（W2 5 / W3 12 / W4 4 / W5 8 / W6 4 / ReMe 1），只增不改（diff 层证：+285 行唯一 −1 为 README 状态行），0 断链。
+- **复核状态**：@dev 增量对拍「抽检通过」章已立——15 锚点 13 中 0 失实、2 处措辞/格式差（ReMe K=5 记法、LiveTradeBench 千分位）；**全量逐句语义核验挂账**，消费驱动（本报告 §3 消费对应块时按需细核），P1 批落完后若未覆盖再补专项。
+- **在途**：P1 批（17 篇 + 自检新增 6 格 + 汇编档 3 篇 + MultiAgentBench）A/B 两线并行提取中；P2 尾批（MetaGPT / ChatDev 仅③④两面）随 P1 落地。
+- **方法论沉淀**：文献 PDF 抽取与行号口径统一为 `pdftotext -enc UTF-8`（CONVENTIONS 新 §3.x）——既有块维持 read_file 口径仓内自洽，跨仓复核用「规整全文搜索 + 抽样锚点」法（已入档为先例）。
 
 ## 6. 与我方在研件对应关系（四条线）
 
 | 线 | 对应在研件 | 证据基础 |
 |---|---|---|
-| D2 记忆转正附证 | ReMe A–G 两行式（待 @user 拍板） | G1 线 6 篇：SEPM / HaMo / CALM / FactorMiner / SIM / ReMe + FGSE / GUARD 附证 |
-| 打回分类 | 自进化 L2 五+一新件（打回分类 + epoch 计数） | G2 线 W4 四篇 + Continual Evolution（版本可回滚 = 打回落点机制，裁②升 P0） |
-| 报告门统计字段 | 决策 0006 四档口径 + 报告三件套 | G3 线 W5 八篇 + Resolution + Harnesses + 2510.21861 Mirror Loop 原文（裁③） |
-| 方向门 / 回测可靠性 | 方向谓词门 + 回测评价链 | G4 线 W3 回测 8 篇（第一切口 When Alpha Disappears） |
+| D2 记忆转正附证 | ReMe A–G 两行式（待 @user 拍板） | G1 线 6 篇（SEPM / HaMo / CALM / FactorMiner / SIM / ReMe）+ FGSE / GUARD / Harness 附证（§3.1 推导链最完整三篇） |
+| 打回分类 | 自进化 L2 五+一新件（打回分类 + epoch 计数） | G2 线 W4 四篇 + Continual Evolution（裁②升 P0）+ VBL 四类归因→四操作的类型化打回原型 + Harness「打回重测必须换新鲜验证样本」 |
+| 报告门统计字段 | 决策 0006 四档口径 + 报告三件套 | G3 线 + 2510.21861 Mirror Loop 原文（裁③）+ GT-Score 合成目标 + SCP 反面素材 + FGSE Appendix D 成本全账 |
+| 方向门 / 回测可靠性 | 方向谓词门 + 回测评价链 | G4 线 W3 8 篇 + TrialAgentBench「外部规则门优于自估 CI 门」（+4.3 vs −2.5）+ Optimistic 聚合反馈理论背书 |
 
 ## 7. 关键证据链例外登记
 
@@ -76,4 +130,4 @@
 
 ## 8. 依据文档索引
 
-新 14 篇检索式与方向结论：[three-angle-new-papers-2026-11](literature/three-angle-new-papers-2026-11.md) ｜ 补课批依据：[five-face-coverage-gap-2026-11](literature/five-face-coverage-gap-2026-11.md) ｜ 三份深读：[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md) ｜ W1–W6 与 ReMe 笔记见 [literature/README.md](literature/README.md) ｜ 中译批进度见 [translations/README.md](translations/README.md)
+新 14 篇检索式与方向结论：[three-angle-new-papers-2026-11](literature/three-angle-new-papers-2026-11.md) ｜ 补课批依据与自检：[five-face-coverage-gap-2026-11](literature/five-face-coverage-gap-2026-11.md) ｜ 三份深读：[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md) ｜ W1–W6 与 ReMe 笔记见 [literature/README.md](literature/README.md) ｜ 中译批进度见 [translations/README.md](translations/README.md)

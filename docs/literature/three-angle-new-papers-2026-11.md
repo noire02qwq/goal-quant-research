@@ -21,8 +21,8 @@
 |---|---|---|---|
 | [2611.30405](https://arxiv.org/abs/2611.30405) | Optimistic Online Learning for Coding Agents with Aggregate Feedback | **数学推导**（regret 上界 + 匹配下界）+ benchmark | 长程编码 agent 的行为漂移：把轮次级策略选择形式化为**延迟任务级反馈的多臂老虎机**，hints 引导轮内选择、终局反馈校正累计回报；界随 hint 精度收紧 |
 | [2611.30916](https://arxiv.org/abs/2611.30916) | TrialAgentBench: Evaluating AI Agents for Clinical-Trial Analysis and Long-Horizon Drug-Development Decisions | **benchmark 实测** + **统计检验**（95% CI） | ~3,500 任务、24 模型；长程序列决策三问「何时纠正 / 买什么证据 / 何时停」——最强 agent 过度谨慎（83% 任务做无谓纠正）、项目价值仅达 oracle 的 48% |
-| [2610.41564](https://arxiv.org/abs/2610.41564) | Verify–Backtrack Loop: Structured Precondition Recovery for Long-Horizon Language Agents | **benchmark 实测** + **消融** | 有界 goal stack + 双地平线校验（活跃目标是否贡献终局、当前状态是否可行）+ 类型化失败归因，Push/Pop/Retry/Backtrack 四操作；AppWorld 较 ReAct **+22.07pp**，消融显示校验与诊断缺一即跌破 ReAct |
-| [2604.23194](https://arxiv.org/abs/2604.23194) | From Coarse to Fine: Self-Adaptive Hierarchical Planning for LLM Agents | **benchmark 实测**（成功率 + 过规划度量） | AdaPlan-H：粗粒度宏计划按任务复杂度自适应细化（渐进精化认知原理），治「固定粒度要么过细要么过粗」，成功率提升且过规划下降 |
+| [2610.41564](https://arxiv.org/abs/2610.41564) | Verify–Backtrack Loop: Structured Precondition Recovery for Long-Horizon Language Agents | **benchmark 实测** + **消融** | 有界 goal stack + 双地平线校验（活跃目标是否贡献终局、当前状态是否可行）+ 类型化失败归因，Push/Pop/Retry/Backtrack 四操作；AppWorld 较 ReAct **up to +22.07pp**（最佳配置），消融显示校验与诊断缺一即跌破 ReAct |
+| [2604.23194](https://arxiv.org/abs/2604.23194) | From Coarse to Fine: Self-Adaptive Hierarchical Planning for LLM Agents | **benchmark 实测**（成功率 + 过规划度量） | AdaPlan-H：粗粒度宏计划按任务复杂度自适应细化（渐进精化认知原理），治「固定粒度要么过细要么过粗」，成功率提升且过规划下降（摘要措辞「mitigating overplanning」；正文度量名待对——@dev 词形核查「over-plan」未命中，非失实） |
 
 ### 2.2 自进化 RSI（5 篇）
 
@@ -31,7 +31,7 @@
 | [2611.23476](https://arxiv.org/abs/2611.23476) | GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance | **数学推导**（方向性 regret + 非回归保证）+ benchmark | 冻结模型 + 可编辑 harness（prompt/技能/工具规则/记忆）的 RSI：任务拆成执行前自检查、按**方向性 regret** 引导 harness 更新（钉住已掌握规则、优先修新破坏），Soft-HURT 门**增益盖过回归才晋级、门内保证非回归**；跨记忆/技能/持续任务流基准无灾难遗忘、token 开销大减 |
 | [2611.14326](https://arxiv.org/abs/2611.14326) | When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents | **全文级（§5 精读）** + benchmark 实测 + 数学推导（置信界门） | 候选教训=结构化假设（前置条件/行为改变/预期效果/verifier），先在临时态过 target-transfer、falsification、archived-regression 三探针再 commit/refine/reject；WebArena 39.8、AppWorld 78.8，**证伪失败 5.0%、回归损害 1.3%、有害提交 3.6%** |
 | [2610.18813](https://arxiv.org/abs/2610.18813) | Self-Evolving Agent Harness | **数学推导**（PAC 泛化界、保留界、高概率准入规则）+ 理论框架 | harness 自进化形式化：更新目标（状态/工具代码/仓库控制逻辑/插件）与提案-准入机制分离；持续 PAC 学习导出**期望泛化界、历史回归预算下的保留界、独立验证数据的高概率准入规则**；66 页综述+理论+算法 |
-| [2611.05313](https://arxiv.org/abs/2611.05313) | MDSKILL: Learning to Internalize Skill Memory through Multi-View Distillation | **benchmark 实测** + **消融** | 技能记忆按三功能视图（状态接地/动作规划/执行控制）组织 + 动态质量选材，On-Policy 自蒸馏把经验内化进策略（不换更强教师）；ALFWorld/WebShop 较 SOTA **+7.1%/+8.1%**，消融与演化分析齐 |
+| [2611.05313](https://arxiv.org/abs/2611.05313) | MDSKILL: Learning to Internalize Skill Memory through Multi-View Distillation | **benchmark 实测** + **消融** | 技能记忆按三功能视图（状态接地/动作规划/执行控制）组织 + 动态质量选材，On-Policy 自蒸馏把经验内化进策略（不换更强教师）；ALFWorld/WebShop 较 SOTA **up to +7.1%/+8.1%**，消融与演化分析齐 |
 | [2611.24578](https://arxiv.org/abs/2611.24578) | BaseRSI: Recursive Self-Improvement of a Base VLM via Training-Free Harness Internalization | **benchmark 实测**（10 个视觉推理基准，含 held-out） | 把 harness 的增益**写回模型权重**（无训练）：ReGap 用各 transformer 块的激活差监督、低维子空间更新；ReKey 把信号回归写进少数 KV 神经元——harness→权重的递归内化范式 |
 
 ### 2.3 量化策略迭代与优化（5 篇）

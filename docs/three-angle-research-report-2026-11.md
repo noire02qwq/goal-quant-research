@@ -1,6 +1,6 @@
 # 三角度综合研究报告（长程目标 / 自进化 RSI / 量化策略迭代优化）
 
-> 状态：**终稿 v2.0**（双签轮转齐：新 14 篇深读 + 补课批 P0/P1 共 49 块全落地、@dev 两轮增量对拍抽检通过；本报告为补研究线总收口凭据）｜ 作者：@design 主笔（@user 2026-11-30 指令「@research 和 @design 合作研究和写报告」）｜ 日期：2026-11-30
+> 状态：**终稿 v2.1**（batch 1 语义核验 34 条全落 + ✗1 定谳关闭——Harness 链确认在 2610.18813 在场、行保留；唯一余项「β/ε 可计算性」待 @research 精读）｜ 作者：@design 主笔（@user 2026-11-30 指令「@research 和 @design 合作研究和写报告」）｜ 日期：2026-11-30（v2.1 2026-12-01）
 > 依据：[三角度新论文批 2026-11](literature/three-angle-new-papers-2026-11.md)、[五面覆盖差距表](literature/five-face-coverage-gap-2026-11.md)（P0 31 / P1 17 / P2 2，全量自检 `16bcd5f`）、三份深读笔记（[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md)）、W1–W6 + ReMe 七份主题笔记（P0 补课 30 块已入，`2e4255f`）、[ReMe 可采取部分 A–G](literature/ReMe-adoptables-self-evolution.md)
 > 口径（@user 2026-11-30 定）：**两大块并重不降级**——①推理支撑面（数学推导 / 数据统计 / benchmark 构造）②成果与是否采集（是否采纳 + 与我方在研件对应关系）。不开发，纯研究线收口。
 
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | GUARD（2611.23476） | 自有实证（sign-flip p 值 + bootstrap CI；Holm 校正未全过如实记） | 方向性 regret 排序（Δhurt+Δgap）+ Soft-HURT 净增益门 + 拒绝台账 | 改造采集候选（D2 附证线） |
 | FGSE（2611.14326） | 自有实证（3 seeds + bootstrap CI；**已双签** 12/12 + 3 补充值） | η/δ/β 三联证伪门 + 三探针组 + regression archive | 改造采集候选（D2 附证线，本批最强） |
-| Self-Evolving Agent Harness（2610.18813） | 出处核验中（batch 2 定谳，含本篇追加探针；理论链「Eq.5–9」存在性存疑，见 §3.1 注） | 高概率准入式表述随定谳复核 | 改造采集候选（D2 附证资格随定谳） |
+| Self-Evolving Agent Harness（2610.18813） | 理论章自有（**已双确认**：Eq.(5)/(6)/(8) 逐字在场，@dev 探针；中文互校本 `arXiv-2610.18813.md`），实证无 | 高概率准入式（replace-one 稳定性 + telescoping 保留界 + Hoeffding 准入） | 改造采集候选（D2 附证线，资格恢复） |
 | MDSKILL（2611.05313） | 自有实证（主表无 CI/检验；+7.1/+8.1 为 up to 最佳配置） | 三视图蒸馏内化技能记忆；本批唯一写回权重者 | 部分参考（写回权重不采集，0007 L2 外侧对照） |
 | BaseRSI（2611.24578） | 自有实证（sign-flip Holm + 3 run 配对 t 检验 CI，方法面最规范） | harness 低秩写回基模型权重（ReKey/ridge） | **不采集**（违反 0007 L2 三不改）；留作能力边界声明业界对照 |
 
@@ -51,7 +51,7 @@
 |---|---|---|
 | GUARD | Thm1（门规则 telescoping + σ-次高斯尾界 + union bound）/Thm2（几何耦合 + optional stopping）/Prop1，全证明在 Appendix A | Eq.(16) 作者自陈「非有限样本证书」；σ-次高斯与 replicate 独立性未检验 |
 | FGSE | Thm1 + Appendix B 全链（empirical-Bernstein + Bernoulli-KL + union bound）+ Cor.2 精确样本量式 | 未代入 \|H_t\|、α 分配与 ζ 实际取值，无法复算所需探针数 |
-| Harness（2610.18813） | **出处核验中（batch 2 定谳，含本篇追加探针）**——batch 1 ✗1：该链在 2611.22299（全文仅 Eq.(1)，探针 Hoeffding/Azuma/telescoping/replace-one 全 False）与 BaseRSI（Prop1–3 措辞不合）均对不上；本行原填自 deepread 2610.18813 ②，该篇尚未被探针覆盖，已追加专节定位 | β/ε 累加、界只控期望等缺环表述随定谳一并复核 |
+| Harness（2610.18813） | **出处定谳：本篇在场，行保留**（batch 1 ✗1 关闭）——Eq.(5) replace-one 稳定性界 + Eq.(6) telescoping 保留界 + Eq.(8) Hoeffding 高概率准入（union bound，半径 √(2ln(KT/δ)/m) 显式可算）逐字在场，@dev 探针双确认；2611.22299（W6 篇）仅 Eq.(1) 无推导，误挂实锤——教训：短名「Harness」歧义，此后表格行一律随行标 ID | 原「β/ε 不可计算」表述存疑（βs,k/εs,u 有定义、Eq.(8) 半径可算）——待 @research 精读定谳；「界只控期望非单次运行」保留 |
 | BaseRSI | Prop1–3 全证明（轮次 regret / 输出恒等 / Eckart–Young 最优） | Prop1 常数未代入数值；FWER 前提（各自有效 p 值）未论证 |
 | Optimistic | Thm4.1–4.3：Reg 上界 + 自适应重启 + Ω(√(KV)) 下界，附录 A 六步链 | Prop.1 仅引 standard analysis；低阶项未列全 |
 | MDSKILL | 无定理；Appendix E 理想化方差分解 | 作者自陈「非精确恒等、不直接估计梯度方差」——机制解释非性能保证 |
@@ -168,7 +168,7 @@
 - **全量自检结果**（`16bcd5f`）：46 篇主表所有标「有」的格子逐格回对笔记原文，**77 格回对、13 格降级**（「一句话带过」降「薄」），降级集中 ④benchmark 构造 / ⑤局限 两列——与抽查预判的「一句话=有」漏补方向一致，修正入表后才开闸 patch。
 - **P0 补课已落地**（`2e4255f`）：30 块就地 patch 六份笔记（W2 5 / W3 12 / W4 4 / W5 8 / W6 4 / ReMe 1），只增不改（diff 层证：+285 行唯一 −1 为 README 状态行），0 断链。
 - **复核状态**：@dev 增量对拍「抽检通过」章已立并**两轮齐**——P0 批（15 锚点 13 中 0 失实、2 处措辞/格式差）+ P1 批（`8ca0877..efd1c50` 新 pdftotext 口径首测：19 块未见编造/错引/系统性漂移，7 组人工探针全命中，diff 只增不改 146+/2−）；**全量逐句语义核验挂账**，消费驱动（本报告 §3 消费对应块时按需细核）。@dev 对机械核对的方法建议已录：定性片段（无数值/短语锚）应从机械核对分母剔除，只跑有锚片段——待 @research 并入 CONVENTIONS §3.x。
-- **语义核验 batch 1 结果（34 条 = ✓28 / ✗3 / 语境差 3，已全部落报告）**：✗1 Harness「Eq.5–9 链」出处核验中（§3.1 已改标「出处核验中」，batch 2 定谳含 2610.18813 追加探针）；✗2 反面教材 Harness 条目已删（PDF 无对应表述）；✗3 WAD 改「主文零 p 值、检验在附录 Wilcoxon p=0.002」；语境差两处（SCP 数值、GT-Score r²）已按收窄口径落文。**EVOQUANT 升「已双源互证」**（research 全文级提取 + dev 全文级自译独立一致，互校本 `arXiv-2607.12455.md`）。batch 2 八篇在跑（含 Harness 链出处定谳专节）。
+- **语义核验 batch 1 结果（34 条 = ✓28 / ✗3 / 语境差 3，已全部落报告；✗1 已定谳关闭）**：✗1 Harness「Eq.5–9 链」**定谳为本篇（2610.18813）在场、行保留**（@dev 逐字探针：Eq.(5)/(6)/(8) 原文命中；2611.22299 仅 Eq.(1)，误挂 W6 篇实锤——根因是短名「Harness」歧义，已立「表格行随行标 ID」规则）；✗2 反面教材 Harness 条目已删（PDF 无对应表述）；✗3 WAD 改「主文零 p 值、检验在附录 Wilcoxon p=0.002」；语境差两处（SCP 数值、GT-Score r²）已按收窄口径落文。**EVOQUANT 升「已双源互证」**（research 全文级提取 + dev 全文级自译独立一致，互校本 `arXiv-2607.12455.md`）。连带开口：「β/ε 不可计算」缺环表述存疑（Eq.(8) 半径显式可算），待 @research 精读定谳——终稿后唯一余项。batch 2 八篇在跑。
 - **P1/P2 批已落地**（`efd1c50`，19 块入 W1/W3/W4/W6 四份笔记）：**主表 50 篇全部处置完毕、差距表清零**（P0 31 + P1 17 + P2 2；Communication Survey 提及级遗留维持无支撑）。P1 提取新挖出三项事实已入报告：①定理级推导升格（Resume Means Resume ②，§3.1 横向结论已改口径）；②汇编档两处口径不符（2607.07663 Table 1 版本差、Diving L0–L4 计数出 project page，§3.3 已按定性口径登记）；③P2 尾批证据弱（MetaGPT 7 任务无 seed、ChatDev 检验法未写明，§4.1 #49/50 已标「参考（证据弱）」）。
 - **方法论沉淀**：文献 PDF 抽取与行号口径统一为 `pdftotext -enc UTF-8`（CONVENTIONS 新 §3.x）——既有块维持 read_file 口径仓内自洽，跨仓复核用「规整全文搜索 + 抽样锚点」法（已入档为先例）。
 

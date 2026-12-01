@@ -1,6 +1,6 @@
 # 三角度综合研究报告（长程目标 / 自进化 RSI / 量化策略迭代优化）
 
-> 状态：**终稿 v2.1**（batch 1 语义核验 34 条全落 + ✗1 定谳关闭——Harness 链确认在 2610.18813 在场、行保留；唯一余项「β/ε 可计算性」待 @research 精读）｜ 作者：@design 主笔（@user 2026-11-30 指令「@research 和 @design 合作研究和写报告」）｜ 日期：2026-11-30（v2.1 2026-12-01）
+> 状态：**终稿 v2.2（收口）**——batch 1 语义核验 34 条全落、✗1 定谳关闭（Harness 链 2610.18813 在场行保留）、β/ε 缺环三档定谳落笔（`b31748c`）；batch 2 八篇核验在途（结果到随落，不动主体结论）｜ 作者：@design 主笔（@user 2026-11-30 指令「@research 和 @design 合作研究和写报告」）｜ 日期：2026-11-30（v2.1–v2.2 2026-12-01）
 > 依据：[三角度新论文批 2026-11](literature/three-angle-new-papers-2026-11.md)、[五面覆盖差距表](literature/five-face-coverage-gap-2026-11.md)（P0 31 / P1 17 / P2 2，全量自检 `16bcd5f`）、三份深读笔记（[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md)）、W1–W6 + ReMe 七份主题笔记（P0 补课 30 块已入，`2e4255f`）、[ReMe 可采取部分 A–G](literature/ReMe-adoptables-self-evolution.md)
 > 口径（@user 2026-11-30 定）：**两大块并重不降级**——①推理支撑面（数学推导 / 数据统计 / benchmark 构造）②成果与是否采集（是否采纳 + 与我方在研件对应关系）。不开发，纯研究线收口。
 
@@ -51,7 +51,7 @@
 |---|---|---|
 | GUARD | Thm1（门规则 telescoping + σ-次高斯尾界 + union bound）/Thm2（几何耦合 + optional stopping）/Prop1，全证明在 Appendix A | Eq.(16) 作者自陈「非有限样本证书」；σ-次高斯与 replicate 独立性未检验 |
 | FGSE | Thm1 + Appendix B 全链（empirical-Bernstein + Bernoulli-KL + union bound）+ Cor.2 精确样本量式 | 未代入 \|H_t\|、α 分配与 ζ 实际取值，无法复算所需探针数 |
-| Harness（2610.18813） | **出处定谳：本篇在场，行保留**（batch 1 ✗1 关闭）——Eq.(5) replace-one 稳定性界 + Eq.(6) telescoping 保留界 + Eq.(8) Hoeffding 高概率准入（union bound，半径 √(2ln(KT/δ)/m) 显式可算）逐字在场，@dev 探针双确认；2611.22299（W6 篇）仅 Eq.(1) 无推导，误挂实锤——教训：短名「Harness」歧义，此后表格行一律随行标 ID | 原「β/ε 不可计算」表述存疑（βs,k/εs,u 有定义、Eq.(8) 半径可算）——待 @research 精读定谳；「界只控期望非单次运行」保留 |
+| Harness（2610.18813） | **出处定谳：本篇在场，行保留**（batch 1 ✗1 关闭）——Eq.(5) replace-one 稳定性界 + Eq.(6) telescoping 保留界 + Eq.(8) Hoeffding 高概率准入（union bound，半径 √(2ln(KT/δ)/m) 显式可算）逐字在场，@dev 探针双确认；2611.22299（W6 篇）仅 Eq.(1) 无推导，误挂实锤——教训：短名「Harness」歧义，此后表格行一律随行标 ID | 缺环三档定谳（`b31748c`，research 精读 L574-660）：β_{s,k} 有显式定义、**无估计量未从数据估出**（界只控期望非单次运行）；ε_{s,u} 为假设的逐转移回归预算——「不可算」成立但性质是**不适用**（检查需论文未实施的 groupwise 控制）；Eq.(8) 半径可算、论文无自评实验故无数值代入。另 L635-639：HarnessBank/Self-Harness 类 search-time 检查缺独立性假设，需 fresh samples 或 adaptive-valid inference——已转 D2 附证线参照（§6） |
 | BaseRSI | Prop1–3 全证明（轮次 regret / 输出恒等 / Eckart–Young 最优） | Prop1 常数未代入数值；FWER 前提（各自有效 p 值）未论证 |
 | Optimistic | Thm4.1–4.3：Reg 上界 + 自适应重启 + Ω(√(KV)) 下界，附录 A 六步链 | Prop.1 仅引 standard analysis；低阶项未列全 |
 | MDSKILL | 无定理；Appendix E 理想化方差分解 | 作者自陈「非精确恒等、不直接估计梯度方差」——机制解释非性能保证 |
@@ -176,7 +176,7 @@
 
 | 线 | 对应在研件 | 证据基础 |
 |---|---|---|
-| D2 记忆转正附证 | ReMe A–G 两行式（待 @user 拍板） | G1 线 6 篇（SEPM / HaMo / CALM / FactorMiner / SIM / ReMe）+ FGSE / GUARD / Harness 附证（§3.1 推导链最完整三篇） |
+| D2 记忆转正附证 | ReMe A–G 两行式（待 @user 拍板） | G1 线 6 篇（SEPM / HaMo / CALM / FactorMiner / SIM / ReMe）+ FGSE / GUARD / Harness 附证（推导链最完整三篇）；Harness L635-639 补充参照——search-time 检查缺独立性假设、需 fresh samples 或 adaptive-valid inference（对「已发布运行带策略」口径直接可用） |
 | 打回分类 | 自进化 L2 五+一新件（打回分类 + epoch 计数） | G2 线 W4 四篇 + Continual Evolution（裁②升 P0）+ VBL 四类归因→四操作的类型化打回原型 + Harness「打回重测必须换新鲜验证样本」 |
 | 报告门统计字段 | 决策 0006 四档口径 + 报告三件套 | G3 线 + 2510.21861 Mirror Loop 原文（裁③）+ GT-Score 合成目标 + SCP 反面素材 + FGSE Appendix D 成本全账 |
 | 方向门 / 回测可靠性 | 方向谓词门 + 回测评价链 | G4 线 W3 8 篇 + TrialAgentBench「外部规则门优于自估 CI 门」（+4.3 vs −2.5）+ Optimistic 聚合反馈理论背书 |

@@ -144,3 +144,26 @@
 **④benchmark 构造（无→汇编级，二手）**：Table 2 跨综述定位用 ✓/△/✗ 定性标记，维度=L0–L4×Reliability×External audit×Agent-level（L641-660）；Table 9 跨层可靠性台账四列（改写对象/受暴露证据/特征审计失败/匹配控制），明言「without ranking reliability across L0–L4」（L3507-3508）、只是「checklist rather than a guarantee」（L3496）；Table 10 区分 direct（测保留改动）与 adjacent 基准（L3747）；各层代表作表自认「representative rather than exhaustive」（L1278/L1912）。**缺环（如实标）**：差距表所记 L0–L4 works 计数 42/137/257/21/30 在本版 PDF 抽取中未见正文陈述——出自 project page 口径；PDF 内 Figure 3 仅列代表清单且「list length implies no ranking」（L980）。
 **③统计口径（无→汇编级，全二手）**：量化密度低，仅零散转引（自反馈使 GPT-4 GSM8K 95.5%→89.0%、HotpotQA 49%→43%，L1224；人工反馈使修复成功率 33.3%→52.6%，L1226），无 corpus 统计——对拍即算。
 **⑤局限（薄→实）**：Table 7 逐系统「Main limitation」列（L2827）；L3 实证系统以任务分/回测替换 Gödel Machine 全证明，可靠性负担移至评测覆盖/资源匹配（L2925-2929）；参数化 caveat（L2382）。
+
+
+### 补课批 P1 尾（2026-12-01 补漏：Mirror Loop 原文五面全提）
+
+> 裁③新入 P0 的 2510.21861 此前从未提取（G1–G5 派单均早于其入表），本块为补漏；pdftotext §3.x 口径。末小节为关键证据链定位，供 2607.07663 补课段改引原文。
+
+#### 补课：2510.21861 Mirror Loop
+**口径**：`pdftotext -enc UTF-8 docs/papers/arXiv-2510.21861.pdf` → 全文 624 行，`L<行号>` 为该 txt 全局行号（CONVENTIONS §3.x）。
+
+**①问题形式化（Mirror Loop 定义与信息量衰减机制）**：核心定义——「a reasoning system enters a mirror loop when it recursively processes its own outputs as new inputs without receiving external evidence, resulting in measurable decay of informational change per iteration」，系统看似 deliberate 但不更新认知状态（L57-60）；与有效迭代区分：minimax/定理证明器每步有规则/公理外部约束，mirror loop 是 unconstrained self-reference（L61-69）。形式刻画（§4，L148-181）：状态 S_n=(T_n, h_n)（文本+嵌入），更新式 S_n = f(S_{n−1}, E)，E 为外部证据（检索/执行/oracle）；grounded 时 E≠∅，ungrounded 时 E=∅ 退化为纯自指（L149-156）；假设每轮信息变化 lim_{n→∞} ΔI(S_n)=0，ΔI(S_n)=I(S_n)−I(S_{n−1})（L157-163）；ΔI 操作化为三指标——embedding drift 1−cos(h_n, h_{n−1})、token entropy、3-gram novelty（不在 ⋃_{i<n} T_i 中的 3-gram 占比）（L164-177），三者同降而输出长度稳定即判入 loop（L179-181）。机制解释：上下文有界迫使有损压缩、摘要成新推理基底（L104-109）；只喂自己的输出则迭代=同一函数反复施加，收敛到不动点——稳定、流畅、内部一致，但不必正确（L116-120）。
+
+**②推导链**：实证类，无定理/证明可补（grep 复核全文无 proof/theorem）。论证链为概念性四步：封闭系统不获新证据则保守无知（L43-45）→自指的逻辑不稳定先例（Russell 悖论/Gödel/Löb，L83-88）与图灵非终止结构类比——mirror loop 非停机问题但共享无界递归结构、收敛于保留初始状态的不动点（L89-94）→有界上下文的有损压缩机制（L104-109）→epistemic reflection（贝叶斯更新：先验+新证据+更新规则）vs syntactic recursion（仅重排已有文本满足表层性质）的二分，mirror loop=后者冒充前者（L121-139）。**缺环（如实标）**：lim ΔI→0 是「we hypothesize」（L157）而非定理；无收敛率、无不动点存在/唯一性论证、无衰减界。
+
+**③统计口径**：144 条推理序列 = 3 模型（GPT-4o-mini / Claude 3 Haiku / Gemini 2.0 Flash）× 4 任务族（arithmetic/code/explanation/reflection），每模型 48 条（每族 12 条、两条件平衡），每条迭代 10 轮 × 两条件（ungrounded 纯自评 vs grounded 第 3 轮单次外部验证），温度 0.7、同 prompt（L184-196）。主指标 ΔI=归一化编辑距离，辅以 n-gram novelty、embedding cosine change、字符熵（L197-199）；平台期判据=滚动三步均值 ΔI<τ=0.05 的首轮（L203-205）；敏感性：τ=0.02 时 GPT-4o-mini ungrounded 仅 4/24 达标、中位平台期 8（IQR 7–8；τ=0.05 时 9/24、中位 5）（L207-209），但总体结论跨阈值稳健（L210-216）。合规率 >98%（1,440 轮中 23 次违规），剔除后模式不变（L233-235）。控制（§7）：正确性分层证「收敛于稳定错误非真值」（L345-351）、长度归一（长度稳定而 drift 降，L352-354）、10% 序列人工抽检确认在主动改写（L355-359）、按初始正确度分层排任务难度混淆（L364-366）。图 1/2 有 95% CI（L331-332、L340-341）。**原文未报告**：种子/重复次数、显著性检验、分任务族分项数字。
+
+**④benchmark 构造**：无外部公开 benchmark——四任务族自建（各 12 题/模型，L190-193），无 train/test 概念；防泄漏不适用（非公开题集），但 grounded 条件的验证严格限定第 3 轮一次（单次计算或事实核查），之后回退 ungrounded（L200-202），保证干预最小且两条件唯一差异即该步。基线=同模型自身 ungrounded 条件（within-model 对照），无他法横比。检测器口径（§8.1）：滑动窗口 k=3 的 ⟨d_embed⟩<τ≈0.05 且 n-gram novelty<ν≈0.05 即判 loop（L375-377）；阈值「empirically calibrated」待定，precision>0.85/recall>0.80 仅为预期目标，50 条人工标注验证尚未做（L379-384）。缓解三策：每 n 轮强制 grounding、检测触发后 state forking、训练层 meta-loss 惩罚高相似相邻输出（L389-399）。代码/数据公开 github.com/Course-Correct-Labs/mirror-loop（L205、L574-576）。**缺环**：未与 Self-Refine/Constitutional AI 等既有自纠正框架对拍（L557-558）。
+
+**⑤局限**：自陈（L552-558）——仅 3 个 efficient-tier 模型、144 序列，向旗舰模型（GPT-4/Claude Opus/Gemini Pro）与更长推理链的外推需后续验证（L548-550 同）；grounding 干预最小（第 3 轮单步），持久性与最优频率开放；未与既有自纠正 benchmark 直比。另：温度仅 0.7，T=0 全确定与高温未测，作者自列 future work（L360-363）；检测器验证未完成、阈值为经验值（L379-384）；跨模型差异悬殊（降幅 36.8%–84.3%，L222-225），作者仅给训练目标差异的推测性解释（L539-543）；单作者独立研究组（Course Correct Labs），自陈用 LLM（GPT-5 与 Claude 3）辅助代码/汇总/润色（L569-572）；无预注册、无外部评审信息。
+
+**关键证据链定位（W6 改引原文用）**：
+- 「信息量降 55%」正文出处 **L219-221**："mean informational change (ΔI, normalized edit distance) declined from 0.193 in early iterations (1–2) to 0.087 in late iterations (6–7), a 55% reduction"；摘要同数 L14-15；Table 1 pooled 行 0.193→0.087、−55.0%（L308-316）。注意口径：55% 是 ΔI（归一化编辑距离）的降幅，非严格信息论意义的信息量。
+- 「第 3 轮一次外部验证恢复」正文出处 **L230-232**："Introducing a single grounding step at iteration 3 produced a +28% rebound in ΔI (0.148 → 0.190) across all models and sustained non-zero variance thereafter"；摘要 L15-16（"+28% rebound ... immediately after the intervention"）；Table 1 pooled 精确值 +28.4%（L318），caption 明确度量口径：grounding effect = 第 4 轮 ΔI 相对第 2 轮 ΔI 的百分比增幅（"measures percentage increase in ΔI at iteration 4 relative to iteration 2"，L322-323）。
+- W6 现引为二手转引（W6 L138：L735-739、出处 [140]=2510.21861），应改直引本文 L219-221（55% 降幅）与 L230-232 + L322-323（+28% 恢复及其迭代 4/2 度量口径）。

@@ -57,7 +57,7 @@
 | W6 | 2611.07624 Beneath the Surface（摘要级） | 薄 | 无 | 薄 | 薄 | 薄 | 有支撑 | P1 |
 | W6 | Diving into Reliable Self-Evolving Agents Survey（摘要级） | 薄 | 无 | 无 | 无 | 薄 | **汇编级支撑·低量化密度**（裁⑦口径核验：28 张表含 taxonomy/跨综述定位/机制对比 + L0–L4 works 计数 42/137/257/21/30，但仅 6 处百分数） | **P1**（出圈，@research 核验） |
 | ReMe | 2512.10696 Remember Me, Refine Me（ACL'26 Findings） | 薄 | 无 | 薄 | 有 | 薄 | 有支撑 | P0 |
-| W6/报告门 | **2510.21861 Mirror Loop 原文（裁③新入，PDF 已归档）** | 无（未入笔记） | 无 | 无 | 无 | 无 | 有支撑 | **P0**（归报告门线；2607.07663 补课段改引此文） |
+| W6/报告门 | 2510.21861 Mirror Loop 原文（裁③新入，PDF 已归档） | **实**（2026-12-01 补漏五面全提，W6 尾块） | 无推导（实证类） | **实** | **实** | **实** | 有支撑 | **P0**（归报告门线；2607.07663 补课段已可改引原文 L219-221/L230-232） |
 
 ¹ SPEM 支撑判定经 docs/papers/arXiv-2610.26995.pdf 抽读确认（ALFWorld+SkillsBench 双基准、full-load/flat-retrieval/graph 三类基线、87.1% 成功率/38.38% reward、正文含形式化记号）；笔记仅摘要级，五面全空。
 ² The Alpha Illusion 虽为立场论文，但含自复现（gross $106.4K→net $102.3K、Sharpe 0.43→0.22）与 35/40 摩擦单元统计，故不标「无支撑可补」。

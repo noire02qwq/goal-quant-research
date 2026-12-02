@@ -265,12 +265,13 @@ MySQL 规范遵循：无外键/CHECK/触发器，关系字段显式索引，迁�
 
 - **Run 收尾记忆蒸馏**：每期结束由模型生成"本期执行摘要+关键教训"，写 `work_summary` facts（memory 插件 MySQL ngram 全文索引，中文友好）+ `goal_memory_digest` 表——**产物格式采 HaMo 经验卡三元组**（goal / 初始条件 / 策略级大纲），策略级大纲适配 16KB 注入，且"存一套用一套"：沉淀格式与注入格式统一
 - **记忆生命周期（CALM 裁剪，确定性状态机）**：`CANDIDATE → ACTIVE → STABLE → SUPERSEDED / STALE → ARCHIVED`，迁移走白名单、非法迁移拒绝、不靠 LLM 重写全文；**supersede 不物理删除**（置 SUPERSEDED + `superseded_by` 指针，历史回放需旧记忆重构当时决策）；**TTL 第二触发通道**（金融域改造采纳）：显式 `valid_until` 到期 → STALE——行情/持仓类事实不适用"时间流逝不致 stale"，须显式有效期
-- **晋升必须可计算判据**（不靠 LLM 拍板）：前置 HaMo retrieval-coverage + 主 gate SEPM reproduction（≥1 次复现 trial、trial 平均效用≥0、因果一致性≥0.65）；任一不过即拦截，拦截原因逐项落 `goal_event` 审计。**参数出处注明**：coverage 阈值（demo 实例化为 ≥0.30）是本项目自设参数、实现可调——HaMo 原文机制为互补边际覆盖贪心选择 + knee point 定预算，并无固定阈值。**简化项**：SEPM 原文同批的 safety/state-verification 两道 gate 未纳入——金融域 state 验证由回测/数据校验工具承担，safety gate 留平台侧设计时补
+- **晋升必须可计算判据**（不靠 LLM 拍板）：前置 HaMo retrieval-coverage + 主 gate SEPM reproduction——**复现次数 ≥ `min_reproductions`**（显式参数随卡片与晋升记录落库，默认 1；一次复现 = 同一验证设定下的独立生成跑端到端重出候选并回测，同一候选同窗口的重复回测只算一次）∧ **trial 平均效用 ≥ 0**（效用 = 候选指标 − 同设定基线指标；基线 = 同任务 + 同验证窗口 + 同引擎/数据版本的无候选回测，按哈希缓存复用，随 trial 落 `goal_event`）；任一不过即拦截，拦截原因逐项落 `goal_event` 审计；晋升门伪接受率用独立参考协议定期审计（2026-12-02 增）。**因果一致性 ≥ 0.65 已移除**（2026-12-02，[decisions/0008](decisions/0008-promotion-gate-computability.md)）：SEPM 原文中该值是候选自报字段、无论文侧估计量——降为卡上申报字段作审计，不作放行条件。**参数出处注明**：coverage 阈值（demo 实例化为 ≥0.30）是本项目自设参数、实现可调——HaMo 原文机制为互补边际覆盖贪心选择 + knee point 定预算，并无固定阈值，且原文只用于挑选训练子集、所有经验卡都入池，作前置过滤属本项目再用途化。**简化项**：SEPM 原文同批的 safety/state-verification 两道 gate 未纳入——金融域 state 验证由回测/数据校验工具承担，safety gate 留平台侧设计时补
 - **16KB 组装顺序**：见 §5.1 有界摘要协议四步（gate 先于 packing、挤出≠拒绝）；实证见 [w2-memory-distillation-demo](../research-demos/w2-memory-distillation-demo/README.md)（12 定点测试 + 交互剧本）
 - **经验技能隐式沉淀**：同类任务重复稳定后蒸馏为可复用技能，**存 goal 插件自有存储（目标私有），运行时装载进该目标的 Run material，版本+哈希随 Run 冻结**——不走 SkillHub 送审、不进技能库、不进通用选择目录，形态同 agent-management / application-management 的内部技能；晋升须过本节可计算 gate，不因"模型觉得有用"直接沉淀
 - 风险项不变：SEPM/CALM 均在文本环境（ALFWorld/WebArena/LongMemEval）验证，金融代码任务迁移性以 demo 实测为准，不以论文结论代替；AWM workflow 归纳迁移性 spike 拆 W3+（需真实 T1 轨迹），见 [W2 文献笔记 §5](literature/W2-context-memory-distillation.md)
 
 > 修订留痕（2026-11-01，@dev）：主候选由 AWM/ExpeL 升级为 SEPM+CALM 双主线 + HaMo 格式——依据 [decisions/0003](decisions/0003-w2-memory-distillation.md)（已采纳，含 @research 文献复核与 coverage 阈值实例化校准、safety/state gate 简化项备查两条）+ [literature/W2](literature/W2-context-memory-distillation.md)。
+> 修订留痕（2026-12-02）：晋升判据按 [decisions/0008](decisions/0008-promotion-gate-computability.md) 收口——基线奖励随 trial 采集、复现次数参数化（独立生成跑才算复现）、因果一致性降为申报字段、伪接受率定期审计；依据 [literature/selfevo-rsi-memory-skill-extraction-2026-12.md](literature/selfevo-rsi-memory-skill-extraction-2026-12.md) §4.4。
 
 ### 5.5 治理：权限、预算、审批、控制
 

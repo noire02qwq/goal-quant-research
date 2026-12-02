@@ -22,10 +22,10 @@
 ## 3. 方向结论
 
 - **采纳（记忆更新语义=生命周期+supersede 不删）**：goal_memory_digest 增加 lifecycle 状态（沿 CALM 状态机裁剪为 CANDIDATE/ACTIVE/STABLE/SUPERSEDED/ARCHIVED），过时记忆 validity 封顶+指针指向替代者，**不物理删除**——历史回放（W10 可复现）需要旧记忆重构当时决策。改造点：金融域"时间流逝不致 stale"不适用行情/持仓类事实，增加显式 validity interval（TTL）作为第二触发通道；状态迁移用确定性规则维护，digest 更新不必每次 LLM 重写全文（省 token 且可审计）。依据：CALM 消融——去 Stage II（lifecycle 治理）掉 4.0pp，污染注入 50% 时对照掉 16.8–18.8pp 而 CALM 只掉 7.0pp。
-- **采纳（16KB 预算协议=gate 先于 packing）**：turn_context 组装顺序固定为"硬过滤（排除 CANDIDATE/ARCHIVED/SUPERSEDED）→ 准入打分 → 按分贪心装入 token 预算 → 挤出者留持久层可再检索"。挤出≠拒绝，是与 §5.1 有界摘要协议的关键差异点。依据：CALM 512-token 预算下 39.2 vs 基线 29.6。
-- **采纳（技能晋升必须有可计算判据）**：经验→技能的晋升不能 LLM 拍板，采用三判据组合——SEPM 的 reproduction gate（≥1 次复现 trial+平均效用≥0+因果一致性≥0.65）作主 gate，HaMo 的 retrieval-coverage（被多任务检索支持且互补才值得沉淀）作前置过滤。依据：SEPM 消融中 OfficeBench 上 memory 单独几乎无效（+0.33），有 alignment/晋升才有兑现。
+- **采纳（16KB 预算协议=gate 先于 packing）**：turn_context 组装顺序固定为"硬过滤（排除 CANDIDATE/ARCHIVED/SUPERSEDED）→ 准入打分 → 按分贪心装入 token 预算 → 挤出者留持久层可再检索"。挤出≠拒绝，是与 §5.1 有界摘要协议的关键差异点。依据：CALM 512-token 预算下 39.2 vs 基线 29.6（2026-12-02 补注：39.2 是带学习门的 CALM，29.6 是外部基线 EverMemOS，非匹配对照；免训练的 CALM-ZS 为 38.00，在候选相同的匹配对照里低于「硬过滤 + Validity-Rerank」的 78.00。这组数字支持「过滤有价值」，不支持「CALM 的门优于简单重排」）。
+- **采纳（技能晋升必须有可计算判据）**：经验→技能的晋升不能 LLM 拍板，采用三判据组合——SEPM 的 reproduction gate（≥1 次复现 trial+平均效用≥0+因果一致性≥0.65）作主 gate，HaMo 的 retrieval-coverage（被多任务检索支持且互补才值得沉淀）作前置过滤（属本项目的再用途化：HaMo 原文只用它挑选训练子集、所有经验卡都入池，pdftotext 口径 L336-338）。依据：SEPM 消融中 OfficeBench 上 memory 单独几乎无效（+0.33），有 alignment/晋升才有兑现。
 - **采纳（显式结构胜过散文摘要）**：DAG/生命周期等显式结构优于自由文本——SEPM 显式图换文本 SOP 掉 17.16pp，CALM 显式 lifecycle 消融掉 4.0–9.8pp。支持 goal_plan_task 显式边与 digest 结构化字段（不存纯散文）。
-- **改造采纳（群组记忆分层）**：§12.2 的 scope 字段语义取 SEPM 的程序元数据模板（applicability/context conditions/exclusions 三元组作 eligible 判据）+ CALM 的 scope 准入；共享 blackboard 存 verified state、成员私有推理留本地（SEPM 消融：私有推理不减收益）。群组 turn_context 组装=共享摘要全量注入+成员私有摘要按角色选择性注入（与 §12.2 W2 落点一致，16KB 上限不放宽）。
+- **改造采纳（群组记忆分层）**：§12.2 的 scope 字段语义取 SEPM 的程序元数据模板（applicability/context conditions/exclusions 三元组作 eligible 判据）+ CALM 的 scope 准入；共享 blackboard 存 verified state、成员私有推理留本地（SEPM 原文的设计声明「Private reasoning remains local」，pdftotext 口径 L461；论文没有做对应消融，「不减收益」无实证——2026-12-02 校正）。群组 turn_context 组装=共享摘要全量注入+成员私有摘要按角色选择性注入（与 §12.2 W2 落点一致，16KB 上限不放宽）。
 - **改造采纳（经验卡格式）**：HaMo 三元组经验卡（goal, 初始观测, strategy-level outline）作为 memory fact→skill 蒸馏的输出模板，策略级大纲适配 16KB 注入；"存一套用一套"（训练/推理同构接口）→ skill 沉淀格式与注入格式统一。依据：HaMo 跨域终局 52.43 vs model-only 崩塌至 24.57。
 - **不采纳**：HaMo 的持续 LoRA 训练路径（金融合规+基础设施成本；我们只做 harness 层记忆）；SEPM 的纯协商裁决（无外部真值时 LLM 互相对齐）——金融场景以行情/回测结果为权威源裁决（SEPM 自己的权威层级：环境>工具观测>验证产物>agent 推理，可直接移植）。
 - **对 AWM/ExpeL 的升降级**：候选主推荐由 AWM/ExpeL 升级为 **SEPM（结构+晋升+版本）+ CALM（生命周期治理）并列主候选**，HaMo 补格式与判据，AWM 降为"workflow 归纳"机制参考（其网页导航场景迁移性仍需 W2 demo 用 T1 轨迹实测——§12.1 既有风险项不变）。

@@ -5,7 +5,7 @@
 ## Optimistic Online Learning for Coding Agents with Aggregate Feedback（arXiv-2611.30405）
 
 ### ① 问题形式化
-K 个候选 steering 策略、B 任务切分 T 个 turn；L_b≤L 已知而 T 与各 L_b 未知、端点出现时才观测（L71「knows a bound L…knows neither T nor the individual task lengths」）；每 turn 先看 hint m_t∈[0,1]^K 预测 r_{t,k}∈[0,1]，任务末只观测聚合 R_b=Σ_{t∈I_b} r_{t,A_t}（L73）；目标 Reg_T=max_k Σ_t r_{t,k}−E[Σ_t r_{t,A_t}]（L84）；V≜Σ_b L_b Σ_{t∈I_b} ‖r_t−m_t‖_∞（L128）；假设 reward/hint/切分固定且独立于学习者随机化（L326）。
+K 个候选 steering 策略、B 任务切分 T 个 turn；L_b≤L 已知而 T 与各 L_b 未知、端点出现时才观测（L71「knows a bound L…knows neither T nor the individual task lengths」）；每 turn 先看 hint m_t∈[0,1]^K 预测 r_{t,k}∈[0,1]，任务末只观测聚合 R_b=Σ_{t∈I_b} r_{t,A_t}（L73）；目标 Reg_T=max_k Σ_t r_{t,k}−E[Σ_t r_{t,A_t}]（L84）；V≜Σ_b L_b Σ_{t∈I_b} ‖r_t−m_t‖²_∞（L128；平方范数——原文「cumulative squared prediction error weighted by task length」，pdftotext -enc UTF-8 口径 L94、L520；2026-12-02 校正，原漏平方）；假设 reward/hint/切分固定且独立于学习者随机化（L326）。
 
 ### ② 推导链
 Prop.1 任务级 EXP3：Reg=O(√(K logK·Σ_b L_b²))（L100）；Thm4.1 链：Lemma A.1 共享指数噪声边际恒等与整任务同策略概率 ρ_b,k（L328-336）→A.2 任务内分布稳定性（L338-365）→A.3 曲率/Hessian 比较（L375-398）→A.4 无偏估计 E_b[𝒟̂_b,k]=D_b,k 及二阶矩（L408-410）→A.5/A.6 势差 E_b[δ_b]≤48√K·V_b/α、Var≤25V_b/16（L438）→平滑比较子 γ=βK/(T+βK)（L132），得 Reg=O(√(KV)+KL log(1+T/(KL)))（L128）；Thm4.2 自适应重启经 Doob L² 极大不等式（L483）；Thm4.3 下界 Ω(√(KV))，条件 B≥K≥2、0<V≤BL²/4、T=BL，常数 √(KV)/32（L164、L526）。缺环：Prop.1 仅一句 follows from standard EXP3 analysis（L112）；α*与式(2)低阶项在抽取中根号散落、未列全，minimax 只在 leading term dominates lower-order terms omitted 意义下声明（L37、L166）。

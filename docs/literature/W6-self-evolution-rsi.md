@@ -195,6 +195,8 @@
 
 **⑤ 局限**：Merge 在 Qwen3 8B 上退化且超参不随模型自适应（L1145-1148）；大部分预算耗在验证选择而非学习信号（L902-905）；无专门 Limitations 节；对抗实验显示同一机制可搜索出降级 prompt（L1199-1206）。
 
+**互校（@dev 译文 arXiv-2507.19457.md，2026-12-03）**：正文全译落盘，9/9 锚点互证一致（观察 1-6 保序、adversarial prompt search/degraded prompt 术语保真、76%→10% 对抗例证逐字、预算行逐任务 rollouts 1839/2426/3593/3936/6871/7051 全列在档——原文即无千分位逗号形态）；提取稿与译文双源成立。
+
 **与 BaseRSI 互核**：BaseRSI Table 1 harness-evolution 行（2611.24578.txt L925-931）转引 GEPA 41.9±3.0；GEPA 原文无任何 ±，该 ± 是 BaseRSI 3-run 复跑口径（cf. L4502 "three-run mean"），42 左右的量级仅在其自建任务集上成立，与 GEPA 原文数字（HotpotQA 62.33 等）不可对表。成本侧 BaseRSI 记 GEPA 186.6 GPU h、"no API calls"（L4536-4560, L5848）——GEPA 原文只报 rollout 次数（1,839-6,871），GPU h 是 BaseRSI 对本地 8B 复跑的计时口径，方向上与其原文 "sample-efficient" 叙事相反但量纲不同，引用须注明不可直比。
 
 #### 补课：2603.28052 Meta-Harness

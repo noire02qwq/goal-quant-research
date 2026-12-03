@@ -122,6 +122,6 @@
 |---|---|---|---|---|---|---|---|---|
 | W6/基线 | 2507.19457 GEPA（Reflective Prompt Evolution，ICLR'26 Oral） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（五面全提已落 W6 尾节） |
 | W6/基线 | 2603.28052 Meta-Harness（End-to-End Optimization of Model Harnesses） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（同上） |
-| W6/基线 | 2605.23904 SkillOpt（Executive Strategy for Self-Evolving Agent Skills） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（同上；含 BaseRSI 转引预算疑缩水待核项） |
+| W6/基线 | 2605.23904 SkillOpt（Executive Strategy for Self-Evolving Agent Skills） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（同上；含 BaseRSI 复跑预算未披露待核项（2026-12-03 附录复核精化）） |
 
 > 三篇 ID 从 BaseRSI 参考文献逐字定谳（[1]/[32]/[73]），均不在既有 48+14 去重基线；与主表 50 篇分账（不计入 P0/P1/P2 体系），翻译队列已排（GEPA 优先）。

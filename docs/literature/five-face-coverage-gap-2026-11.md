@@ -114,3 +114,14 @@
 
 
 **补课执行状态（2026-11-30）**：P0 补课批完成——G1–G5 五份提取稿共 30 块已就地落六份笔记（W2 5 / W3 12 / W4 4篇一并 / W5 8 / W6 4 / ReMe 1），0 断链；P1 批已于同日落笔：A 组 9 篇（W1 三篇/SPEM/W6 摘要级四篇/MultiAgentBench）+ B 组 10 篇（W3 补检五篇含自检新降级 6 格、汇编档 3 篇按裁⑦、P2 尾批 MetaGPT/ChatDev 仅③④）共 19 块就地落 W1/W3/W4/W6 四份笔记——**主表 50 篇全部处置完毕，差距表清零**； Communication Survey 提及级遗留维持无支撑。P2 尾批仅③④两面（MVP 裁剪，@user 可推翻）。
+
+
+## 纳入批（2026-12-03，@user 指名：harness 进化基线三篇）
+
+| 线 | 论文 | ① | ② | ③ | ④ | ⑤ | 支撑 | 档 |
+|---|---|---|---|---|---|---|---|---|
+| W6/基线 | 2507.19457 GEPA（Reflective Prompt Evolution，ICLR'26 Oral） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（五面全提已落 W6 尾节） |
+| W6/基线 | 2603.28052 Meta-Harness（End-to-End Optimization of Model Harnesses） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（同上） |
+| W6/基线 | 2605.23904 SkillOpt（Executive Strategy for Self-Evolving Agent Skills） | 实 | 无推导（实证类） | 实 | 实 | 实 | 有支撑 | 纳入批（同上；含 BaseRSI 转引预算疑缩水待核项） |
+
+> 三篇 ID 从 BaseRSI 参考文献逐字定谳（[1]/[32]/[73]），均不在既有 48+14 去重基线；与主表 50 篇分账（不计入 P0/P1/P2 体系），翻译队列已排（GEPA 优先）。

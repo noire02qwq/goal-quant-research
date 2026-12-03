@@ -26,6 +26,7 @@
 - [deepread-rsi-2026-11.md](deepread-rsi-2026-11.md)（自进化 RSI 5 篇深读：GUARD/FGSE(已双签+附录B/D补块)/Self-Evolving Agent Harness/MDSKILL/BaseRSI，同五面规格，待 @dev 复核）
 - [deepread-quant-iteration-2026-11.md](deepread-quant-iteration-2026-11.md)（量化迭代 5 篇深读：EVOQUANT/QuantaAlpha/GT-Score/细粒度交易多agent/SCP，含两处数据自洽性问题标注，待 @dev 复核）
 - [five-face-coverage-gap-2026-11.md](five-face-coverage-gap-2026-11.md)（补课批裁剪依据：主表 50 = P0 31 / P1 17 / P2 2 / 无支撑 0（七裁重排 + 77 格自检 13 降级后）；**P0 30 块 + P1 19 块（含 P2 尾批/汇编档）均已就地落笔记，主表 50 篇全部处置、差距表清零（2026-11-30）**）
+- **纳入批（2026-12-03，@user 指名）**：GEPA 2507.19457 / Meta-Harness 2603.28052 / SkillOpt 2605.23904（BaseRSI harness 进化基线三篇，五面全提落 [W6](W6-self-evolution-rsi.md) 尾节；与 BaseRSI 转引互核发现复跑口径不可直比、SkillOpt 预算疑缩水待核；翻译队列 GEPA 优先）
 - [selfevo-rsi-memory-skill-extraction-2026-12.md](selfevo-rsi-memory-skill-extraction-2026-12.md)（2026-12-02 @user 点名专题，**24 篇成果提取与三档适用性**：自进化 / RSI 17 / 记忆 5 / skill 2，每篇一章（方法、成果、是否训练、A 工程直接可用 / B 探索后可工程应用 / C 需训模型），逐条归档 281 条（A 148 / B 113 / C 20），含总览矩阵、跨论文综合、对既有笔记与决策记录的出入清单；逐篇独立文档见 [../essay-study/extraction-2026-12/](../essay-study/extraction-2026-12/)；§4.4 列出的既有笔记与决策记录的出入已于同日修入对应文件）
 
 相关：[../essay-study/deepseek-super-agent-2026.md](../essay-study/deepseek-super-agent-2026.md)（DeepSeek Super-agent 官方文章+原型精读，非检索式产出）。

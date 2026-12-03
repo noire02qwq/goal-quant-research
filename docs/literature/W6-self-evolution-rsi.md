@@ -173,3 +173,58 @@
 - 「信息量降 55%」正文出处 **L219-221**："mean informational change (ΔI, normalized edit distance) declined from 0.193 in early iterations (1–2) to 0.087 in late iterations (6–7), a 55% reduction"；摘要同数 L14-15；Table 1 pooled 行 0.193→0.087、−55.0%（L308-316）。注意口径：55% 是 ΔI（归一化编辑距离）的降幅，非严格信息论意义的信息量。
 - 「第 3 轮一次外部验证恢复」正文出处 **L230-232**："Introducing a single grounding step at iteration 3 produced a +28% rebound in ΔI (0.148 → 0.190) across all models and sustained non-zero variance thereafter"；摘要 L15-16（"+28% rebound ... immediately after the intervention"）；Table 1 pooled 精确值 +28.4%（L318），caption 明确度量口径：grounding effect = 第 4 轮 ΔI 相对第 2 轮 ΔI 的百分比增幅（"measures percentage increase in ΔI at iteration 4 relative to iteration 2"，L322-323）。
 - W6 现引为二手转引（W6 L138：L735-739、出处 [140]=2510.21861），应改直引本文 L219-221（55% 降幅）与 L230-232 + L322-323（+28% 恢复及其迭代 4/2 度量口径）。
+
+
+---
+
+## 纳入批（2026-12-03，@user 指名：harness 进化基线三篇，@research）
+
+> GEPA / Meta-Harness / SkillOpt 是 BaseRSI（2611.24578）harness evolution 对照表的三条外部基线，ID 从其参考文献逐字定谳（[1]/[32]/[73]），均不在既有 48+14 去重基线。五面全提，pdftotext §3.x 口径；末小节为与 BaseRSI 转引数字的互核——**三篇转引均系 BaseRSI 复跑口径，不可与原文直比**（D2 基线公平性待核项见 SkillOpt 块）。
+
+#### 补课：2507.19457 GEPA（Reflective Prompt Evolution）
+
+口径：pdftotext -enc UTF-8 docs/papers/arXiv-2507.19457.pdf → /tmp/2507.19457.txt，引该 txt 全局行号（ICLR 2026 Oral 版）。
+
+**① 问题形式化**：复合系统 Φ 由模块提示集 ΠΦ 与模块权重 ΘΦ 参数化，y=Φ(x;⟨Π,Θ⟩)，度量 µ:Y×M→[0,1]（L243-250）；目标是预算约束下 argmax E[µ]，s.t. #rollouts≤B（式(1)(2)，L258-265）。进化单元＝模块级 prompt（权重冻结，L281），状态＝候选池 P 中的具体系统实例。
+
+**② 推导链**：纯实证、无定理。机制链为「反思变异（LLM 从轨迹+µf 文本反馈归因到 prompt）→ minibatch 粗评 → 全量验证 → Pareto 池选择」+ system-aware Merge（L276-330）；支撑为经验性 Observation 1-6（L895 起）。
+
+**③ 统计口径**：无多种子、无 ±、无 CI——Table 1/2 全为点值（L663-697）；全文唯一的 seed 是数据划分的 python seed 0（L1897）。样本效率以 rollout 数计（GRPO 24,000 vs GEPA 1,839-6,871）。
+
+**④ benchmark 构造**：六任务 HotpotQA/IFBench/HoVer/PUPA/AIME2025/LiveBench-Math（L165-166, L877-879）；train 全开放、val 仅可监控分数不可读内容、test 终评（L874-876）；PUPA 150/300/294（L1886），HotpotQA n=368 均分（L1897）。基线 MIPROv2/Trace/TextGrad/GRPO。同批关系：GEPA 早于 Meta-Harness/SkillOpt，不引不比二者；被二者反引为基线。
+
+**⑤ 局限**：Merge 在 Qwen3 8B 上退化且超参不随模型自适应（L1145-1148）；大部分预算耗在验证选择而非学习信号（L902-905）；无专门 Limitations 节；对抗实验显示同一机制可搜索出降级 prompt（L1199-1206）。
+
+**与 BaseRSI 互核**：BaseRSI Table 1 harness-evolution 行（2611.24578.txt L925-931）转引 GEPA 41.9±3.0；GEPA 原文无任何 ±，该 ± 是 BaseRSI 3-run 复跑口径（cf. L4502 "three-run mean"），42 左右的量级仅在其自建任务集上成立，与 GEPA 原文数字（HotpotQA 62.33 等）不可对表。成本侧 BaseRSI 记 GEPA 186.6 GPU h、"no API calls"（L4536-4560, L5848）——GEPA 原文只报 rollout 次数（1,839-6,871），GPU h 是 BaseRSI 对本地 8B 复跑的计时口径，方向上与其原文 "sample-efficient" 叙事相反但量纲不同，引用须注明不可直比。
+
+#### 补课：2603.28052 Meta-Harness
+
+口径：pdftotext -enc UTF-8 docs/papers/arXiv-2603.28052.pdf → /tmp/2603.28052.txt，引全局行号。
+
+**① 问题形式化**：harness H＝包裹固定模型 M 的有状态程序，决定每步上下文；目标 H*=argmax E_{x∼X, τ∼p_M(H,x)} r(τ,x)（L317），多目标走 Pareto 前沿（L319-321）。进化单元＝整个 harness 代码库；搜索状态＝filesystem D（全部历史候选的源码+分数+执行轨迹）＋无父代选择规则的种群（L337-339）。
+
+**② 推导链**：实证、无定理。核心命题：现有文本优化器的反馈被压缩到 0.002-0.026 MTok/iter，而 harness 诊断需要全量轨迹（Meta-Harness 10.0 MTok/iter，Table 1，L170-185）；消融 Table 3（L640-652）证实 raw traces 是关键：scores-only best 41.3 vs full 56.7，加 summary 反而降到 38.7。
+
+**③ 统计口径**：无 ±、无 CI、无多种子。文本分类报 40 候选（20 iter×2）的 median/best（L528-530）；数学 pass@1 每题三样本平均（L877）；TB2 单次全量评测，对照数字取官方榜单（L990-992）。
+
+**④ benchmark 构造**：三域。在线文本分类（LawBench/Symptom2Disease/USPTO-50k，L521-527）；检索数学——检索库 ≥50 万题并显式 decontaminate＋人工检查 BM25 命中（L863-866），搜索集 250 题、测试 200 题未见 IMO 级、5 个 held-out 模型（L868-877）；TerminalBench-2 89 题（L898）。最大诚实点：TB2 上搜索与终评同集，作者自认（"discovery problem"，L902-906），以 regex 审计任务字符串泄漏＋人工检查补漏（L908），并强调 proposer 永不见 test 结果（L343）。基线直接含 GEPA（Table 4，L640-660：GEPA 32.6 median/40.2 best vs MH 50.0/56.7），另有 ACE/MCE/OpenEvolve/TTT-Discover/Best-of-N。
+
+**⑤ 局限**：TB2 搜索-评测同集（自认）；产物 harness 域特化（L909-911）；搜索器自身也是 harness，预算极重（10 MTok/iter）；无重复运行置信度。
+
+**与 BaseRSI 互核**：BaseRSI 转引 Meta-Harness 45.1±3.7（L929）、成本 51.4 GPU h＋34.0M/0.83M API tok（L5846-5847, L4540）。原文无 GPU h 口径，报的是 evaluations 预算与 MTok/iter；34.0M API input tokens 量级与其 10 MTok/iter × 数十 iter 的自述相容（方向一致），但 45.1 是 BaseRSI 自建集复跑值，与其原文头牌数字（TB2 76.4 Opus/37.6 Haiku、分类 48.6）分属不同量尺。
+
+#### 补课：2605.23904 SkillOpt
+
+口径：pdftotext -enc UTF-8 docs/papers/arXiv-2605.23904.pdf → /tmp/2605.23904.txt，引全局行号（v2）。
+
+**① 问题形式化**：skill s＝插入 agent 上下文的自然语言策略文档（部署 300-2,000 tok），(τ(s),r(s))=h(M,x,s)，r∈[0,1]（式(1)，L433-435）；三划分 Dtr/Dsel/Dtest，s*_sel=argmax 在 Dsel 上的平均分、只在 Dtest 报告（式(2)(3)，L447-452）。进化单元＝单一 skill 文档的 add/delete/replace 有界编辑；优化器状态＝当前/最优 skill＋rejected-step buffer＋slow/meta 状态（L454-458）。
+
+**② 推导链**：实证、无定理。深度学习类比是操作性的：文本 lr＋schedule↔步长、held-out 门控↔验证集、epoch slow/meta↔动量（L155-162）；消融支撑：去 rejected buffer 降 1.6/4.6/2.4 分，去 slow+meta 使 SpreadsheetBench 77.5→55.0（−22.5，最大单降幅，L1596-1600）。
+
+**③ 统计口径**：split_seed=42 确定性三划分（L1322），无多种子、无 ±、无 CI、无显著性检验；文中 ±1.5/±2.7 是跨消融设置的波动带而非 run 方差（L1573, L1596）。默认超参全套固定（lr=4 cosine、rollout batch 40、minibatch 8、4 epochs，L1324-1335）。「52/52 cell best-or-tied」是逐 cell 单点比较（L1500-1503）。
+
+**④ benchmark 构造**：六任务（SearchQA/SpreadsheetBench/OfficeQA/DocVQA/LiveMath/ALFWorld）×7 目标模型×3 harness（direct chat/Codex/Claude Code）＝52 cell（L574-576, L1496-1503；ALFWorld 在两个 harness 行空缺）。七基线含 GEPA（Table 1 逐 cell 同 split 同 scorer，L1489-1493）；与 Meta-Harness 零交集（全文未引未比，harness 侧对手是 EvoSkill）。成本：训练 tokens 每任务 20.8M-213.8M、Cost/pt 0.6M-46.4M（Table 6，L1831-1845），部署零增量调用。
+
+**⑤ 局限**：单 skill 单域（Outlook，L2013-2017）；验证门控需可计算奖励，开放式任务不适用；52/52 无重复运行置信度支撑。
+
+**与 BaseRSI 互核**：BaseRSI 转引 SkillOpt 41.7±3.3（L931）、成本 125.8 GPU h＋0.95M/0.26M API tok（L4548, L4554）。两处口径差值得警惕：① 41.7 远低于其原文 52/52 全胜＋平均 +17.6 分的强势叙事——BaseRSI 是在其任务集上的复跑实现；② SkillOpt 原文自身 token 会计为每任务千万级（六任务合计约 527M 训练 tokens），BaseRSI 转引仅 0.95M API input tokens，低约两个数量级，提示其复跑可能大幅缩减了 SkillOpt 的训练预算。**D2 基线公平性判断建议**：将「SkillOpt 复跑预算疑缩水」列为待核项；GEPA/Meta-Harness 的转引数字同理均系 BaseRSI 复跑口径（原文各用 rollouts / evaluations+MTok 计量），三篇原文侧均无 GPU hours，BaseRSI 成本表不可与其原文数字直比，引用时须双口径标注。

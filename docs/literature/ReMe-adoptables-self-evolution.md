@@ -52,7 +52,7 @@
 1. **不把 ReMe 整体换装为 harness-hub 记忆后端**（DSH/MCP 集成现成，是真实备选）——我们已有 CALM 链+事件流+记忆面板（自研在位），换装=引入外部服务依赖+双写+两套事实源；**触发条件**：若未来要**跨 agent 共享同一记忆工作区**（ReMe 最强卖点），再做 A/B 评估立项。
 2. **proactive interests/主动探索**——超出功能二范围（Phase2 邻域，同 0007 的 L3+ 不沾边）。
 3. **context compaction/单会话压缩**——ReMe 自己都划给宿主，我们同样不做（非记忆层职责）。
-4. **论文的 scenario-aware rerank/改写管线**——检索质量项，等 E（召回环）落地后有真实召回数据再评估，避免先建管线后找场景。
+4. **论文的 scenario-aware rerank/改写管线**——检索质量项，等 E（召回环）落地后有真实召回数据再评估，避免先建管线后找场景。（2026-12-03 加注：原仓库 [agentscope-ai/ReMe](https://github.com/agentscope-ai/ReMe) 已浅克隆走读，rerank 与 rewrite 在 reme_v3 分支是默认关的库内开关、改写后源记忆列表保留在响应 metadata——实现形态已确认，本条升级为「现在就能移植」（成果提取笔记第 9 章 §4 第 10 条改 A），E 落地前先作开关灰度，效果仍等召回数据。）
 
 ---
 

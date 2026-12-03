@@ -77,3 +77,6 @@
 | arXiv-2611.07595.pdf | Evolver: Turning Agent Exploration into Evolving Capabilities | https://arxiv.org/abs/2611.07595 | docs/literature/W6-self-evolution-rsi.md |
 | arXiv-2611.07624.pdf | Beneath the Surface: What We Overlook When We Talk About Agent Evolution | https://arxiv.org/abs/2611.07624 | docs/literature/W6-self-evolution-rsi.md |
 | arXiv-2503.01935.pdf | MultiAgentBench: Evaluating the Collaboration and Competition of LLM agents | https://arxiv.org/abs/2503.01935 | docs/literature/W4-hitl-approval-authorization.md（§4 群组候选） |
+| arXiv-2507.19457.pdf | GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning | https://arxiv.org/abs/2507.19457 | docs/literature/W6-self-evolution-rsi.md（harness 进化基线三篇，@user 2026-12-01 指名纳入） |
+| arXiv-2603.28052.pdf | Meta-Harness: End-to-End Optimization of Model Harnesses | https://arxiv.org/abs/2603.28052 | docs/literature/W6-self-evolution-rsi.md（同上） |
+| arXiv-2605.23904.pdf | SkillOpt: Executive Strategy for Self-Evolving Agent Skills | https://arxiv.org/abs/2605.23904 | docs/literature/W6-self-evolution-rsi.md（同上） |

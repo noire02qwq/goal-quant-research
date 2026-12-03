@@ -213,6 +213,8 @@
 
 **⑤ 局限**：TB2 搜索-评测同集（自认）；产物 harness 域特化（L909-911）；搜索器自身也是 harness，预算极重（10 MTok/iter）；无重复运行置信度。
 
+**互校（@dev 译文 arXiv-2603.28052.md，2026-12-03，首批 §1–§4.1）**：9/10 锚点一致（反馈压缩 0.002–0.026 MTok vs 10.0、41.3/56.7/38.7 消融三值、表 3 仅分数 median 34.6、OOD 九集 73.1%、提案者 Claude Code+Opus-4.6、20 迭代×约 60 harness、ACE +7.7/上下文 4×）；1 处挂账：PDF Table 4 分类基线行「GEPA 32.6/40.2/34.0/44.2」未见于首批（若后批含表 4 则销，否则补译）。
+
 **与 BaseRSI 互核**：BaseRSI 转引 Meta-Harness 45.1±3.7（L929）、成本 51.4 GPU h＋34.0M/0.83M API tok（L5846-5847, L4540）。原文无 GPU h 口径，报的是 evaluations 预算与 MTok/iter；34.0M API input tokens 量级与其 10 MTok/iter × 数十 iter 的自述相容（方向一致），但 45.1 是 BaseRSI 自建集复跑值，与其原文头牌数字（TB2 76.4 Opus/37.6 Haiku、分类 48.6）分属不同量尺。
 
 #### 补课：2605.23904 SkillOpt

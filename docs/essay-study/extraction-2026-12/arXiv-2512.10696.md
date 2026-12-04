@@ -4,6 +4,7 @@
 >
 > 阅读范围：全文（20 页；正文 §1–§5 与 Limitations 全读；附录 A–E 全读，含 Table 7–15 与六张提示词模板；参考文献跳过）。补充材料（开源仓库）不在 PDF 内，未读。行号为 `pdftotext -enc UTF-8` 全局行号（CONVENTIONS §3.x）。
 > 修订联动（2026-12-02）：§5、§6 指出的既有笔记与决策记录的出入，已直接修入对应文件；逐条处理见汇总笔记 §4.4。
+> 仓库走读（2026-12-03）：原仓库 [agentscope-ai/ReMe](https://github.com/agentscope-ai/ReMe) 已浅克隆到本地 oss-repos/ReMe（CONVENTIONS §2，gitignore 不入库）。论文流水线在 reme_v3 分支的 `reme/extension/procedural_memory/`（summary 三路蒸馏 + retrieve 六算子）完整存在；main 分支（b1ec7bf，2026-12-02）已转型为文件原生记忆库（Markdown + BM25/RRF 混合检索），论文管线不在 main。§4 的四条 B 类按仓库实现逐条再判定，要点见 §5。
 
 ## 1. 一句话定位
 
@@ -118,16 +119,17 @@ Table 1（L507-637）：
 | 6 | 三路蒸馏提示词（成功模式、失败分析、比较洞察）与关键点级粒度 | A | 提示词模板，LLM 只做 API 推理；粒度消融支持「蒸馏关键点而不是整条轨迹」。失败分析「定位最早的关键错误步骤」可直接用于 Run 收尾蒸馏 | Table 10–11，L1872-1950；Table 2，L761-807 |
 | 7 | LLM-as-a-Judge 验证模板（五项标准，分数低于 0.3 判无效） | A | 机制上是提示词加程序阈值，可作入库前的「格式与可执行性」预检；但项目对 LLM 自评持保留，落地时验证层级应低于报告门与人工审批，不作为晋升主 gate | Table 13，L1992-2019；L1130-1133 |
 | 8 | 摘要器与执行器解耦，可用更强模型做摘要 | A | 纯配置项。Table 5 显示摘要器换强模型有小幅增益；但这是 BFCL 单点结果，不作承诺 | Table 5，L911-920；L1046-1049 |
-| 9 | 按 ω 的 embedding 建索引、Top-K 检索 | B | 不训练，但要先选 embedding 模型（论文两处写法不一）、用数据标定 K（Figure 5 显示先升后降），并验证「何时使用」字段在中文量化任务上的检索效果 | 式(2)–(3)，L1647、L1792-1796；L1050-1056 |
-| 10 | LLM 重排与改写（多条经验合成一段任务指导） | B | 机制是 API 推理，但缺三样：16KB 协议内的预算分配；改写后的溯源字段（合成指导会丢失到源经验条的映射，审计需要）；本域迁移验证（Table 4 只在 8B 关思考模式的 BFCL 上做） | Table 14–15，L2021-2079；Table 4，L768-839 |
-| 11 | 比较洞察生成（N = 8 采样、取最高最低分对照） | B | 机制不训练，但缺「分」的定义：本域只有报告门的二值通过，没有标量奖励；还需采样预算的产品设计 | L1622-1638 |
-| 12 | 动态精炼（运行中持续增删）优于固定池；小模型加记忆可追平大一号模型 | B | 这是实证结论，不是机制；要在本域建评测集（重复任务、对照 No Memory）复现后才能作为成本决策依据。注意 8B 对 14B 只在 Pass@4 上成立 | L821-830；L1124-1136 |
+| 9 | 按 ω 的 embedding 建索引、Top-K 检索 | A | 原仓库已作参考实现（2026-12-03 走读，reme_v3 分支）：memory_retrieval.py 的 `vector_store.search(limit=top_k)`，top_k 默认 5、threshold_score 默认不启用；向量内容就是 when_to_use（memory_node.to_vector_node 的注释明示），与式(2)(3) 一致；向量库 Chroma，默认 embedding 为 text-embedding-v4（reme_v3 reme/config/cli.yaml，1024 维同论文 L658）。此前归 B 的三个前置：选模型由仓库默认解决；标定 K 降为落地后调优（Figure 5 平台期加仓库默认 5）；中文量化域检索效果属有效性验证——按汇总笔记 §4.1 的既定原则，A 类不要求先有本域效果证明。相似度阈值类开关（检索阈值、去重默认 0.5）v1 不作门启用，启用时用仓库默认并标注出处 | 式(2)–(3)，L1647、L1792-1796；L1050-1056；仓库 reme_v3: reme/extension/procedural_memory/retrieve/memory_retrieval.py、reme/core/schema/memory_node.py |
+| 10 | LLM 重排与改写（多条经验合成一段任务指导） | A | 参考实现确认两者是库内开关：rerank_memory.py 的 enable_llm_rerank（默认关，提示词返回 ranked_indices）与 rewrite_memory.py 的 enable_llm_rewrite（默认关，输出单条 rewritten_context）。此前归 B 的三样都有落法——溯源：响应 metadata 同步保留源 memory_list，列表级映射现成，落审计即可；预算：rewritten_context 是单字符串，在 16KB 协议内加 token 上限、超限回退为格式化原始列表，属程序化约束；本域迁移验证后置为有效性测评。v1 建议先只上检索注入，重排与改写按 Table 4 的证据作开关灰度 | Table 14–15，L2021-2079；Table 4，L768-839；仓库 reme_v3: reme/extension/procedural_memory/retrieve/rerank_memory.py、retrieve/rewrite_memory.py |
+| 11 | 比较洞察生成（N = 8 采样、取最高最低分对照） | B | 参考实现里机制最全的一块：comparative_extraction.py 有 soft（同任务最高分对最低分轨迹）与 hard（成功/失败步骤对，embedding 相似度大于 0.5 才配对）两档，提示词齐备。缺的收窄为三样域定义：对照跑从哪来（0008 的 trial 账本可供给，口径未定）、比较「分」用哪条回测指标（收益、夏普还是门分）、N 次独立生成跑的预算。仓库不解决这三样。另：N=8 采样在评测 harness（num_trials 参数）不在库内 | L1622-1638；仓库 reme_v3: reme/extension/procedural_memory/summary/comparative_extraction.py、summary/comparative_extraction.yaml |
+| 12 | 动态精炼（运行中持续增删）优于固定池；小模型加记忆可追平大一号模型 | B | 仍是实证结论，不是机制；要在本域建评测集（重复任务、对照 No Memory）复现后才能作为成本决策依据。注意 8B 对 14B 只在 Pass@4 上成立。补：仓库 benchmark/ 有论文同款评测脚手架（reme_v3: benchmark/bfcl 与 benchmark/appworld 含检索注入、记忆写入与打分回填），可作建本域评测的确定参照 | L821-830；L1124-1136；仓库 reme_v3: benchmark/bfcl/ |
 
-计数：A 类 8 条（1–8），B 类 4 条（9–12），C 类 0 条。
+计数：A 类 10 条（1–10），B 类 2 条（11–12），C 类 0 条。
 
 ## 5. 与项目既有设计/结论的关系
 
-- **既有笔记（ReMe-adoptables）的采纳结论与本提取一致**：笔记 §3 的 A（效用账本）对应本表 4、5；B（失败教训成功才入库、反思上限 3）对应本表 3；C（三面蒸馏 schema）对应本表 6；笔记 §4 第 4 条把重排/改写管线列为「等召回环落地、有真实召回数据再评估」，对应本表 10 归 B。本提取补的是三档拆分与提示词模板的行号锚点。
+- **仓库走读与 B 类再判定（2026-12-03）**：论文流水线的对应实现全部在 reme_v3 分支——summary/（trajectory_preprocess 的 success_threshold 默认 1.0；success/failure/comparative 三路提示词；memory_validation；memory_deduplication 相似度默认 0.5）与 retrieve/（build_query、memory_retrieval 的 top_k 默认 5、rerank_memory、rewrite_memory、memory_deletion 按 freq/utility 阈值删）。五个要点：①向量内容就是 when_to_use（to_vector_node 明示「When when_to_use is set, use it as vector content」）；②重排与改写是默认关的开关；③改写后源 memory_list 保留在响应 metadata；④N=8 采样在评测 harness 不在库；⑤main 分支（b1ec7bf）已转向文件原生记忆加 RRF 混合检索（BM25 + 向量，search 默认 limit 5、vector_weight 0.7，embedding 可插拔 dashscope/openai/gemini/ollama）。据此 §4 的第 9、10 条改 A，第 11、12 条留 B 并收窄缺口。
+- **既有笔记（ReMe-adoptables）的采纳结论与本提取一致**：笔记 §3 的 A（效用账本）对应本表 4、5；B（失败教训成功才入库、反思上限 3）对应本表 3；C（三面蒸馏 schema）对应本表 6；笔记 §4 第 4 条把重排/改写管线列为「等召回环落地、有真实召回数据再评估」，2026-12-03 仓库走读后本表 10 改 A（参考实现确认后只剩程序化工作），笔记同步加注。本提取补的是三档拆分与提示词模板的行号锚点。
 - **笔记 §6 悬置的「效用度量细节」已可回答**：效用 u 是「每次取回后任务成功则 +1」（L456-458），不是逐条归因；取回一次 Top-5、任务成功，被取回的经验大概率都记一次效用。笔记补课批已指出「失败召回不计负」，本提取补充它还受任务难度混杂。落地时沿用 0003 的 hits/misses 账本，比论文多记一次失败。
 - **笔记里的佐证数字要修两处**：一是标签顺序。笔记 §2 与 §3 末写「Avg@4 +8.83% / Pass@4 +7.29%」，沿用论文正文；按 Table 1 应为 Avg@4 +7.29（27.65 → 34.94）、Pass@4 +8.83（46.20 → 55.03）。二是补课批把这两个数解释为「三模型平均」；按 Table 1 算三模型平均约为 Avg@4 +8.2、Pass@4 +8.8，对不上，而论文原句主语是 Qwen3-8B、「on average」指两基准平均（L811-812）。建议笔记改为「Qwen3-8B 两基准平均」。另外 8B 对 14B 只在 Pass@4 上成立，Avg@4 是 34.94 对 35.62，用来佐证 0007「L2 是算力高效路径」时要带这个限定。
 - **与 0003（记忆蒸馏）**：ReMe 的删除规则是可计算判据（计数加阈值），符合「晋升与退出不靠 LLM 拍板」；落地时「删除」改为 0003 的 SUPERSEDED/ARCHIVED 迁移加审计事件，不物理删，与笔记 §5 的口径一致。ReMe 的失败教训「后续 trial 成功才入库」与 0003 的 SEPM reproduction gate 同构，但 ReMe 只对失败教训要求复现，成功轨迹一次即入库；落地时成功侧仍走 0003 双 gate，不因 ReMe 放宽。
@@ -137,8 +139,8 @@ Table 1（L507-637）：
 
 ## 6. 存疑与缺口
 
-- 开源仓库与 `reme.library` 数据集不在 PDF 内，未读；既有笔记的工程面参数（auto_dream 四步、scan_days、max_units）来自仓库文档，本提取未核。
-- 去重的相似度阈值未给（L383-387）；embedding 模型两处写法不同（Qwen3-Embedding，L399、L1789-1790；text-embedding-v4，L658），关系不明。
+- 开源仓库与 `reme.library` 已走读（2026-12-03）：reme_v3 分支承载论文流水线；main（b1ec7bf）是重构后的文件原生记忆库。既有笔记的工程面参数在 main 的 reme/config/default.yaml 得到确认（auto_dream 存在，scan_days = 2、max_units = 5）。
+- 去重的相似度阈值论文未给（L383-387），仓库默认 0.5（reme_v3 memory_deduplication.py）。embedding 两处写法（Qwen3-Embedding，L399、L1789-1790；text-embedding-v4，L658）是两套配置，仓库默认后者（reme_v3 reme/config/cli.yaml）。
 - Table 2 中 Qwen3-14B 关键点级 Avg@4 下标 +4.23 与按 No Memory 计算的 +3.23 不符（L766），未核图。
 - 正文增益标签与 Table 1 相反（L173-174、L811-812），见 §3.4；既有笔记沿用了正文口径。
 - 检索键消融在 Qwen3-32B 的 Avg@4 上「何时使用」不是最优（L1769-1782），论文措辞为「最高或接近最高」。

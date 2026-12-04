@@ -10,7 +10,7 @@
 
 | 笔记 | 日期 | 类型与范围 |
 |---|---|---|
-| [extraction-2026-12/](extraction-2026-12/) | 2026-12-02 | 自进化 / RSI / 记忆 / skill 论文成果提取，24 篇逐篇独立文档（与 `docs/papers/` 的 PDF 同名）：每篇含方法、成果、是否训练、三档适用性（A 工程直接可用 / B 探索后可工程应用 / C 需训模型）、与项目既有设计的关系、存疑与缺口；行号为 `pdftotext -enc UTF-8` 全局行号；SPEM 一篇为主代理样例，其余 23 篇由子代理分读、主代理做结构与数字核验（逐条依据行号未复核）。汇总笔记见 [../literature/selfevo-rsi-memory-skill-extraction-2026-12.md](../literature/selfevo-rsi-memory-skill-extraction-2026-12.md) |
+| [extraction-2026-12/](extraction-2026-12/) | 2026-12-02（2026-12-03 增补三篇） | 自进化 / RSI / 记忆 / skill 论文成果提取，27 篇逐篇独立文档（与 `docs/papers/` 的 PDF 同名）：每篇含方法、成果、是否训练、三档适用性（A 工程直接可用 / B 探索后可工程应用 / C 需训模型）、与项目既有设计的关系、存疑与缺口；行号为 `pdftotext -enc UTF-8` 全局行号；SPEM 一篇为主代理样例，其余 23 篇由子代理分读、主代理做结构与数字核验（逐条依据行号未复核）；增补的 GEPA、SkillOpt、Meta-Harness 三篇同样由子代理提取，主代理另用版面文本逐格核对了主结果表。汇总笔记见 [../literature/selfevo-rsi-memory-skill-extraction-2026-12.md](../literature/selfevo-rsi-memory-skill-extraction-2026-12.md) |
 | [tick-stock-panel-2026.md](tick-stock-panel-2026.md) | 2026-11-12 | shy3130/tick-stock-panel（TSP · A股智能量化工作台）源码静态走读（README/docs 全文 + 799 模块 AST 地图 + 6 机制行级细读；未安装未运行，外部数字 claimed_unverified，映射 9 条均标候选参考/未改 brief-plan） |
 | [rd-agent-2026.md](rd-agent-2026.md) | 2026-11-12 | microsoft/RD-Agent 源码静态走读（README/docs 全文 + 571 模块 AST + RDLoop/bandit/Co-STEER/feedback/持久化六机制行级细读；未安装未运行；含 §12.1 W7 二手结论 3 一致 3 出入核对） |
 | [harness2-2026.md](harness2-2026.md) | 2026-11-10 | google-research/harness2（Harness²）源码静态走读（README/docs 全文 + 11 模块 AST 地图 + 关键机制行级细读；未安装未运行，数字均为论文/README 自报） |

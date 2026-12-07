@@ -88,6 +88,19 @@
 | [papers/arXiv-2611.22299.md](papers/arXiv-2611.22299.md) | 自我改进的智能体 Harness：一个统一的自我改进型智能体 Harness 框架 | 全文 |
 | [papers/arXiv-2611.03219.md](papers/arXiv-2611.03219.md) | 编码智能体能否在不遗忘的前提下维持持续演化？ | 全文 |
 
+### 2026-11-30 @dev 翻译批新增（10 篇 + 术语锚）
+
+| [papers/arXiv-2602.00080.md](papers/arXiv-2602.00080.md) | GT-Score：面向数据驱动交易策略降低过拟合的稳健目标函数（MDPI J. Risk Financial Manag. 2026） | 全文 |
+| [papers/arXiv-2607.12455.md](papers/arXiv-2607.12455.md) | EVOQUANT：面向稳健量化交易的自进化验证器引导策略优化 | 全文 |
+| [papers/arXiv-2507.19457.md](papers/arXiv-2507.19457.md) | GEPA：反思式提示进化可以胜过强化学习（ICLR 2026 Oral；正文全译、附录 A–L 未译见原文） | 正文全译 |
+| [papers/arXiv-2605.23904.md](papers/arXiv-2605.23904.md) | SkillOpt：自进化智能体技能的执行策略 | 全文 |
+| [papers/arXiv-2603.28052.md](papers/arXiv-2603.28052.md) | Meta-Harness：模型 Harness 的端到端优化 | 全文 |
+| [papers/arXiv-2611.14326.md](papers/arXiv-2611.14326.md) | 何时该记忆？LLM 智能体的证伪门控自进化（FGSE，NeurIPS 2026；表 1 节译 LongMemEval 块） | 正文全译 |
+| [papers/arXiv-2611.30405.md](papers/arXiv-2611.30405.md) | 带聚合反馈的编码智能体乐观在线学习 | 全文 |
+| [papers/arXiv-2610.41564.md](papers/arXiv-2610.41564.md) | 验证–回溯循环：面向长时程语言智能体的结构化前置条件恢复 | 全文 |
+| [papers/arXiv-2610.18813.md](papers/arXiv-2610.18813.md) | 自进化智能体 Harness（另一篇同名近题作，注意与 2611.22299 区分） | 全文 |
+| [papers/TERMS.md](papers/TERMS.md) | 翻译术语锚（@dev 维护，跨批一致） | — |
+
 `literature/` 30 篇（23 篇 arXiv + 7 篇非 arXiv 短名文件），全部摘要级：
 
 - [agent-market-arena-2026](literature/agent-market-arena-2026.md) — 当智能体开始交易：面向 LLM 智能体的实时多市场交易基准

@@ -236,3 +236,16 @@
 **互校（@dev 译文 arXiv-2605.23904.md，2026-12-03）**：11/13 锚点互证一致（52/52、+17.6、77.5→55.0/−22.5、rejected buffer 1.6/4.6/2.4、seed 42、超参组、300–2,000 token 部署形态、ALFWorld 49.3→74.6 与 SpreadsheetBench 40.4→78.9 两案例、式(1)-(3)、GEPA 基线在场）；**2 处缺席已销（2026-12-03 复核）**：@dev 选 ①补表——§4.4 现含表 6 全表，18/18 数值逐格核对一致（六行 Initial/Final tok、Edits、Train tokens 213.8M/21.4M/20.8M/188.2M/23.2M/59.3M、Cost/pt 37.9M/0.6M/1.1M/46.4M/3.6M/15.9M，与 PDF L1831-1874 逐格对齐），原叙事段保留作解读。**SkillOpt「提取+译文」双源成立——指名三篇双源全部齐备。**
 
 **与 BaseRSI 互核**：BaseRSI 转引 SkillOpt 41.7±3.3（L931）、成本 125.8 GPU h＋0.95M/0.26M API tok（L4548, L4554）。两处口径差值得警惕：① 41.7 远低于其原文 52/52 全胜＋平均 +17.6 分的强势叙事——BaseRSI 是在其任务集上的复跑实现；② SkillOpt 原文自身 token 会计为每任务千万级（六任务合计约 527M 训练 tokens），BaseRSI 转引仅 0.95M API input tokens，低约两个数量级，提示其复跑可能大幅缩减了 SkillOpt 的训练预算。**D2 基线公平性判断（2026-12-03 附录复核后精化）**：已核 BaseRSI 附录成本节（L5866-5874 图 7 叙述）——成本对比全系 BaseRSI **自有复跑计量**（H800 GPU hours + 其任务集 API tokens），且全文**未披露各基线复跑的预算配置**（无「缩减 SkillOpt 预算」类说明）；「SkillOpt 0.95M API input vs 原文约 527M 训练 tokens」的两个数量级差应定性为「**口径不同源 + 复跑预算未披露**」，而非已证缩水——「疑缩水」降为「未披露，待 BaseRSI 侧披露或复现确认」。GEPA/Meta-Harness 转引同理均系复跑口径（原文各用 rollouts / evaluations+MTok 计量），三篇原文侧均无 GPU hours，BaseRSI 成本表不可与其原文数字直比，引用须双口径标注；其成本-精度叙事（L5872「GEPA 186.6h 换 62.5 ID」）亦系复跑量尺。
+
+
+---
+
+## 译文互校与终校回执（GUARD 2611.23476，2026-12-03，@research）
+
+> @dev 全文译文（`arXiv-2611.23476.md`，54KB/258 行）三批互校 + 终校完成，**GUARD 升「已双源互证」**（deepread 五面 + 全文译文，另报告 §3.1 三源齐装：PDF/译文译注/报告）。
+
+- **批次 1（§1–§4.3，9/9）**：Drift Gauntlet 73.2%/+3.3pp、定义 1 逐符号（obey/Δhurt/Δgap/Priority 及边界条件）、两层评分 S/S_strict、生成–验证不对称 O(1) 论证、reference-free 四来源（9 处）、playbook/ContrastEvolve/GEPA-Reflexion 逐点区分。
+- **批次 2（§4.4–4.5 反解级，7/7）**：式 (16) 半径 √(2log(2·n_eval·|G|/α)/(|Q_g|·N_rep))·2σ 逐符号一致（含「log 为自然对数」限定）；Thm1 四部分（式 14/15/16/分解加速）、Thm2 式 (17)(18)、Soft-HURT 式 (11)(12)(13)（δ_noise/h_max/μ_min + [iff] μ_min=0）；**L994–999 自陈句逐字在场 + 译注「D2 引用须随附」**；自陈句内样本量反解括注 |Q_g|·N_rep = Ω(σ² log(n_eval|G|/α)/Δ²) 也在译文——「式 (16) 何时非空洞」的反解式可直接进 D2 材料。
+- **终校（§6.2–6.4 + 结论，9/9）**：表 2 六臂（80.80%/58.14%/BWT +0.85/+2.56/FWT 0.00 弃权口径/59,651 tok −54.5%）、表 3 四流（P=+4.55pp 与 F=0.00pp 并取、GEPA BIRD-Code 100%→28.5% 挤压、对称路由 GEPA 71.55%/MH 71.08% vs GUARD 73.22%）、表 4（19/19 非回归、去 Analyze −7.33pp、去 Soft-HURT −10.35pp、被拒门轮 −64% p=0.0267）。
+- **两处译注对位裁决（@dev 请裁决项）**：①表 2 落位按「hosted 单 regime 六臂」正确（PDF 正文 80.80% 上下文即 hosted SDK 六臂对比，无适配族分列）；②表 3 落位按「四流=行、12 块=列、行尾 P/F 汇总」正确（PDF「no stream-mean drop across all 12 block transitions and zero post-block forgetting on all four streams」语义与译文叙事一致）——两处译注「如有出入以 PDF 原表为准」保留有效。
+- **一条双口径注（同 BaseRSI 先例）**：§6.1 正文「task score 0.870（全 opus 同质执行）」与表 1 列值 0.854 为两个 regime 口径并存（PDF 自身如此），引用时注明口径来源。

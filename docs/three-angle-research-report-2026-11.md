@@ -14,6 +14,8 @@
 
 ## 2. 三角度总览（新 14 篇逐篇行已填；补课批见 §4.1 分组）
 
+> 双源互证进度（2026-12-02）：**新 14 中 13 篇译文已过 @research 互校回执**（Optimistic 3/3、VBL 3/3、FGSE 双源成立、Harness 4/4 语义级、EVOQUANT 双源、GT-Score 语义核对、TrialAgentBench / AdaPlan-H / MDSKILL / QuantaAlpha 10/10 / 多agent / SCP 终校全过），唯一未译 **BaseRSI 2611.24578 在队列④**；GUARD 收尾批在途（§2.2/§3.1 已三源齐装）。指名三篇 GEPA / SkillOpt / Meta-Harness 双源全闭环（§2.4）。
+
 ### 2.1 长程目标（新批 4 篇 + W1/W4 已研究面）
 
 | 论文 | 证据形态 | 核心机制 | 采集态 |
@@ -205,4 +207,4 @@
 
 新 14 篇检索式与方向结论：[three-angle-new-papers-2026-11](literature/three-angle-new-papers-2026-11.md) ｜ 补课批依据与自检：[five-face-coverage-gap-2026-11](literature/five-face-coverage-gap-2026-11.md) ｜ 三份深读：[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md) ｜ W1–W6 与 ReMe 笔记见 [literature/README.md](literature/README.md) ｜ 中译批进度见 [translations/README.md](translations/README.md)
 
-**翻译进度自查账**（2026-12-01 @design 核查，动态账——队列收口后转逐行标注）：papers/ PDF 67 篇，译文在盘 50 篇（已入库 41 + GUARD 首批在途）；未译 16 篇按消费序排队：①GUARD 2611.23476（进行中）→ ②2510.21861 Mirror Loop → ③2512.10696 ReMe 主论文（原队列漏项，已补）→ ④BaseRSI 2611.24578 → ⑤新 14 收尾 6 篇（TrialAgentBench / AdaPlan-H / MDSKILL / QuantaAlpha / 多agent / SCP）→ ⑥P1/P2 尾批（W6 摘要级四篇 / MultiAgentBench / MetaGPT+ChatDev 切面 / diving 汇编档）。纪律：每篇过检即提交、commit message 带篇名；「已双源互证」引用态以库内提交为准。
+**翻译进度自查账**（2026-12-01 @design 核查立账；2026-12-02 滚动）：papers/ PDF 67 篇，译文在盘 **60 件**——**队列①–⑤清账**（GUARD 双批在途收尾、FGSE 全文态、10 件欠账清零、队列⑤六篇全过互校），**新 14 + 指名三篇 = 17 篇双源齐**。余项：②Mirror Loop `2510.21861` → ③ReMe `2512.10696`（D2 主依据）→ ④BaseRSI `2611.24578` → ⑥P1/P2 尾批 8 篇（W6 摘要级四篇 / MultiAgentBench / MetaGPT+ChatDev 切面 / diving 汇编档）。纪律：每篇过检即提交、commit message 带篇名；「已双源互证」引用态以库内提交为准。

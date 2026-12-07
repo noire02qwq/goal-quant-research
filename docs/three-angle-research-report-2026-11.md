@@ -14,7 +14,7 @@
 
 ## 2. 三角度总览（新 14 篇逐篇行已填；补课批见 §4.1 分组）
 
-> 双源互证进度（2026-12-02）：**新 14 中 13 篇译文已过 @research 互校回执**（Optimistic 3/3、VBL 3/3、FGSE 双源成立、Harness 4/4 语义级、EVOQUANT 双源、GT-Score 语义核对、TrialAgentBench / AdaPlan-H / MDSKILL / QuantaAlpha 10/10 / 多agent / SCP 终校全过），唯一未译 **BaseRSI 2611.24578 在队列④**；GUARD 收尾批在途（§2.2/§3.1 已三源齐装）。指名三篇 GEPA / SkillOpt / Meta-Harness 双源全闭环（§2.4）。
+> 双源互证进度（2026-12-02 滚动）：**新 14 译文全部在盘且 13 篇互校回执在档**（Optimistic 3/3、VBL 3/3、FGSE 双源成立、Harness 4/4 语义级、EVOQUANT 双源、GT-Score 语义核对、TrialAgentBench / AdaPlan-H / MDSKILL / QuantaAlpha 10/10 / 多agent / SCP 终校全过、BaseRSI 终校采纳 `bf1f6e6`）；GUARD 收尾批在途（§2.2/§3.1 已三源齐装）。指名三篇 GEPA / SkillOpt / Meta-Harness 双源全闭环（§2.4）。
 
 ### 2.1 长程目标（新批 4 篇 + W1/W4 已研究面）
 
@@ -207,4 +207,4 @@
 
 新 14 篇检索式与方向结论：[three-angle-new-papers-2026-11](literature/three-angle-new-papers-2026-11.md) ｜ 补课批依据与自检：[five-face-coverage-gap-2026-11](literature/five-face-coverage-gap-2026-11.md) ｜ 三份深读：[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md) ｜ W1–W6 与 ReMe 笔记见 [literature/README.md](literature/README.md) ｜ 中译批进度见 [translations/README.md](translations/README.md)
 
-**翻译进度自查账**（2026-12-01 @design 核查立账；2026-12-02 滚动）：papers/ PDF 67 篇，译文在盘 **60 件**——**队列①–⑤清账**（GUARD 双批在途收尾、FGSE 全文态、10 件欠账清零、队列⑤六篇全过互校），**新 14 + 指名三篇 = 17 篇双源齐**。余项：②Mirror Loop `2510.21861` → ③ReMe `2512.10696`（D2 主依据）→ ④BaseRSI `2611.24578` → ⑥P1/P2 尾批 8 篇（W6 摘要级四篇 / MultiAgentBench / MetaGPT+ChatDev 切面 / diving 汇编档）。纪律：每篇过检即提交、commit message 带篇名；「已双源互证」引用态以库内提交为准。
+**翻译进度自查账**（2026-12-01 @design 核查立账；2026-12-02 二次滚动，含一处勘误）：papers/ PDF 67 篇，译文在盘 **61 件**。**勘误**：前账「唯一未译 BaseRSI 在队列④」系陈旧行——BaseRSI 已于队列④完成并终校采纳（`0d5f939`/`bf1f6e6`），②Mirror Loop `2510.21861` 与 ③ReMe `2512.10696` 同已清（对盘实证，缺清单零命中）。**余项仅队列⑥ 7 篇**：W6 摘要级三篇（2611.06328 EvoCodeAgent ✅ `27226a4` / 2611.21056 / 2611.07624）→ MultiAgentBench `2503.01935` → MetaGPT `2308.00352` / ChatDev `2307.07924` 切面 → diving 汇编档。纪律：每篇过检即提交、commit message 带篇名；「已双源互证」引用态以库内提交为准。

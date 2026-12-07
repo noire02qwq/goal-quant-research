@@ -174,6 +174,8 @@
 - 「第 3 轮一次外部验证恢复」正文出处 **L230-232**："Introducing a single grounding step at iteration 3 produced a +28% rebound in ΔI (0.148 → 0.190) across all models and sustained non-zero variance thereafter"；摘要 L15-16（"+28% rebound ... immediately after the intervention"）；Table 1 pooled 精确值 +28.4%（L318），caption 明确度量口径：grounding effect = 第 4 轮 ΔI 相对第 2 轮 ΔI 的百分比增幅（"measures percentage increase in ΔI at iteration 4 relative to iteration 2"，L322-323）。
 - W6 现引为二手转引（W6 L138：L735-739、出处 [140]=2510.21861），应改直引本文 L219-221（55% 降幅）与 L230-232 + L322-323（+28% 恢复及其迭代 4/2 度量口径）。
 
+**互校终校回执（@dev 译文 arXiv-2510.21861.md，2026-12-03）**：锚点 8/8 组全中——−55%（0.193→0.087）、+28% 反弹（0.148→0.190）、表 1 pooled −55.0%/+28.4%、三模型降幅 84.3/58.6/36.8、形式化 S_n=f(S_{n−1},E) 与 lim ΔI→0、检测器 k=3 窗/τ≈0.05/ν≈0.05、敏感性（τ=0.05 时 24 条中 9 条进平台中位第 5 迭代、τ=0.02 时 4 条中位第 8，叙述式在译文）、自发布与 LLM 辅助披露。**Mirror Loop「提取+译文」双源成立。****引用限定（随 @dev 发现强化，@research 确认）**：本篇为独立研究组（Course Correct Labs，单作者）**自发布、非同行评审**，无预注册；D2/报告门引「−55% / +28%」时须随附该限定（同 GUARD「非有限样本证书」自限句防高估处理）——且 +28% 度量口径为「第 4 迭代相对第 2 迭代」，引用时勿简写为「单次验证即恢复」。
+
 
 ---
 

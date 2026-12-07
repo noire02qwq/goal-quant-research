@@ -1,27 +1,124 @@
 # MetaGPT：面向多智能体协作框架的元编程（MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework）
 
 > 来源：https://arxiv.org/abs/2308.00352
-> 原文：未下载（仅摘要级引用）
-> 翻译日期：2026-11-03 ｜ 范围：摘要级 ｜ 方式：机器翻译初稿，未经人工校对
-> 引用于：docs/brief-plan.md、docs/decisions/0001-multi-agent-group-research-increment.md
+> 原文：docs/papers/arXiv-2308.00352.pdf（**ICLR 2024 会议版**；arXiv v7 2024-11-01）
+> 翻译日期：2026-11-03 摘要级首录；2026-12-07 升级切面级全文（**正文全译**：§1-§5 含表 1-3 全值与能力矩阵；参考文献保留原文；附录 A 展望/B 案例/C 补充实验诚实声明）｜ 方式：机器翻译初稿，未经人工校对
+> 引用于：docs/brief-plan.md、docs/decisions/0001-multi-agent-group-research-increment.md、docs/literature/deepread-long-horizon-2026-11.md（多智能体协作框架切面——**Schmidhuber 参与**，与 ChatDev 互引对照）；W6 线（ELITE/DGM 引用链中的 ICLR 2024 前作）
+> 发表信息：ICLR 2024 会议论文；作者 Sirui Hong、Mingchen Zhuge、Jiaqi Chen、Xiawu Zheng、Yuheng Cheng、Ceyao Zhang、Jinlin Wang、Zili Wang、Steven Ka Shing Yau、Zijuan Lin、Liyang Zhou、Chenyu Ran、Lingfeng Xiao、Chenglin Wu†（DeepWisdom，CEO，通讯）、Jürgen Schmidhuber（KAUST AI Initiative 主任）；代码 https://github.com/geekan/MetaGPT
 
-## 题录
+> 译注（互校锚点）：①表 1 SoftwareDev 全 8 行×3 列（ChatDev 可执行性 2.25 vs MetaGPT **3.75**、运行时长 762s vs **541s**、token 19,292 vs 31,255、生产率 248.9 vs **124.3** tok/行、人工修订 2.5 vs **0.83** 次）；②表 3 角色消融全 5 行（1 智能体 exec 1.0/10 次修订 → 4 智能体 exec **4.0**/2.5 次/$1.385）；③SoTA Pass@1 HumanEval **85.9%** / MBPP **87.7%**（+GPT-4）；④可执行反馈增益 +4.2%/+5.4%、重试上限 3；⑤表 2 能力矩阵 MetaGPT 独有 PRD/技术设计/API 接口/预编译执行四项——均在译文落位。
 
-- **英文原题**：MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework
-- **作者**：Sirui Hong, Mingchen Zhuge, Jiaqi Chen, Xiawu Zheng, Yuheng Cheng, Ceyao Zhang, Jinlin Wang, Zili Wang, Steven Ka Shing Yau, Zijuan Lin, Liyang Zhou, Chenyu Ran, Lingfeng Xiao, Chenglin Wu, Jürgen Schmidhuber
-- **arXiv**：arXiv:2308.00352 ［Submitted on 1 Aug 2023 (v1), last revised 1 Nov 2024 (this version, v7)］
+## 摘要
 
-## 摘要（中文译文）
+基于 LLM 的智能体社会在自动问题求解上已取得显著进展。现有 LLM 多智能体系统能完成简单对话任务；但面对更复杂任务，朴素地串联 LLM 会引发级联幻觉、造成逻辑不一致。人类经广泛协作实践发展出广泛接受的**标准操作规程（SOP）**：支持任务分解与有效协调、明确各成员职责、建立中间产物标准——提升任务执行的一致性与准确性。本文提出 **MetaGPT**——受益于 SOP 的 GPT 元编程框架：要求智能体生成**结构化输出**（高质量需求文档、设计工件、流程图、接口规格）；中间结构化产物显著提高目标代码生成成功率、维持通信一致性、最小化协作中的歧义与错误（减少 LLM 闲聊导致的幻觉风险——如「你好吃了吗？」式角色扮演空转）。在协作软件工程基准上，MetaGPT 生成的方案比以往基于对话的多智能体系统更连贯。
 
-基于大语言模型（LLM）的智能体社会在自动问题求解上已取得显著进展。现有的 LLM 多智能体系统已经能够完成简单的对话型任务；但面对更复杂的任务，朴素地串联 LLM 会引发级联幻觉、造成逻辑不一致，使求解变得困难。
+## 1. 引言
 
-本文提出 MetaGPT，一个创新的元编程框架，把高效的人类工作流程融入 LLM 多智能体协作。MetaGPT 把标准操作规程（SOP）编码为提示序列，让工作流更加顺畅，使具备类人领域专长的智能体能够校验中间结果、减少错误。MetaGPT 采用流水线范式，为不同智能体分配不同角色，把复杂任务高效拆解为由多个智能体协作完成的子任务。在协作式软件工程基准上，MetaGPT 生成的方案比以往基于对话的多智能体系统更加连贯。
+现有系统（Generative Agents、CAMEL、MetaGPT 前作等）倾向过度简化复杂性——难以达成有效、连贯、准确的问题求解，尤其需要有意义协作交互时。SOP 在软件公司的实例：产品经理分析竞争与用户需求、用标准化结构创建 PRD 指导开发过程。
 
-项目地址：https://github.com/geekan/MetaGPT
+**元编程 = 「编程以编程」**（区别于元学习/「学习以学习」；Schmidhuber 1987/1993 谱系），涵盖 CodeBERT、CodeLlama、WizardCoder 等前作；MetaGPT 的独特性：经良好组织的专职智能体群实现高效元编程——每个智能体有特定角色与专长、遵循既定标准——支持运行时的自动需求分析、系统设计、代码生成、修改、执行与调试。
 
-以上为摘要级译文；原文正文未下载、未翻译。
+**验证**：HumanEval + MBPP 上取得新 SoTA——Pass@1 **85.9% 与 87.7%**。对比 AutoGPT、LangChain、AgentVerse、ChatDev：MetaGPT 在更高软件复杂度与功能广度上胜出；实验评估取得 **100% 任务完成率**。
 
-## 原文分类与 comments
+**贡献三条**：①MetaGPT 框架——基于 LLM 多智能体协作的元编程（角色定义、消息共享等功能齐备、便捷灵活）；②类人 SOP 的创新整合显著增强鲁棒性、减少 LLM 智能体间的无效协作；**可执行反馈机制**在运行时调试与执行代码——显著提升代码生成质量（**MBPP 绝对改进 5.4%**）；③HumanEval 与 MBPP SoTA。
 
-- **分类（arXiv subjects）**：Artificial Intelligence (cs.AI); Multiagent Systems (cs.MA)
-- **comments**：无（arXiv abs 页未给出）
+## 2. 相关工作
+
+**自动编程**：1969 年 Waldinger & Lee「PROW」（谓词演算规格 → 算法 + LISP 实现）起；Balzer 1985、Soloway 1986 推进；NLP 技术路线；已成长为付费功能产业（Microsoft Copilot）；LLM 智能体推进（ReAct/Reflexion 的推理-行动循环范式、ToolFormer/ToolLLM 工具学习）。最相近工作：Li et al. 2023（CAMEL 式简单角色扮演编程框架）、Qian et al. 2023（ChatDev 多智能体软件开发）——**改进了生产力但未充分利用带结构化输出格式的有效工作流**，更难处理复杂软件工程问题。
+
+**LLM 多智能体框架**：多智能体讨论提升问题求解；Stable-Alignment 沙盒共识导出指令数据集；Generative Agents「小镇」25 智能体研究语言交互/社会理解/集体记忆；NLSOM「头脑风暴」多轮交互；ATM 大模型作工具制造者小模型作使用者。合作与竞争规划、LLM 经济体等聚焦开放世界人类行为模拟——**MetaGPT 旨在把人类实践引入多智能体框架**。LLM 智能体面临「助手重复指令」「消息无限循环」挑战——任务导向协作要求一致且互利交互 → 把软件开发 SOP 等先进概念应用于多智能体框架。
+
+## 3. MetaGPT：元编程框架
+
+§3.1 SOP 语境下的角色专业化、工作流与结构化通信；§3.2 增强角色通信效率的通信协议（结构化通信接口 + 发布-订阅机制——智能体从其他角色获取定向信息、从环境获取公共信息）；§3.3 运行时增强代码生成质量的可执行反馈自校正机制。
+
+### 3.1 标准操作规程中的智能体
+
+**角色专业化。**明确无歧义的角色专化使复杂工作分解为更小更具体的任务。软件公司五角色：**产品经理、架构师、项目经理、工程师、QA 工程师**（图 1）。MetaGPT 为每角色规定智能体画像（姓名/画像/目标/约束）并初始化特定上下文与技能（产品经理可用网页搜索工具、工程师可执行代码）。全部智能体遵循 ReAct 式行为：监测环境（MetaGPT 的消息池）发现重要观察（其他智能体的消息）——直接触发动作或辅助完成工作。
+
+**跨智能体工作流。**循软件开发 SOP、全部智能体按序工作（图 1/3）：获得用户需求 → **产品经理**深入分析、制定详细 PRD（含用户故事与需求池）——初步功能分解 → 结构化 PRD 传递给**架构师**、把需求转化为系统设计组件（文件列表、数据结构、接口定义）→ **项目经理**任务分配 → **工程师**执行指定类与函数 → **QA 工程师**制定测试用例执行严格代码质量把关 → 最终 MetaGPT 产出精心制作的软件方案。
+
+### 3.2 通信协议
+
+**结构化通信接口。**当前多数 LLM 多智能体框架用无约束自然语言作通信接口。**纯自然语言通信足以解决复杂任务吗？**传话游戏（Chinese whispers）：数轮通信后原始信息可能严重失真。受人类社会结构启发：用**结构化通信**表述智能体通信——为每角色建立模式与格式、要求个体基于特定角色与语境提供必要输出。架构师生成两个输出：系统接口设计 + 序列流程图（系统模块设计与交互序列——工程师的重要交付物）。**与 ChatDev 不同，MetaGPT 的智能体经文档与图（结构化输出）而非对话通信**——文档包含全部必要信息、防止无关或缺失内容。
+
+**发布-订阅机制。**共享信息对协作关键：架构师与工程师常需引用 PRD——一対一传信使通信拓扑复杂化、低效。方案：**全局消息池**——所有智能体直接交换消息：发布结构化消息入池 + 透明访问其他实体的消息；任何智能体可直接从共享池取回所需信息、无需询问其他智能体并等待回应。**订阅机制**解决信息过载：智能体用角色特定兴趣提取相关信息、依角色画像选择关注的信息；实现上，智能体收到全部前置依赖后才激活其动作——架构师主要关注产品经理提供的 PRD、QA 工程师的文档关注度较低。
+
+### 3.3 可执行反馈的迭代编程
+
+日常编程中调试与优化举足轻重；既有方法缺自校正机制 → 代码生成失败。先前工作引入**非可执行**代码审查与自我反思——仍难保证代码可执行性与运行时正确性。MetaGPT 首版实现在审查过程中因 LLM 幻觉漏检某些错误 → 引入**可执行反馈机制**迭代改进代码：工程师基于原始产品需求与设计写代码；**用自身历史执行与调试记忆持续改进代码**；编写并执行相应单元测试用例、接收测试结果——满意则启动额外开发任务，否则调试代码后恢复编程。**迭代测试持续到测试通过或最多 3 次重试。**
+
+## 4. 实验
+
+**数据集**：(1) **HumanEval**（164 个人工编写编程任务：函数规格、描述、参考代码、测试）；(2) **MBPP**（427 个 Python 任务：核心概念与标准库特性、描述、参考代码、自动测试）；(3) 自建 **SoftwareDev**：**70 个代表性软件开发任务**、各有任务提示——范围多样（迷你游戏、图像处理算法、数据可视化）、聚焦工程面；对比评估随机选 7 个代表性任务。
+
+**指标**：HumanEval/MBPP 用无偏 Pass@k：Pass@k = E[1 − C(n−c,k)/C(n,k)]（功能正确性）。SoftwareDev 重实用：(A) 可执行性 1-4 分（1 不可用 / 2 可运行但不完美 / 3 近乎完美 / 4 无瑕）；(B) 成本（运行时间、token 用量、费用）；(C) 代码统计（文件数、每文件行数、总行数）；(D) 生产率 = token 用量 ÷ 代码行数；(E) 人工修订成本（手动代码修正次数：包导入错误、错误类名、不完整引用路径——每次修正至多 3 行）。
+
+**基线**：代码生成领域 LLM（AlphaCode、Incoder、CodeGeeX、CodeGen、CodeX、CodeT）+ 通用 LLM（PaLM、GPT-4）；SoftwareDev 上对比 AutoGPT、LangChain（Python REPL 工具）、AgentVerse、ChatDev。
+
+### 4.2 主结果
+
+**图 4**：MetaGPT 在 HumanEval 与 MBPP 上超越全部先前方法；**+GPT-4 时 HumanEval Pass@1 85.9%、MBPP 87.7%**。
+
+**表 1：SoftwareDev 统计分析（全值）。**
+
+| 统计指标 | ChatDev | MetaGPT w/o Feedback | MetaGPT |
+|---|---|---|---|
+| (A) 可执行性 | 2.25 | 3.67 | **3.75** |
+| (B1) 运行时长 (s) | 762 | **503** | 541 |
+| (B2) Token 用量 | 19,292 | 24,613 | 31,255 |
+| (C1) 代码文件数 | 1.9 | 4.6 | **5.1** |
+| (C2) 每文件行数 | 40.8 | 42.3 | **49.3** |
+| (C3) 总代码行数 | 77.5 | 194.6 | **251.4** |
+| (D) 生产率 (tok/行) | 248.9 | 126.5 | **124.3** |
+| (E) 人工修订成本 | 2.5 | 2.25 | **0.83** |
+
+**MetaGPT 在挑战性 SoftwareDev 数据集上几乎所有指标超越 ChatDev**：可执行性 **3.75**（接近满分 4）；运行时长 503s 级、明显低于 ChatDev 的 762s；代码统计与人工修订成本亦显著胜出。**虽然 token 用量更多（24,613/31,255 vs 19,292），但每生成一行代码仅需 126.5/124.3 个 token——ChatDev 需 248.9**。结果凸显 SOP 在多智能体协作中的益处。
+
+### 4.3 能力分析
+
+**表 2：能力对比（! = 具备；% = 缺失）。**
+
+| 框架能力 | AutoGPT | LangChain | AgentVerse | ChatDev | MetaGPT |
+|---|---|---|---|---|---|
+| PRD 生成 | % | % | % | % | **!** |
+| 技术设计生成 | % | % | % | % | **!** |
+| API 接口生成 | % | % | % | % | **!** |
+| 代码生成 | ! | ! | ! | ! | ! |
+| 预编译执行 | % | % | % | % | **!** |
+| 基于角色的任务管理 | % | % | % | ! | ! |
+| 代码审查 | % | % | ! | ! | ! |
+
+MetaGPT 囊括处理复杂与专门化开发任务的广泛能力；**纳入 SOP（角色扮演专长、结构化通信、精简工作流）可显著改进代码生成**——其他基线方法可轻松整合类 SOP 设计提升性能，类似向 LLM 注入 CoT。
+
+### 4.4 消融研究
+
+**角色有效性（表 3；# = 数量）。**
+
+| Engineer | Product | Architect | Project | #Agents | #Lines | Expense | Revisions | Executability |
+|---|---|---|---|---|---|---|---|---|
+| ! | % | % | % | 1 | 83.0 | $0.915 | 10 | 1.0 |
+| ! | ! | % | % | 2 | 112.0 | $1.059 | 6.5 | 2.0 |
+| ! | ! | ! | % | 3 | 143.0 | $1.204 | 4.0 | 2.5 |
+| ! | ! | % | ! | 3 | 205.0 | $1.251 | 3.5 | 2.0 |
+| ! | ! | ! | ! | 4 | 191.0 | $1.385 | **2.5** | **4.0** |
+
+排除某些角色 → 生成不可用代码；**加入 Engineer 之外的角色持续改进修订数与可执行性**（1 智能体 exec 1.0、10 次人工修订 → 完整 4 角色 exec 4.0、2.5 次）；更多角色略增费用（$0.915→$1.385）但整体绩效显著改善。
+
+**可执行反馈机制有效性**：加入可执行反馈 → HumanEval/MBPP Pass@1 分别 **+4.2% 与 +5.4%**；表 1 显示反馈机制把可执行性从 3.67 提至 **3.75**、人工修订成本从 2.25 降至 **0.83**。
+
+## 5. 结论
+
+MetaGPT：利用 SOP 增强 LLM 多智能体系统问题求解能力的元编程框架——把智能体群建模为模拟软件公司（类比模拟小镇 Generative Agents 与 Voyager 的 Minecraft 沙盒）。角色专业化、工作流管理、消息池与订阅等高效共享机制 → 灵活可移植的自主智能体与多智能体框架平台；可执行反馈机制在运行时增强代码生成质量；多基准 SoTA。**类人 SOP 的成功整合启发人工多智能体系统的类人技术研究；也是规范 LLM 多智能体框架的早期尝试。**
+
+## 致谢与作者贡献
+
+KAUST AI Initiative（Sarah Salhi、Yuhui Wang、Wenyi Wang 参与润色与展望起草）、DeepWisdom 副总裁 Zongze Xu（AgentStore 插图材料）。作者贡献：Hong 主实验 + 可执行反馈模块设计；Zhuge 自改进模块设计 + 现稿主笔；Chen MBPP 实验；Chenglin Wu 发起 MetaGPT、最重要代码贡献；**Schmidhuber 顾问项目并协助写作**。
+
+## 参考文献
+
+约 70 条保留原文未译。关键锚：Li et al. 2023 CAMEL、Qian et al. 2023 ChatDev（已译）、Park et al. 2023 Generative Agents、Zhuge et al. 2023 NLSOM/GPTSwarm、Yao et al. 2022 ReAct、Shinn et al. 2023 Reflexion、Wei et al. 2022 CoT、Chen et al. 2021a HumanEval、Austin et al. 2021 MBPP、Schmidhuber 1987/1993/2006/2015（元学习谱系自引）。全文见原文 PDF。
+
+## 附录（A 展望 / B 案例演示 / C 补充实验，诚实声明）
+
+**A 展望**：AgentStore 平台（多智能体协作的 MetaGPT 生态远景）；**B 案例演示**：「Drawing App」全流程产物（产品经理象限图 / 架构师数据结构与接口定义 / 程序调用流程图）；**C 补充实验**：SoftwareDev 70 任务清单（表 8：Snake、2048、Flappy Bird、Excel 数据处理、CRUD 管理等）+ MetaGPT 与 w/o feedback 全量定量表（表 4/表 9）+ **不同 LLM 后端**（表 5：GPT-3.5 与 DeepSeek Coder 33B 作后端的结果）+ 指令层级影响（表 6）+ GPT 模型在 HumanEval 的提示敏感性（表 7：GPT-4 对提示、代码解析器更敏感）。逐格数值请回 PDF。使用请以原文为准。

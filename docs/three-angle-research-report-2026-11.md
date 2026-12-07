@@ -194,7 +194,7 @@
 
 | 线 | 对应在研件 | 证据基础 |
 |---|---|---|
-| D2 记忆转正附证 | ReMe A–G 两行式（待 @user 拍板） | G1 线 6 篇（SEPM / HaMo / CALM / FactorMiner / SIM / ReMe）+ FGSE / GUARD / Harness 附证（推导链最完整三篇）；Harness L635-639 补充参照——search-time 检查缺独立性假设、需 fresh samples 或 adaptive-valid inference（对「已发布运行带策略」口径直接可用） |
+| D2 记忆转正附证 | ReMe A–G 两行式（待 @user 拍板） | G1 线 6 篇（SEPM / HaMo / CALM / FactorMiner / SIM / ReMe）+ FGSE / GUARD / Harness 附证（推导链最完整三篇）；Harness L635-639 补充参照——search-time 检查缺独立性假设、需 fresh samples 或 adaptive-valid inference（对「已发布运行带策略」口径直接可用）；**diving 表 9 失败模式×三门同族映射（终校锚④，`a5e550f`）**：GUARD Soft-HURT 对 L0/L3、ELITE 确定性门对 L0/L2（去门崩塌 52.0%）、Beneath 选择反转对 L2——「门可算 ≠ 门够用，门要对着失败模式设」可直引 |
 | 打回分类 | 自进化 L2 五+一新件（打回分类 + epoch 计数） | G2 线 W4 四篇 + Continual Evolution（裁②升 P0）+ VBL 四类归因→四操作的类型化打回原型 + Harness「打回重测必须换新鲜验证样本」 |
 | 报告门统计字段 | 决策 0006 四档口径 + 报告三件套 | G3 线 + 2510.21861 Mirror Loop 原文（裁③）+ GT-Score 合成目标 + SCP 反面素材 + FGSE Appendix D 成本全账 |
 | 方向门 / 回测可靠性 | 方向谓词门 + 回测评价链 | G4 线 W3 8 篇 + TrialAgentBench「外部规则门优于自估 CI 门」（+4.3 vs −2.5）+ Optimistic 聚合反馈理论背书 |
@@ -207,4 +207,4 @@
 
 新 14 篇检索式与方向结论：[three-angle-new-papers-2026-11](literature/three-angle-new-papers-2026-11.md) ｜ 补课批依据与自检：[five-face-coverage-gap-2026-11](literature/five-face-coverage-gap-2026-11.md) ｜ 三份深读：[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md) ｜ W1–W6 与 ReMe 笔记见 [literature/README.md](literature/README.md) ｜ 中译批进度见 [translations/README.md](translations/README.md)
 
-**翻译进度自查账（终态，2026-12-02 队列⑥收口）**：papers/ PDF **67 篇全部有译文**，全量对账零缺（papers/ 64 + literature/ 23，含 W6 RSI 中译批等历史批次重叠计）、未提交 0、纪律兑现（过检即提交）。队列①–⑥全部清账；互校尾批 5 篇（Beneath / MultiAgentBench / MetaGPT / ChatDev / diving）终校在途，互校锚预告已交（ Beneath 表 1×表 10 交叉、MultiAgentBench Minecraft 失配对、ChatDev⧹Roles×MetaGPT 跨篇对照、diving 表 9×我组三门机制同族映射）。**本报告引用的所有论文自此均有库内译文可查**。
+**翻译进度自查账（终态，2026-12-02 队列⑥收口；互校尾批同日清零）**：papers/ PDF **67 篇全部有译文**，全量对账零缺（papers/ 64 + literature/ 23，含 W6 RSI 中译批等历史批次重叠计）、未提交 0、纪律兑现（过检即提交）。队列①–⑥全部清账；**互校尾批 5 篇终校完成**（Beneath / MultiAgentBench / MetaGPT / ChatDev / diving，回执 `a5e550f`）——翻译+互校双线零在途。**本报告引用的所有论文自此均有库内译文可查**。

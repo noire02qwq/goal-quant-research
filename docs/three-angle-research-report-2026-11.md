@@ -64,7 +64,7 @@
 
 | 论文 | 推导链形态 | 主要缺环 |
 |---|---|---|
-| GUARD | Thm1（门规则 telescoping + σ-次高斯尾界 + union bound）/Thm2（几何耦合 + optional stopping）/Prop1，全证明在 Appendix A | Eq.(16) 作者自陈「非有限样本证书」；σ-次高斯与 replicate 独立性未检验 |
+| GUARD（2611.23476） | Thm1（门规则 telescoping + σ-次高斯尾界 + union bound）/Thm2（几何耦合 + optional stopping）/Prop1，全证明在 Appendix A；**三源齐装**（PDF / 译文含译注锚 / deepread 反解） | Eq.(16) 作者自陈「非有限样本证书」（L994-999 逐字保真，D2 引用须随附）；**反解括注随附**：\|Q_g\|·N_rep = Ω(σ²log(n_eval\|G\|/α)/Δ²) 即「任务数需多大才非空洞」的直接判据；σ-次高斯与 replicate 独立性未检验 |
 | FGSE | Thm1 + Appendix B 全链（empirical-Bernstein + Bernoulli-KL + union bound）+ Cor.2 精确样本量式 | 未代入 \|H_t\|、α 分配与 ζ 实际取值，无法复算所需探针数 |
 | Harness（2610.18813） | **出处定谳：本篇在场，行保留**（batch 1 ✗1 关闭）——Eq.(5) replace-one 稳定性界 + Eq.(6) telescoping 保留界 + Eq.(8) Hoeffding 高概率准入（union bound，半径 √(2ln(KT/δ)/m) 显式可算）逐字在场，@dev 探针双确认；2611.22299（W6 篇）仅 Eq.(1) 无推导，误挂实锤——教训：短名「Harness」歧义，此后表格行一律随行标 ID | 缺环三档定谳（`b31748c`，research 精读 L574-660）：β_{s,k} 有显式定义、**无估计量未从数据估出**（界只控期望非单次运行）；ε_{s,u} 为假设的逐转移回归预算——「不可算」成立但性质是**不适用**（检查需论文未实施的 groupwise 控制）；Eq.(8) 半径可算、论文无自评实验故无数值代入。另 L635-639：HarnessBank/Self-Harness 类 search-time 检查缺独立性假设，需 fresh samples 或 adaptive-valid inference——已转 D2 附证线参照（§6） |
 | BaseRSI | Prop1–3 全证明（轮次 regret / 输出恒等 / Eckart–Young 最优） | Prop1 常数未代入数值；FWER 前提（各自有效 p 值）未论证 |

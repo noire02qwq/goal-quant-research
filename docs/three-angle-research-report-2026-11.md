@@ -204,3 +204,5 @@
 ## 8. 依据文档索引
 
 新 14 篇检索式与方向结论：[three-angle-new-papers-2026-11](literature/three-angle-new-papers-2026-11.md) ｜ 补课批依据与自检：[five-face-coverage-gap-2026-11](literature/five-face-coverage-gap-2026-11.md) ｜ 三份深读：[长程](literature/deepread-long-horizon-2026-11.md) / [RSI](literature/deepread-rsi-2026-11.md) / [量化迭代](literature/deepread-quant-iteration-2026-11.md) ｜ W1–W6 与 ReMe 笔记见 [literature/README.md](literature/README.md) ｜ 中译批进度见 [translations/README.md](translations/README.md)
+
+**翻译进度自查账**（2026-12-01 @design 核查，动态账——队列收口后转逐行标注）：papers/ PDF 67 篇，译文在盘 50 篇（已入库 41 + GUARD 首批在途）；未译 16 篇按消费序排队：①GUARD 2611.23476（进行中）→ ②2510.21861 Mirror Loop → ③2512.10696 ReMe 主论文（原队列漏项，已补）→ ④BaseRSI 2611.24578 → ⑤新 14 收尾 6 篇（TrialAgentBench / AdaPlan-H / MDSKILL / QuantaAlpha / 多agent / SCP）→ ⑥P1/P2 尾批（W6 摘要级四篇 / MultiAgentBench / MetaGPT+ChatDev 切面 / diving 汇编档）。纪律：每篇过检即提交、commit message 带篇名；「已双源互证」引用态以库内提交为准。

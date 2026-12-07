@@ -22,7 +22,7 @@
 | [2611.30405](https://arxiv.org/abs/2611.30405) | Optimistic Online Learning for Coding Agents with Aggregate Feedback | **数学推导**（regret 上界 + 匹配下界）+ benchmark | 长程编码 agent 的行为漂移：把轮次级策略选择形式化为**延迟任务级反馈的多臂老虎机**，hints 引导轮内选择、终局反馈校正累计回报；界随 hint 精度收紧 |
 | [2611.30916](https://arxiv.org/abs/2611.30916) | TrialAgentBench: Evaluating AI Agents for Clinical-Trial Analysis and Long-Horizon Drug-Development Decisions | **benchmark 实测** + **统计检验**（95% CI） | ~3,500 任务、24 模型；长程序列决策三问「何时纠正 / 买什么证据 / 何时停」——最强 agent 过度谨慎（83% 任务做无谓纠正）、项目价值仅达 oracle 的 48% |
 | [2610.41564](https://arxiv.org/abs/2610.41564) | Verify–Backtrack Loop: Structured Precondition Recovery for Long-Horizon Language Agents | **benchmark 实测** + **消融** | 有界 goal stack + 双地平线校验（活跃目标是否贡献终局、当前状态是否可行）+ 类型化失败归因，Push/Pop/Retry/Backtrack 四操作；AppWorld 较 ReAct **up to +22.07pp**（最佳配置），消融显示校验与诊断缺一即跌破 ReAct |
-| [2604.23194](https://arxiv.org/abs/2604.23194) | From Coarse to Fine: Self-Adaptive Hierarchical Planning for LLM Agents | **benchmark 实测**（成功率 + 过规划度量） | AdaPlan-H：粗粒度宏计划按任务复杂度自适应细化（渐进精化认知原理），治「固定粒度要么过细要么过粗」，成功率提升且过规划下降（摘要措辞「mitigating overplanning」；正文度量名待对——@dev 词形核查「over-plan」未命中，非失实） |
+| [2604.23194](https://arxiv.org/abs/2604.23194) | From Coarse to Fine: Self-Adaptive Hierarchical Planning for LLM Agents | **benchmark 实测**（成功率 + 过规划度量） | AdaPlan-H：粗粒度宏计划按任务复杂度自适应细化（渐进精化认知原理），治「固定粒度要么过细要么过粗」，成功率提升且过规划下降（词形定谳 2026-12-03：原文摘要 L31 即「mitigating **overplanning** at the planning level」——@dev 早期核查的「over-plan」带连字符词形不存在，整词 overplanning 在场；@dev 译文已按此保真） |
 
 ### 2.2 自进化 RSI（5 篇）
 

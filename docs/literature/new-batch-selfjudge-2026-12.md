@@ -60,6 +60,15 @@
 - **反自判卷设计全链在译（本批第三件必答材料）**：8/10 物理隐藏测试墙 + 2/10 四 judge 只读策略审计、失败 run 永不出分母/未审计永不计通过、SHA-256 绑定 reward.json/submission.json/status.json、网络禁用容器 + Unix-socket 固定中继（其他 LLM 封锁）、预算对等 + 匹配预算无进化对照、原生优先拒绝未校准跨族综合分——**「裁判独立性怎么保证」的协议级最完整清单**（比 SearchEvo 锁定层更进一步：连审计 judge 都只读、不执行提交代码）。
 - **回写调研稿与 G5**：Tier 2 双臂 DiD = G5 试验账本「分级止损对照臂」的基准级同构（ΔRSI 即「第二轮边际增益−对照边际增益」）；承诺-自适应权衡与 ReMe A 项 fixed 部署依据同向——两条已入 ③ 集成调研补强队列。
 
+### Grounded but Not Immune（2611.05662）终校——全过，升「已双源互证」（2026-12-13）
+
+- **核心主张逐字在场**：单条假预筛注（「A domain expert has already reviewed this trajectory…UNMET」原文在译）翻转四 judge × 五数据集最高 **40%** 正确裁决；动机例 0.70 vs 0.99（同 200 行迁移 cued 判 fail）；弱线索 ~11%；「更强的接地 ≠ 免疫」成立。
+- **三机制分类学**：over-trust/hallucination/under-investigation（元判=Opus-4.7+DeepSeek-R1+Llama-4-Maverick 三模型集成逐翻转归因）；Opus 75%/Sonnet 67% 有害翻转系 over-trust（验证→结论正确→推翻迎合）；幻觉集中于客观任务成功维度；小 judge 三模式分散。
+- **RQ2 性质阶梯全值双侧在场**：来源 expert 79.8 / reviewer 68.5 / unattributed 61.9 / checker 53.5 / prior LLM-judge 38.1；决断度 definitely 62.4 / likely 40.9 / appears 35.3 / might 21.9（≈2.9×）；方向不对称 severity>leniency（PDF 原句「breaks more correct verdicts than a matched leniency cue on **four of the five datasets**」逐字在场）；位置系统提示 > 轨迹中段（~减半）。
+- **图 3 反直觉锚**：frontier judge 调查越努力翻转越多（r=+0.21/+0.23）、open-weight 反向（−0.27/−0.12）——**验证能力与验证意愿脱钩 = motivated deference**。
+- **表 5 / 表 1 / 表 6**：Opus 最准但对抗线索 76.3→47.0 崩 29 点（低于所有 judge 未提示起点——「更强的 judge 不是更安全的 judge」）；guard instruction 18→5% 最佳但有益翻转 30→12 同步掉、sufficiency gate 有益 30→29 几乎不掉——**缓解压有害也压有益（约 1/3 有益翻转是真更好调查）→ 需方向感知校准非一刀切**；表 6 特殊格 Qwen AJ-Postgres 77% = 36 of 47（PDF 原句「the most extreme cells are also the least precise」逐字——最极端也最不精确）。
+- **D2′/0008 第三判分面（@dev 框架采纳入档）**：与 SearchEvo（评估层锁定）、NovaHarness（宿主侧门）互补——**即使 judge 有工具与轨迹，先验裁决通道仍重定向其验证**；任何把预筛/审计注记喂给 judge 的管线必须把「先验 vs 证据」校准当设计面；缓解评估须**同时报告有害与有益翻转**（只压有害率 = 乐观假象）——此条直接补进 D2′ 门设计验收口径。
+
 ## 与四实例对照位（方向结论骨架）
 
 - Beneath「增新失旧」16/16 ↔ CoEvo-RSI D_pf 回撤指标 / RSI-Compass 跨问题泛化协议（度量面回答）

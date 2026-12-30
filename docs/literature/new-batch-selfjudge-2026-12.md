@@ -88,6 +88,14 @@
 - **统计纪律在译**：主结果五种子、SWE-bench Pro 按仓库聚类 bootstrap+置换；AI 协助起草披露。
 - **批总账（P0 五篇全双源收口）**：SearchEvo/RSI-Compass/Grounded but Not Immune/Transport-Safe/CoEvo-RSI 全升双源——**报告 §2.5「反自判卷与评估器设计批」一次增补条件触发**。批级方向结论素材三件已齐：裁判独立性（SearchEvo 锁定层+RSI-Compass 协议+Transport-Safe Algorithm 1）、裁判质量校准（Grounded 双向压制效应+Transport-Safe AIPW）、保留度量（CoEvo D_pf 回撤指标——0008 保留面直接锚）。
 
+### Waiting for Gödel（2612.06167）终校——全过，升「已双源互证」（2026-12-28）
+
+- **测量学核心逐符号**：g(B;A)=r_B[A]−r(B)、**编辑者优势 e(B;A,C)=g(B;A)−g(B;C)=r_B[A]−r_B[C]**（PDF 逐字「Both editors receive the same target code, editing budget and the evaluation history」——同预算同历史在译）；多靶编辑者交换 ē=(1/m)Σ[r̄(At_i[Ak])−r̄(At_i[A0])]（m=3 靶×3 编辑）在译（多靶 3/同预算/同历史全中）。
+- **「基准加速≠改进能力」分离论证**：q̇>0∧q̈>0 轨迹判据混杂「能力×靶的机会」；幂律 α 脚注自限（q̈>0 不蕴涵超指数）；「无加速不排除 RSI 能力」——PDF 自限句（hyper-exponential/does not exclude/not evidence）逐字在译。
+- **主力结论**：五模型自修改提升绩效、更强模型领先；**进化编辑者不产出一致更好的编辑、主要收益是每编辑更少 token（效率非质量）**——PDF 原句「They do, however, generate fewer tokens per edit」逐字在场。
+- **图 6 Hyperagents 消融**：eval_path 一句大幅收窄差距、显式自改进目标后两法齐平——**提示显式化敏感性先例**（与 GUARD/ELITE 自陈信息影响门机制同族）；**对 0008 的直接提示：可计算的信号必须与声称的能力同构——基准分不是改进能力的同构代理**。
+- **与 RSI-Compass 对照**：DiD（匹配双臂差）vs editor advantage（固定靶配对编辑）——两种测量学互补，合看把「什么算 RSI 证据」从轨迹判据转向配对测量。
+
 ## 与四实例对照位（方向结论骨架）
 
 - Beneath「增新失旧」16/16 ↔ CoEvo-RSI D_pf 回撤指标 / RSI-Compass 跨问题泛化协议（度量面回答）
@@ -96,3 +104,37 @@
 - GUARD reference-free 能与不能 ↔ NovaHarness 冻结边界（已在库）+ SearchEvo 七层（系统化面回答）
 
 **反自判卷可操作门建议（两层，@design 必答验收预告）**：裁判独立性=评估层锁定/判分程序化（SearchEvo + NovaHarness 冻结边界 + 0008 统计门）；裁判质量=审计式校准（Transport-Safe AIPW / HuB-J 回归校正 / Beneath 配对判别式报告），三层门第二层的两个子层各有着落。
+
+---
+
+## 续批检索（2026-12-28）：RSI 自进化新论文（@user 追加需求）
+
+**检索式**：①`self-evolving harness recursive self-improvement agent new paper`（2026-12 窗口）②`RSI evaluating self-improving LLM agents benchmark measurement`（评估/测量面）。去重基线：papers/ 67 ∪ 本批已入选（P0 五/P1 六/P2 三）∪ 48 基线 ∪ 指名批——入选零重叠（NovaHarness/SearchEvo 链不再入）。
+
+### P0（4 篇，优先翻译）
+
+| ID | 短名 | 裁判机制 | 定位 |
+|---|---|---|---|
+| **2612.41450** | RSIBench（12-24） | **external/grounded**：held-out 测 RSI lift（训练集达标即换 harness、最终只在 held-out 计分） | 轨 B 主件——**held-out 反面实证**：Claude Opus 5 +8.33pp，但 GPT-5.5 总体 +0.55pp 且 held-out −8.33pp（训练升、泛化跌）——「训练集选出的改进≠未见泛化」的直接 benchmark 证据 |
+| **2612.06134** | StageGate-RSI（12-03） | **external 统计门**：预注册多门统计防御协议（pre-registered multi-gate statistical defense）+ 双零泄漏配对 benchmark（PairVuln-Multi 203 / PairVuln-Single 1,241 commit 对） | 与 0008 统计门最同族——「统计门 + 零泄漏配对 + 预注册」三件齐；历史 benchmark 污染（标签泄漏/极性反转）明确列为障碍 |
+| **2612.33053** | Behavioral Rubrics（RHE，12-20，浙大/Westlake/美团） | hybrid：行为 rubric 中间规范（应做什么 vs harness 怎么实现分离）+ **层次化经验记忆保 provenance**（执行证据→行为 rubric→历史实现） | **与经验蒸馏最小闭环直接对话**：行为 rubric 层=经验卡片的规范形态先例；跨环境迁移实证（SWE-bench→AppWorld） |
+| **2612.10785** | RSI4S-Bench（12-07，v3 12-23） | external：L3 改研究程序（Meta Agent 固定）/L4 Meta Agent 自改/L5 迁移三层 | 「做好研究与改进做研究是两种能力」的分层评估；Gemini-4-Argon L3/L4 领先（86% win share vs open ≤52%）、Qwen4-Max L5 |
+
+### P1（5 篇）
+
+| ID | 短名 | 定位 |
+|---|---|---|
+| 2612.23623 | RSI-Index（12-15） | living 评估基础设施：104 任务/13 benchmark/0–100 difficulty-weighted 指数（RSIGym 系同族口径） |
+| 2612.32598 | Surge-RSI（12-19） | post-training researcher benchmark：$10k 预算、last checkpoint 对未见任务的 lift；**统计纪律亮点——20 runs 中 4 个 full-pass lift 的 95% 区间排除零** |
+| 2611.08946 | Flex-RSI（11-06） | 视觉/机器人 harness RSI（improver 改 executor 与自身）；held-out validation 保留制；「只记成功/失败的反馈拖累 open-weight」 |
+| 2612.33746 | Recursive Autonomous Science（12-20） | 闭环实验改 harness；**replay/仿真/新跑三筛，「separate runs confirm its gain 才保留」**——外部验证门先例 |
+| 2612.41368 | RSI-Galaxy（12-24，KlingAI） | Evolve/Scale/Internalize 三阶段（1,000+ MCP→10k 任务）；**train-time harness distillation 走 SFT——越 0007 L2 边界（做热点研究，采纳面注「不落」）** |
+
+### P2（6 篇，切面/域外）
+
+2612.44660 Polyphony（red-teaming RSI，安全域）、2612.18668 Thinker-RSI（人形机器人双环）、2612.34244 RING-Nav（导航 RSI-EG 经验图）、2612.42406 Spatial-RSI（空间推理「无 ground truth 难辨改进与漂移」——几何反馈）、2611.21688 DeltaHarness（v2 12-28，资源自适应调度自进化）、2611.02797 SelfImprove-Bench（G0–G4 泛化阶梯）。
+
+### 方向结论（简报，待 P0 译文互校后成稿）
+
+本续批与上批「反自判卷」主线同向收窄：**「held-out / 零泄漏 / 预注册 / 多门统计」成为 12 月 RSI 评估论文的共同语法**（RSIBench 的 held-out lift、StageGate 的预注册多门、Surge-RSI 的 CI 排除零、RAS 的 separate runs confirm）——我们 0008 统计门的三件（可复算/预注册/对照臂）在 12 月文献面各有同族；**反面同样齐**：GPT-5.5 held-out −8.33pp（训练升泛化跌）、StageGate 列出的历史污染两种形态——「门要挡的是训练—评估反馈环」。经验记忆面：Behavioral Rubrics 的 rubric 中间层与 provenance 链 = 经验卡片 schema 的第二个先例（SIM 之后），下周经验蒸馏技术方案评审可直接引。
+

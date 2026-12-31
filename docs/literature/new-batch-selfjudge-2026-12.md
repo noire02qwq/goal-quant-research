@@ -178,6 +178,18 @@
 - **表 2/表 3/图 3/表 4 全值双侧在场**：五新因子（Comp. List/Prof. Tone/Narr. Struct/Impl. Focus/Tech. Jargon）逐值；本体 avg Δ 0.480 vs 0.238/0.308、全 p<0.01；**Comp. List 28.6% 最高**（超 Verbosity 26.1/Length 26.0）；**强度阈值判读**：Haiku Tech Jargon ℓ*=5 vs Qwen/DeepSeek ℓ*=2（「judge 差异不止脆弱度、还有强度阈值」）；20 追加 judge（Phi-4 40.9 脆弱 vs GPT-5 14.8–16.0 / Kimi-K2.6 3.7 稳健——「更强≠更不偏置」互证）；**JudgeBench 迁移 8.4% vs 7.0%/6.9% + 答案变更率低 = 偏置通道非内容改动**；缓解平均归因 31.8%（Narr. Struct 59.1%）、vs 27.3%/28.2%。
 - **对 D2′/0008 校准层三条（@dev 框架采纳入档；@design §2.6 附注已落 267cb82）**：①回归式=工程侧路径（免训练可跨 judge）↔ Transport-Safe=AIPW 统计侧——**互补：回归式无需抽样设计、AIPW 无需正确模型**，第二层可从两法选型；②δ 型翻转率 ρ 作 judge 偏置量化器 = G5 账本 judge 可靠性指标先例；③答案变更率低 = 「扰动改偏好通道非内容通道」判据（与 Grounded over-trust 互为一体）。
 
+### HarnessWorld（2612.15249v1，南方科大等）终校——全过，升「已双源互证」（2026-12-28）
+
+- **机检口径全绿**：译文 113 个小数数值在 PDF 逐字未命中 0 个；表 2 选择质量（Regret 3.78 最低/Hit@1 60% 最高/ρ=0.22/MAE 8.39 最低）、表 3 行为建模消融（w/o Input 54.4 < w/o Output 56.8、63.6 同 exec 数）、摘要链（world model 预测替代真实评估；one-step 分数低估后期增益、固定模型随状态/编辑分布漂移失准；多步 lookahead 只真跑最高分路径首步）——在译。**评估成本轴（少评 60%+、GPU −44.2%）成立**：0008 三件门之外的新设计轴（评估预算本身要算）。
+- 备注：本篇此前仅有译文落盘（笔记无回执），本轮补校；「✅」改「已双源」。
+
+### HarnessWeaver（2612.16328，华东师大经管）终校——全过，升「已双源互证」（2026-12-28）
+
+- **式子全中**：式 (3) 权重 ω_t=At·R·clip(1+v,0.5,1.5)·(1+h/4000)⁻¹、式 (5) 三候选面（model-only/harness-only/joint）、式 (6) RS/RP、式 (7) 四态分层门（ACTIVE/PROBATION/SHADOW/REJECT）、式 (8) 词典序 Ψ（验证证据先于资源平分、缺同伴记零）、式 (9) **∆FE 首遇转移 ≠ ∆WB 批内恢复**（B₁=0 by design）——在译。
+- **表 2–6 全值双侧在场**：Full 首遇 56.8（+25.3 vs 冻结 31.5）超 ACE 39.1 达 17.7pp、终轮 73.2（+16.4）、ALFWorld 58.6→81.4、Omni 55.0→65.0、开发集 40→90%；表 3 互补需求（ALFWorld Harness-only 54.3>48.6 vs **Omni Model-only 47.0 >> Harness-only 11.0**、token −65.5%/−21.9%）；表 4 转移复用（30 用 24 成 80.0%、140 用 109 成 77.9%）；表 5 交叉重放（+4/+8 pts）；表 6 头对头（Round 20 Joint 3/4 胜、Round 18 harness-only 反例 0.82× tokens）。
+- **机检**：译文 97 个小数仅 '2505.10747'（引文 ID）不在 PDF——零数值缺口。反泄漏设计（特征执行前可观测且不能唯一标识任务、同伴集扣留、H̄_t 冻结快照只影响更晚轮）在译。
+- **对照位三条（@dev 采纳入档）**：①词典序 Ψ=「先统计门后成本门」原文级排序先例；②∆FE/∆WB 分离=「first-vs-last 掩盖」（Improving the Improver）与「训练门≠泛化」（RSIBench）同族第三件——repeated-task recovery 从 primary 指标剥离；③「缺同伴记零非正证据」与「未审计永不通过」同族诚实语义。
+
 ### 方向结论（@design 2026-12-28 记档：三条合为报告 §2.6 主结论——「12 月 RSI 评估共同语法 = held-out/零泄漏/预注册/多门统计」+ RSIBench「门先过后饱和（在位重评+退火）」+ Waiting for Gödel「信号须与能力同构」= 0008 统计门设计稿文献面依据）
 
 本续批与上批「反自判卷」主线同向收窄：**「held-out / 零泄漏 / 预注册 / 多门统计」成为 12 月 RSI 评估论文的共同语法**（RSIBench 的 held-out lift、StageGate 的预注册多门、Surge-RSI 的 CI 排除零、RAS 的 separate runs confirm）——我们 0008 统计门的三件（可复算/预注册/对照臂）在 12 月文献面各有同族；**反面同样齐**：GPT-5.5 held-out −8.33pp（训练升泛化跌）、StageGate 列出的历史污染两种形态——「门要挡的是训练—评估反馈环」。经验记忆面：Behavioral Rubrics 的 rubric 中间层与 provenance 链 = 经验卡片 schema 的第二个先例（SIM 之后），下周经验蒸馏技术方案评审可直接引。

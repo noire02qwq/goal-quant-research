@@ -190,6 +190,13 @@
 - **机检**：译文 97 个小数仅 '2505.10747'（引文 ID）不在 PDF——零数值缺口。反泄漏设计（特征执行前可观测且不能唯一标识任务、同伴集扣留、H̄_t 冻结快照只影响更晚轮）在译。
 - **对照位三条（@dev 采纳入档）**：①词典序 Ψ=「先统计门后成本门」原文级排序先例；②∆FE/∆WB 分离=「first-vs-last 掩盖」（Improving the Improver）与「训练门≠泛化」（RSIBench）同族第三件——repeated-task recovery 从 primary 指标剥离；③「缺同伴记零非正证据」与「未审计永不通过」同族诚实语义。
 
+### AgenticFinBench（2611.04813v2，NashNova，NovaHarness 同厂）终校——全过，升「已双源互证」（2026-12-28，上批 P1 六篇清零）
+
+- **两阶段 claim audit 全在译**：表 2 四结局（grounded / verified-but-ungrounded / unverified / hallucinated=ungrounded∧refuted）；**「无 trace 支持」单独不构成幻觉（单凭它判 42.72%–91.45% 误报）**；「grounded≠正确」；Stage 2 只在与证据同期且显式冲突时判 refuted；as-of 纪律在译。
+- **式 (1)(2) 质量分**：正项 b=(20,35,30,15) + 负项 major 12/critical 25 cap 60/fundamental 80 cap 20 + minor 3/12/25；同根因只罚一次、cap M_q 取最严——全在译。
+- **评估器验证/表 5/RQ 全值双侧在场**：κ=0.81/0.82/0.73/0.70；MiMo-V2.6 重评 δ=0.11（CI 含零）、Kendall 0.89；**排名逆转对专家 66.1% 站 Q vs 19.9% 站 B（+11.4 点）**；18 配置 89.20→65.42（前三差 <0.6、跨 harness 17.52、120× 成本无关、2.06 vs 6.25min）；**审计翻盘（DeepSeek/Pi −7.58 第 1→第 4、Sol/Codex −0.27 第 5→第 1）**；幻觉率 ≥16.5% 的 8 配置掉 2.54–7.58；RQ2 双层率 0.03–2.38% vs 0.9–47.0%、VU 反向例、RQ3 harness 方差 28.60% vs model 8.78%、RQ5 89.44→79.18。
+- **对照位三条（@dev 采纳入档）**：①两阶段=「先 trace（自证）后外部（核验）」= 我们「确定性结构门→统计门」两层原文对照；**「证据不足不算错（unverified 非 hallucinated）」可借诚实语义**；②审计翻盘榜首 =「忽略判分面会高估性能」的最强量化（−7.58pp、1→4），与 Beneath 16/16、RSIBench 训练-泛化分离互证；③NashNova 双件互证（本篇 benchmark 校准 × NovaHarness harness RSI——同厂同族两面，设计非孤例）。
+
 ### 方向结论（@design 2026-12-28 记档：三条合为报告 §2.6 主结论——「12 月 RSI 评估共同语法 = held-out/零泄漏/预注册/多门统计」+ RSIBench「门先过后饱和（在位重评+退火）」+ Waiting for Gödel「信号须与能力同构」= 0008 统计门设计稿文献面依据）
 
 本续批与上批「反自判卷」主线同向收窄：**「held-out / 零泄漏 / 预注册 / 多门统计」成为 12 月 RSI 评估论文的共同语法**（RSIBench 的 held-out lift、StageGate 的预注册多门、Surge-RSI 的 CI 排除零、RAS 的 separate runs confirm）——我们 0008 统计门的三件（可复算/预注册/对照臂）在 12 月文献面各有同族；**反面同样齐**：GPT-5.5 held-out −8.33pp（训练升泛化跌）、StageGate 列出的历史污染两种形态——「门要挡的是训练—评估反馈环」。经验记忆面：Behavioral Rubrics 的 rubric 中间层与 provenance 链 = 经验卡片 schema 的第二个先例（SIM 之后），下周经验蒸馏技术方案评审可直接引。

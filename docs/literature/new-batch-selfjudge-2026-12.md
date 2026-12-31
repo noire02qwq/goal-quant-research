@@ -165,6 +165,13 @@
 - **§7 三句在译**：四小时中位仅 4 轮（普通多轮已是强基线）；累积 vs 有效利用经验有鸿沟；**「更强的自改进也可能使智能体更善于优化一个有缺陷的评估目标」——评估信号须以科学有效性为基**（直通 0008 与报告门）。
 - **批收口**：**续批 P0 四篇全部双源（RSIBench/StageGate-RSI/Behavioral Rubrics/RSI4S-Bench）——报告 §2.6「RSI 评估续批」一次增补条件触发**。
 
+### Improving the Improver（2612.14010v2，CMU）终校——全过，升「已双源互证」（2026-12-28）
+
+- **RHI 定义与协议**：式 (1) 四配置空间 H={H∈C×I×O×S|Valid(H)}（PDF 在场）、式 (2) C_t/E^t 共享冻结 M、Algorithm 1 八轮共进化（Phase 1 采集→Phase 2 EditE/评估/回填/EditC）、式 (3)(4)(5) Q^x(C_t;k)=r̄_t^x(k)−r̄_ref^x(k) 与加速 a_t^x(k) 在译。
+- **「非门控」原则原文级在译**（本篇最独特立场）：「回归时识别失败、诊断原因、决定如何恢复=harness 改进能力的重要部分；外部选择规则会部分接管这些决策、遮蔽创建者自己的恢复行为」——**与 RSIBench/StageGate 门控路线相反的立场**（原文 obscure/mask 双侧在场）；双维外部裁判（Benchmark Judge + **Integrity Judge 反奖励黑客**，检出即最差分）在译。
+- **三条主力发现逐值**：RHI 不涌现（C₁ 已达 C₈ accuracy 能力 0.075、中间代回落；「first-vs-last 对比会像成功自改进」）；**Partial t★=4 冻结 BC-Plus 97.5/92.2/14.8 最强 vs Full 92.5/92.0/16.4**、WideSearch 反向 Full 0.726——「何时停本身是设计决策」；recall 82.3→92.2 且搜索 −77%（更准取证）；**归因仅限轮内→增益不复合**；表 2 跨基准不迁移（C₈ 迁 DSQA 0.002<0.032）。
+- **对 0008/D2′ 三条（@dev 框架采纳入档）**：①Partial 中途冻结最强=「何时停止」设计面（与 RSIBench 门先过后饱和同向）；②**非门控 vs 门控 = 「测量协议 ≠ 评审门」两种场景的区分**（评估测量学要禁门、部署安全门要设门）——0008 统计门 vs 测量协议边界说明的原文级材料；③Integrity Judge 对齐反奖励黑客/造假面。
+
 ### 方向结论（@design 2026-12-28 记档：三条合为报告 §2.6 主结论——「12 月 RSI 评估共同语法 = held-out/零泄漏/预注册/多门统计」+ RSIBench「门先过后饱和（在位重评+退火）」+ Waiting for Gödel「信号须与能力同构」= 0008 统计门设计稿文献面依据）
 
 本续批与上批「反自判卷」主线同向收窄：**「held-out / 零泄漏 / 预注册 / 多门统计」成为 12 月 RSI 评估论文的共同语法**（RSIBench 的 held-out lift、StageGate 的预注册多门、Surge-RSI 的 CI 排除零、RAS 的 separate runs confirm）——我们 0008 统计门的三件（可复算/预注册/对照臂）在 12 月文献面各有同族；**反面同样齐**：GPT-5.5 held-out −8.33pp（训练升泛化跌）、StageGate 列出的历史污染两种形态——「门要挡的是训练—评估反馈环」。经验记忆面：Behavioral Rubrics 的 rubric 中间层与 provenance 链 = 经验卡片 schema 的第二个先例（SIM 之后），下周经验蒸馏技术方案评审可直接引。

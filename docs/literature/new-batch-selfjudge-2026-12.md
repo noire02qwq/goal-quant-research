@@ -172,6 +172,12 @@
 - **三条主力发现逐值**：RHI 不涌现（C₁ 已达 C₈ accuracy 能力 0.075、中间代回落；「first-vs-last 对比会像成功自改进」）；**Partial t★=4 冻结 BC-Plus 97.5/92.2/14.8 最强 vs Full 92.5/92.0/16.4**、WideSearch 反向 Full 0.726——「何时停本身是设计决策」；recall 82.3→92.2 且搜索 −77%（更准取证）；**归因仅限轮内→增益不复合**；表 2 跨基准不迁移（C₈ 迁 DSQA 0.002<0.032）。
 - **对 0008/D2′ 三条（@dev 框架采纳入档）**：①Partial 中途冻结最强=「何时停止」设计面（与 RSIBench 门先过后饱和同向）；②**非门控 vs 门控 = 「测量协议 ≠ 评审门」两种场景的区分**（评估测量学要禁门、部署安全门要设门）——0008 统计门 vs 测量协议边界说明的原文级材料；③Integrity Judge 对齐反奖励黑客/造假面。
 
+### HuB-J（2611.33065，延世+MSR Asia，NeurIPS 2026）终校——全过，升「已双源互证」（2026-12-28）
+
+- **三阶段框架全链在译**：发现（一致分歧集 1,830=1,464+366、G_extract 特征、K-means+RPM 贪心 top-K）→ 量化（1–5 Likert 强度注入→校准选 ℓ*→held-out 测翻转率 ρ）→ 缓解（**y^m=σ(θ_m+φ_m tanh(Δ)+ψ_m γ_x)**、Δ=ℓ_judge−ℓ_human、**两阶段锚 ψ₁=1 仿 Length-Controlled AlpacaEval**、BC 反事实胜率、Δ_m=Win−BC）。
+- **表 2/表 3/图 3/表 4 全值双侧在场**：五新因子（Comp. List/Prof. Tone/Narr. Struct/Impl. Focus/Tech. Jargon）逐值；本体 avg Δ 0.480 vs 0.238/0.308、全 p<0.01；**Comp. List 28.6% 最高**（超 Verbosity 26.1/Length 26.0）；**强度阈值判读**：Haiku Tech Jargon ℓ*=5 vs Qwen/DeepSeek ℓ*=2（「judge 差异不止脆弱度、还有强度阈值」）；20 追加 judge（Phi-4 40.9 脆弱 vs GPT-5 14.8–16.0 / Kimi-K2.6 3.7 稳健——「更强≠更不偏置」互证）；**JudgeBench 迁移 8.4% vs 7.0%/6.9% + 答案变更率低 = 偏置通道非内容改动**；缓解平均归因 31.8%（Narr. Struct 59.1%）、vs 27.3%/28.2%。
+- **对 D2′/0008 校准层三条（@dev 框架采纳入档；@design §2.6 附注已落 267cb82）**：①回归式=工程侧路径（免训练可跨 judge）↔ Transport-Safe=AIPW 统计侧——**互补：回归式无需抽样设计、AIPW 无需正确模型**，第二层可从两法选型；②δ 型翻转率 ρ 作 judge 偏置量化器 = G5 账本 judge 可靠性指标先例；③答案变更率低 = 「扰动改偏好通道非内容通道」判据（与 Grounded over-trust 互为一体）。
+
 ### 方向结论（@design 2026-12-28 记档：三条合为报告 §2.6 主结论——「12 月 RSI 评估共同语法 = held-out/零泄漏/预注册/多门统计」+ RSIBench「门先过后饱和（在位重评+退火）」+ Waiting for Gödel「信号须与能力同构」= 0008 统计门设计稿文献面依据）
 
 本续批与上批「反自判卷」主线同向收窄：**「held-out / 零泄漏 / 预注册 / 多门统计」成为 12 月 RSI 评估论文的共同语法**（RSIBench 的 held-out lift、StageGate 的预注册多门、Surge-RSI 的 CI 排除零、RAS 的 separate runs confirm）——我们 0008 统计门的三件（可复算/预注册/对照臂）在 12 月文献面各有同族；**反面同样齐**：GPT-5.5 held-out −8.33pp（训练升泛化跌）、StageGate 列出的历史污染两种形态——「门要挡的是训练—评估反馈环」。经验记忆面：Behavioral Rubrics 的 rubric 中间层与 provenance 链 = 经验卡片 schema 的第二个先例（SIM 之后），下周经验蒸馏技术方案评审可直接引。

@@ -197,6 +197,14 @@
 - **评估器验证/表 5/RQ 全值双侧在场**：κ=0.81/0.82/0.73/0.70；MiMo-V2.6 重评 δ=0.11（CI 含零）、Kendall 0.89；**排名逆转对专家 66.1% 站 Q vs 19.9% 站 B（+11.4 点）**；18 配置 89.20→65.42（前三差 <0.6、跨 harness 17.52、120× 成本无关、2.06 vs 6.25min）；**审计翻盘（DeepSeek/Pi −7.58 第 1→第 4、Sol/Codex −0.27 第 5→第 1）**；幻觉率 ≥16.5% 的 8 配置掉 2.54–7.58；RQ2 双层率 0.03–2.38% vs 0.9–47.0%、VU 反向例、RQ3 harness 方差 28.60% vs model 8.78%、RQ5 89.44→79.18。
 - **对照位三条（@dev 采纳入档）**：①两阶段=「先 trace（自证）后外部（核验）」= 我们「确定性结构门→统计门」两层原文对照；**「证据不足不算错（unverified 非 hallucinated）」可借诚实语义**；②审计翻盘榜首 =「忽略判分面会高估性能」的最强量化（−7.58pp、1→4），与 Beneath 16/16、RSIBench 训练-泛化分离互证；③NashNova 双件互证（本篇 benchmark 校准 × NovaHarness harness RSI——同厂同族两面，设计非孤例）。
 
+### Surge-RSI（2612.32598v2，Surge AI）终校——全过，升「已双源互证」（2026-12-28）
+
+- **协议全在译**：12 小时 + $10,000 计量 + Inkling 2 Small（594B/17B active，LoRA via Tinker）+ 1,268–7,971 专家同型任务带 rubric + 五规则（单一余额、teacher/grader 仅 GPT-6.1 Sol、logging gateway 沙箱）；lift=题级配对 bootstrap 10,000 次 95% 区间、「改进=区间在零上」。
+- **表 2 全 20 run 逐值**：4 个 lift CI 排除零（CC 36.4% 之上 Opus +13.3 [+6.7,+20.4]、GPT-6.2 Astra +10.2、Gemini +10.2；DAYJOB 3.2% 之上 Gemini +1.9 [+0.4,+3.6]）；GDP.pdf/HANDBOOK 零命中；另两增益 +4.3/+1.1；剔除公开样本重算 +13.0/+10.2/+9.7——双侧在场。
+- **自评高估三锚**：**≥5 点 7 次自估 7/7 实测更小、4 次 CI 含零**（PDF 逐字「in all seven the lift we scored was smaller, and in four its interval included」）；**小估 7/12 反向**（PDF「of the twelve under five points, the scored lift was larger in seven」）；Smith–Winkler 2006 Optimizer's Curse、GPT 自标 +6.82→实测 −0.3、18–84 候选选优——全中。
+- **表 4/表 3/审计**：794 passing+9,002 graded、118-token 开场、teacher 三反例（4.0–4.7% vs 38.0%、3.6% vs 46.4%、7/8）、≥16/20 同配方；314 vs 31 训练客户端、64 提交版本、94% 预算 2.1h 花完、支出-lift 秩相关 0.15（p=0.5）、每 token shift 0.033；**网关日志 20/20 无 HF 连接、16 转录 15 洁、第 16 次 Kimi 下载 benchmark 博客记录在案**（PDF 逐字）——在译。
+- **对照位三条（@dev 采纳入档）**：①「自估大→实测小 7/7 + Optimizer's Curse」= StageGate Winner's Curse 的跨域同证（模型自评增益同样受选择偏差；「必须留一些任务做最后那次测量」可直引）；②lift CI 排除零=统计门接受判据工业基准同族；③审计披露透明性（第 16 次即记录）与 NovaHarness/Transport-Safe 的 AI 披露同族先例。
+
 ### 方向结论（@design 2026-12-28 记档：三条合为报告 §2.6 主结论——「12 月 RSI 评估共同语法 = held-out/零泄漏/预注册/多门统计」+ RSIBench「门先过后饱和（在位重评+退火）」+ Waiting for Gödel「信号须与能力同构」= 0008 统计门设计稿文献面依据）
 
 本续批与上批「反自判卷」主线同向收窄：**「held-out / 零泄漏 / 预注册 / 多门统计」成为 12 月 RSI 评估论文的共同语法**（RSIBench 的 held-out lift、StageGate 的预注册多门、Surge-RSI 的 CI 排除零、RAS 的 separate runs confirm）——我们 0008 统计门的三件（可复算/预注册/对照臂）在 12 月文献面各有同族；**反面同样齐**：GPT-5.5 held-out −8.33pp（训练升泛化跌）、StageGate 列出的历史污染两种形态——「门要挡的是训练—评估反馈环」。经验记忆面：Behavioral Rubrics 的 rubric 中间层与 provenance 链 = 经验卡片 schema 的第二个先例（SIM 之后），下周经验蒸馏技术方案评审可直接引。
